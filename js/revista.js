@@ -1,58 +1,132 @@
-
-// ---- Theme ----
+// ---- Sincronización temprana del tema (Dark por defecto / Light si está guardado) ----
 (function () {
-  const saved = localStorage.getItem("kinetos-theme");
-  if (saved === "light") document.body.classList.add("light-mode");
+  const isLight = localStorage.getItem("kinetos-theme") === "light";
+  if (isLight) {
+    document.documentElement.classList.add("light-mode");
+    document.body.classList.add("light-mode");
+  }
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Footer Year
-  const yearEl = document.getElementById('currentYear');
+  // Año dinámico en footer
+  const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Splash
+  // Splash Screen
   const splash = document.getElementById("splash");
   if (splash) {
     setTimeout(function () {
       splash.classList.add("hide");
-      setTimeout(function () { splash.style.display = "none"; }, 850);
-    }, 1400);
+      setTimeout(function () {
+        splash.style.display = "none";
+      }, 800);
+    }, 1150);
   }
 
-  // Theme toggle
-  const btn = document.getElementById("themeToggle");
+  // Toggle Dark / Light Mode sincronizado en <html> y <body>
+  const themeBtn = document.getElementById("themeToggle");
   const iconMoon = document.getElementById("iconMoon");
   const iconSun = document.getElementById("iconSun");
-  const lbl = document.getElementById("themeLabel");
+  const themeLabel = document.getElementById("themeLabel");
 
-  function applyTheme(isLight) {
-    iconMoon.style.display = isLight ? "none" : "inline";
-    iconSun.style.display = isLight ? "inline" : "none";
-    if (lbl) lbl.textContent = isLight ? "Claro" : "Oscuro";
+  function updateThemeUI(isLight) {
+    if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+    if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+    if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
   }
-  applyTheme(document.body.classList.contains("light-mode"));
 
-  btn.addEventListener("click", function () {
-    document.body.classList.toggle("light-mode");
-    const isLight = document.body.classList.contains("light-mode");
-    localStorage.setItem("kinetos-theme", isLight ? "light" : "dark");
-    applyTheme(isLight);
+  const initialLight =
+    document.documentElement.classList.contains("light-mode") ||
+    document.body.classList.contains("light-mode");
+  if (initialLight) {
+    document.documentElement.classList.add("light-mode");
+    document.body.classList.add("light-mode");
+  }
+  updateThemeUI(initialLight);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      const nextIsLight = !document.documentElement.classList.contains("light-mode");
+      document.documentElement.classList.toggle("light-mode", nextIsLight);
+      document.body.classList.toggle("light-mode", nextIsLight);
+      localStorage.setItem("kinetos-theme", nextIsLight ? "light" : "dark");
+      updateThemeUI(nextIsLight);
+    });
+  }
+
+  // ---- Selector Interactivo de Carpetas 3D ----
+  const folderCards = Array.from(document.querySelectorAll(".folder-card"));
+  const editionPanels = Array.from(document.querySelectorAll(".edition-panel"));
+  const closeBtns = Array.from(document.querySelectorAll("[data-close-panel]"));
+
+  function closeAllFolders() {
+    folderCards.forEach(function (card) {
+      card.classList.remove("is-open");
+      card.setAttribute("aria-expanded", "false");
+    });
+    editionPanels.forEach(function (panel) {
+      panel.classList.remove("is-visible");
+    });
+  }
+
+  function toggleFolder(card) {
+    const targetId = card.getAttribute("data-target");
+    const targetPanel = document.getElementById(targetId);
+    if (!targetPanel) return;
+
+    const alreadyOpen = card.classList.contains("is-open");
+    closeAllFolders();
+
+    if (!alreadyOpen) {
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+      targetPanel.classList.add("is-visible");
+
+      // Desplazamiento suave para que el índice desplegado quede visible sin exceso de scroll
+      setTimeout(function () {
+        targetPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 80);
+    }
+  }
+
+  folderCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      toggleFolder(card);
+    });
+
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFolder(card);
+      }
+    });
   });
 
-  // Smooth transition to entrevistas
-  const link = document.getElementById("interviews-link");
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    const href = this.href;
-    document.body.style.transition = "opacity 0.5s ease";
-    document.body.style.opacity = "0";
-    setTimeout(function () { window.location.href = href; }, 520);
+  closeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      closeAllFolders();
+    });
   });
 
-  // Typewriter Effect
-  const twText = document.querySelector('.typewriter-text');
+  // Transición suave al navegar a una sección de la revista
+  const transitionLinks = document.querySelectorAll(".js-transition-link");
+  transitionLinks.forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const href = this.href;
+      document.body.style.transition = "opacity 0.35s ease";
+      document.body.style.opacity = "0";
+      setTimeout(function () {
+        window.location.href = href;
+      }, 360);
+    });
+  });
+
+  // Efecto Typewriter en el Hero
+  const twText = document.querySelector(".typewriter-text");
   if (twText) {
     const phrases = [
       "capturar las ideas en movimiento.",
@@ -67,39 +141,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function typeWriter() {
       const currentPhrase = phrases[phraseIndex];
-      
+
       if (isDeleting) {
         twText.textContent = currentPhrase.substring(0, charIndex - 1);
         charIndex--;
-        typingSpeed = 25; // Faster when deleting
+        typingSpeed = 25;
       } else {
         twText.textContent = currentPhrase.substring(0, charIndex + 1);
         charIndex++;
-        typingSpeed = 60; // Normal typing speed
+        typingSpeed = 60;
       }
 
       if (!isDeleting && charIndex === currentPhrase.length) {
-        // Pause at the end of phrase
         typingSpeed = 2200;
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
-        typingSpeed = 600; // Pause before starting next phrase
+        typingSpeed = 550;
       }
 
       setTimeout(typeWriter, typingSpeed);
     }
 
-    // Start effect after a small delay
-    setTimeout(typeWriter, 1200);
+    setTimeout(typeWriter, 1000);
   }
 });
 
-// Manejo de la caché de retroceso (bfcache) para evitar pantalla negra
-window.addEventListener('pageshow', function (event) {
-    if (event.persisted) {
-        document.body.style.opacity = '1';
-        document.body.style.transform = 'none';
-    }
+// Evitar pantalla negra al volver con el botón Atrás del navegador (bfcache)
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) {
+    document.body.style.opacity = "1";
+    document.body.style.transform = "none";
+  }
 });
