@@ -261,7 +261,107 @@ svg {
   padding: 96px 20px 84px;
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 36px;
+}
+
+.lobby-cover {
+  min-height: 100vh;
+  justify-content: center;
+}
+
+/* Botón CTA Principal de la Portada */
+.hero-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-ediciones {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  background: linear-gradient(135deg, rgba(111, 66, 193, 0.22), rgba(79, 70, 229, 0.35));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e9d5ff;
+  font-family: "Raleway", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  box-shadow:
+    0 0 24px rgba(168, 85, 247, 0.18),
+    inset 0 0 12px rgba(168, 85, 247, 0.08);
+  transition: background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-ediciones:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(109, 40, 217, 0.5));
+  border-color: rgba(192, 132, 252, 0.8);
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 32px rgba(168, 85, 247, 0.35),
+    inset 0 0 16px rgba(168, 85, 247, 0.12);
+}
+
+.btn-ediciones svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.btn-ediciones:hover svg {
+  transform: translateX(4px);
+}
+
+html.light-mode .btn-ediciones,
+body.light-mode .btn-ediciones {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+html.light-mode .btn-ediciones:hover,
+body.light-mode .btn-ediciones:hover {
+  background: #6d28d9;
+  border-color: #6d28d9;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.4);
+}
+
+/* Barra superior de regreso en ediciones.html */
+.editions-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.back-lobby-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.back-lobby-link:hover {
+  border-color: var(--neon-blue);
+  transform: translateX(-3px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
 }
 
 /* ========== HERO SECTION RENOVADO ========== */

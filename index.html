@@ -13,7 +13,7 @@
     content="Kinetos - Revista Digital de INNOVART · UNITEC. Desarrollo de Capital Humano, entrevistas, capacitaciones y visitas industriales.">
   <title>KINETOS · Revista Digital INNOVART - UNITEC</title>
   <link rel="icon" href="img/innovartnew.png">
-  <link rel="stylesheet" href="css/revista.css?v=10">
+  <link rel="stylesheet" href="css/revista.css?v=12">
   <link
     href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -62,8 +62,8 @@
     </button>
   </nav>
 
-  <!-- LOBBY PRINCIPAL -->
-  <main class="lobby-main">
+  <!-- PORTADA PRINCIPAL -->
+  <main class="lobby-main lobby-cover">
 
     <!-- HERO SECTION RENOVADO -->
     <section class="hero-section" aria-labelledby="heroTitle">
@@ -81,7 +81,7 @@
           </p>
 
           <p class="hero-welcome">
-            ¡Te damos la bienvenida al archivo oficial de KINETOS! Un espacio editorial diseñado para
+            ¡Te damos la bienvenida al espacio oficial de KINETOS! Una revista digital diseñada para
             <span class="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>
           </p>
 
@@ -89,6 +89,16 @@
             <span class="hero-pill">Talento &amp; Liderazgo</span>
             <span class="hero-pill">Capacitaciones</span>
             <span class="hero-pill">Visitas Industriales</span>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a href="ediciones.html" class="btn-ediciones js-transition-link" id="btnExplorarEdiciones">
+              <span>Explorar Ediciones</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -109,240 +119,6 @@
       </div>
     </section>
 
-    <!-- SELECTOR DE EDICIONES (FOLDER UI 3D) -->
-    <section class="editions-section" aria-labelledby="editionsHeading">
-      <header class="section-header">
-        <p class="section-kicker">Archivador Editorial</p>
-        <h2 class="section-title" id="editionsHeading">Selecciona una Edición</h2>
-        <p class="section-desc">
-          Explora nuestras carpetas digitales interactivas para desplegar las secciones, artículos y recursos de cada entrega.
-        </p>
-      </header>
-
-      <div class="folders-grid">
-
-        <!-- CARPETA 01: EDICIÓN 01 -->
-        <div
-          class="folder-card folder-ed1"
-          id="folder-ed1"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-controls="panel-edicion1"
-          data-target="panel-edicion1">
-          <div class="folder-tab">
-            <span class="folder-tab-label">EDICIÓN 01</span>
-            <span class="folder-badge">Publicada</span>
-          </div>
-
-          <div class="folder-stage">
-            <div class="folder-back" aria-hidden="true"></div>
-
-            <!-- Hojas interiores decorativas -->
-            <div class="folder-sheets" aria-hidden="true">
-              <div class="folder-sheet folder-sheet-1">
-                <div class="sheet-lines">
-                  <span class="sheet-line short"></span>
-                  <span class="sheet-line long"></span>
-                  <span class="sheet-line mid"></span>
-                </div>
-              </div>
-              <div class="folder-sheet folder-sheet-2">
-                <div class="sheet-lines">
-                  <span class="sheet-line mid"></span>
-                  <span class="sheet-line long"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tapa frontal Glassmorphism 3D -->
-            <div class="folder-front">
-              <div class="folder-front-top">
-                <span class="folder-number">01</span>
-                <div class="folder-icon-wrap" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                  </svg>
-                </div>
-              </div>
-
-              <div class="folder-front-body">
-                <h3>1era Edición &middot; 2026</h3>
-                <p>Liderazgo transformador, entrevistas con referentes, capacitaciones técnicas y visita a Empresas Polar.</p>
-              </div>
-
-              <div class="folder-front-footer">
-                <span>Abrir índice de contenidos</span>
-                <svg class="folder-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARPETA 02: EDICIÓN 02 -->
-        <div
-          class="folder-card folder-ed2"
-          id="folder-ed2"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-controls="panel-edicion2"
-          data-target="panel-edicion2">
-          <div class="folder-tab">
-            <span class="folder-tab-label">EDICIÓN 02</span>
-            <span class="folder-badge">Nueva Edición</span>
-          </div>
-
-          <div class="folder-stage">
-            <div class="folder-back" aria-hidden="true"></div>
-
-            <!-- Hojas interiores decorativas -->
-            <div class="folder-sheets" aria-hidden="true">
-              <div class="folder-sheet folder-sheet-1">
-                <div class="sheet-lines">
-                  <span class="sheet-line short"></span>
-                  <span class="sheet-line long"></span>
-                  <span class="sheet-line mid"></span>
-                </div>
-              </div>
-              <div class="folder-sheet folder-sheet-2">
-                <div class="sheet-lines">
-                  <span class="sheet-line mid"></span>
-                  <span class="sheet-line long"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tapa frontal Glassmorphism 3D -->
-            <div class="folder-front">
-              <div class="folder-front-top">
-                <span class="folder-number">02</span>
-                <div class="folder-icon-wrap" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                </div>
-              </div>
-
-              <div class="folder-front-body">
-                <h3>2da Edición &middot; 2026</h3>
-                <p>Nueva entrega editorial de INNOVART con equipos de trabajo, artículos inéditos y galería multimedia.</p>
-              </div>
-
-              <div class="folder-front-footer">
-                <span>Explorar nueva edición</span>
-                <svg class="folder-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- PANELES DESPLEGABLES DINÁMICOS -->
-      <div class="edition-panels-stage">
-
-        <!-- ÍNDICE EDICIÓN 01 -->
-        <div class="edition-panel panel-ed1" id="panel-edicion1" role="region" aria-label="Índice de la 1era Edición">
-          <div class="panel-header">
-            <div>
-              <h4>Contenido &mdash; Edición 01 (Publicada)</h4>
-              <p>Accede directamente a todas las secciones de nuestra primera entrega.</p>
-            </div>
-            <button type="button" class="panel-close-btn" data-close-panel>Cerrar carpeta</button>
-          </div>
-
-          <div class="index-cards-grid cols-4">
-            <a href="edicion1/section/entrevista.html" class="index-card js-transition-link">
-              <div>
-                <span class="index-card-tag">5 Artículos</span>
-                <h5>Entrevistas</h5>
-                <p>Conversaciones con líderes en gestión del talento y liderazgo situacional.</p>
-              </div>
-              <span class="index-card-link">Leer entrevistas &rarr;</span>
-            </a>
-
-            <a href="edicion1/section/capacitaciones.html" class="index-card js-transition-link">
-              <div>
-                <span class="index-card-tag">2 Talleres</span>
-                <h5>Capacitaciones</h5>
-                <p>Guías prácticas de Inyectología y Primeros Auxilios con material audiovisual.</p>
-              </div>
-              <span class="index-card-link">Ver talleres &rarr;</span>
-            </a>
-
-            <a href="edicion1/section/visitas.html" class="index-card js-transition-link">
-              <div>
-                <span class="index-card-tag">Campo</span>
-                <h5>Visitas Industriales</h5>
-                <p>Recorrido técnico, cultura de seguridad y procesos en Empresas Polar.</p>
-              </div>
-              <span class="index-card-link">Explorar visita &rarr;</span>
-            </a>
-
-            <a href="edicion1/section/innovart.html" class="index-card js-transition-link">
-              <div>
-                <span class="index-card-tag">Editorial</span>
-                <h5>Sobre INNOVART</h5>
-                <p>Conoce al equipo creador, la visión y el propósito detrás de Kinetos.</p>
-              </div>
-              <span class="index-card-link">Conocer equipo &rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- ÍNDICE EDICIÓN 02 -->
-        <div class="edition-panel panel-ed2" id="panel-edicion2" role="region" aria-label="Índice de la 2da Edición">
-          <div class="panel-header">
-            <div>
-              <h4>Contenido &mdash; Edición 02 (Nueva Edición)</h4>
-              <p>Arquitectura lista para recibir los nuevos contenidos de INNOVART &middot; UNITEC.</p>
-            </div>
-            <button type="button" class="panel-close-btn" data-close-panel>Cerrar carpeta</button>
-          </div>
-
-          <div class="index-cards-grid cols-3">
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Equipos</h5>
-                <p>Perfiles, proyectos y protagonistas de la nueva cohorte editorial.</p>
-              </div>
-              <span class="index-card-path">edicion2/equipos/</span>
-            </div>
-
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Artículos</h5>
-                <p>Nuevas entrevistas, análisis de tendencias y reportajes especiales.</p>
-              </div>
-              <span class="index-card-path">edicion2/articulos/</span>
-            </div>
-
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Media</h5>
-                <p>Fotografías, infografías y recursos audiovisuales de la 2da Edición.</p>
-              </div>
-              <span class="index-card-path">edicion2/media/</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
   <!-- FOOTER -->
@@ -351,7 +127,7 @@
         id="currentYear">2026</span></span>
   </footer>
 
-  <script src="js/revista.js?v=10" defer></script>
+  <script src="js/revista.js?v=11" defer></script>
 </body>
 
 </html>
