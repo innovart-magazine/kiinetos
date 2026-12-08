@@ -11,21 +11,21 @@
 }
 
 :root {
-  /* Variables globales estándar (Dark Mode por defecto) */
-  --bg-color: #090314;
-  --card-bg: rgba(20, 10, 44, 0.72);
-  --border-color: rgba(167, 139, 250, 0.32);
-  --text-color: #f8fafc;
+  /* Variables globales estándar (Dark Mode exacto de la 1ra Edición) */
+  --bg-color: #08020f;
+  --card-bg: rgba(14, 8, 34, 0.92);
+  --border-color: rgba(168, 85, 247, 0.35);
+  --text-color: #ffffff;
 
   /* Aliases y tokens de diseño Kinetos */
   --bg: var(--bg-color);
-  --surface: rgba(18, 9, 38, 0.88);
+  --surface: rgba(14, 8, 34, 0.92);
   --text: var(--text-color);
   --text-muted: #c4b5fd;
   --text-soft: #94a3b8;
   --border: var(--border-color);
-  --nav-bg: rgba(9, 3, 20, 0.84);
-  --footer-bg: rgba(9, 3, 20, 0.9);
+  --nav-bg: rgba(8, 2, 15, 0.92);
+  --footer-bg: rgba(8, 2, 15, 0.92);
 
   /* Acentos Neón */
   --neon-purple: #a78bfa;
@@ -36,40 +36,36 @@
   --accent2: #a855f7;
 
   /* Carpetas 3D (Dark Mode) */
-  --folder-back-ed1: linear-gradient(145deg, rgba(88, 28, 135, 0.65), rgba(30, 14, 62, 0.92));
-  --folder-front-ed1: linear-gradient(155deg, rgba(124, 58, 237, 0.28), rgba(20, 10, 44, 0.78));
-  --folder-back-ed2: linear-gradient(145deg, rgba(12, 74, 110, 0.68), rgba(13, 25, 52, 0.92));
-  --folder-front-ed2: linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(14, 24, 48, 0.8));
-  --sheet-bg: rgba(248, 250, 252, 0.12);
-  --sheet-border: rgba(255, 255, 255, 0.2);
-  --hero-gradient-bg: radial-gradient(circle at 18% 20%, rgba(167, 139, 250, 0.22), transparent 45%),
-                      radial-gradient(circle at 82% 15%, rgba(56, 189, 248, 0.18), transparent 45%);
+  --folder-back-ed1: linear-gradient(145deg, rgba(64, 20, 108, 0.72), rgba(14, 8, 34, 0.96));
+  --folder-front-ed1: linear-gradient(155deg, rgba(111, 66, 193, 0.24), rgba(14, 8, 34, 0.88));
+  --folder-back-ed2: linear-gradient(145deg, rgba(12, 62, 96, 0.72), rgba(10, 18, 40, 0.96));
+  --folder-front-ed2: linear-gradient(155deg, rgba(56, 189, 248, 0.2), rgba(12, 20, 42, 0.88));
+  --sheet-bg: rgba(248, 250, 252, 0.1);
+  --sheet-border: rgba(255, 255, 255, 0.16);
 }
 
 html.light-mode,
 body.light-mode {
-  --bg-color: #f6f4ff;
-  --card-bg: rgba(255, 255, 255, 0.85);
+  --bg-color: #ffffff;
+  --card-bg: #f5f0ff;
   --border-color: rgba(124, 58, 237, 0.28);
   --text-color: #0f172a;
 
   --bg: var(--bg-color);
-  --surface: rgba(255, 255, 255, 0.94);
+  --surface: #ffffff;
   --text: var(--text-color);
   --text-muted: #4c1d95;
   --text-soft: #475569;
   --border: var(--border-color);
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --footer-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --footer-bg: rgba(255, 255, 255, 0.94);
 
   --folder-back-ed1: linear-gradient(145deg, rgba(167, 139, 250, 0.45), rgba(237, 233, 254, 0.95));
-  --folder-front-ed1: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(237, 233, 254, 0.82));
+  --folder-front-ed1: linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(237, 233, 254, 0.88));
   --folder-back-ed2: linear-gradient(145deg, rgba(56, 189, 248, 0.4), rgba(224, 242, 254, 0.95));
-  --folder-front-ed2: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(224, 242, 254, 0.82));
+  --folder-front-ed2: linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(224, 242, 254, 0.88));
   --sheet-bg: rgba(255, 255, 255, 0.92);
   --sheet-border: rgba(124, 58, 237, 0.22);
-  --hero-gradient-bg: radial-gradient(circle at 18% 20%, rgba(167, 139, 250, 0.22), transparent 50%),
-                      radial-gradient(circle at 82% 15%, rgba(56, 189, 248, 0.18), transparent 50%);
 }
 
 html,
@@ -78,9 +74,7 @@ body {
   max-width: 100%;
   min-height: 100%;
   font-family: "Raleway", "Inter", sans-serif;
-  background-color: var(--bg-color);
-  background-image: var(--hero-gradient-bg);
-  background-attachment: fixed;
+  background: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.35s ease, color 0.35s ease;
   overflow-x: hidden;
@@ -99,7 +93,7 @@ svg {
 .splash {
   position: fixed;
   inset: 0;
-  background: #090314;
+  background: #08020f;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -165,6 +159,11 @@ svg {
   z-index: 100;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar-spacer {
+  width: 70px;
+  flex-shrink: 0;
 }
 
 .navbar-brand {
