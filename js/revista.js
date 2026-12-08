@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---- Selector Interactivo de Carpetas 3D ----
-  const folderCards = Array.from(document.querySelectorAll(".folder-card"));
+  const folderCards = Array.from(document.querySelectorAll(".folder-3d, .folder-card"));
   const editionPanels = Array.from(document.querySelectorAll(".edition-panel"));
   const closeBtns = Array.from(document.querySelectorAll("[data-close-panel]"));
 

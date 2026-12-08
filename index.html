@@ -10,10 +10,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Kinetos - Revista Digital de INNOVART · UNITEC. Desarrollo de Capital Humano, entrevistas, capacitaciones y visitas industriales.">
+    content="Kinetos - Revista Digital de INNOVART · UNITEC. Desarrollo Humano, Innovación Aplicada y Cultura Organizacional.">
   <title>KINETOS · Revista Digital INNOVART - UNITEC</title>
-  <link rel="icon" href="img/innovartnew.png">
-  <link rel="stylesheet" href="css/revista.css?v=13">
+  <link rel="icon" type="image/jpeg" href="img/favicon-innovart.jpg?v=2">
+  <link rel="apple-touch-icon" href="img/favicon-innovart.jpg?v=2">
+  <meta property="og:image" content="img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="css/revista.css?v=18">
   <link
     href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -36,12 +38,12 @@
     </div>
 
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-      <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
       </svg>
-      <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
         <circle cx="12" cy="12" r="5" />
         <line x1="12" y1="1" x2="12" y2="3" />
         <line x1="12" y1="21" x2="12" y2="23" />
@@ -56,36 +58,26 @@
     </button>
   </nav>
 
-  <!-- PORTADA PRINCIPAL -->
-  <main class="lobby-main lobby-cover">
+  <!-- PORTADA EDITORIAL FULL-BLEED (ESTILO VOGUE / GQ DIGITAL) -->
+  <main class="mag-cover">
+    <section class="mag-hero" aria-labelledby="magTitle">
 
-    <!-- HERO SECTION RENOVADO -->
-    <section class="hero-section" aria-labelledby="heroTitle">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-            INNOVART &middot; UNITEC
+      <!-- Fotografía full-bleed con fundido atmosférico inferior -->
+      <div class="mag-hero-media">
+        <img src="/img/IMG-20260723-WA0098(1).jpg" alt="Kinetos - Revista Digital de Innovación y Capital Humano"
+          class="mag-hero-img" loading="eager">
+      </div>
+
+      <!-- Cabecera protagonista montada sobre el fundido -->
+      <div class="mag-hero-inner">
+        <div class="mag-masthead">
+          <div class="mag-masthead-left">
+            <h1 class="mag-title" id="magTitle">KINETOS</h1>
+            <div class="mag-accent-bar" aria-hidden="true"></div>
+            <p class="mag-signature">REVISTA DIGITAL &middot; PROYECTO INNOVART &middot; UNITEC</p>
           </div>
 
-          <h1 class="hero-title" id="heroTitle">KINETOS</h1>
-
-          <p class="hero-subtitle">
-            Revista Digital de Desarrollo de Capital Humano e Innovación en Movimiento
-          </p>
-
-          <p class="hero-welcome">
-            ¡Te damos la bienvenida al espacio oficial de KINETOS! Una revista digital diseñada para
-            <span class="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>
-          </p>
-
-          <div class="hero-meta-row">
-            <span class="hero-pill">Talento &amp; Liderazgo</span>
-            <span class="hero-pill">Capacitaciones</span>
-            <span class="hero-pill">Visitas Industriales</span>
-          </div>
-
-          <div class="hero-cta-wrap">
+          <div class="mag-masthead-cta">
             <a href="ediciones.html" class="btn-ediciones js-transition-link" id="btnExplorarEdiciones">
               <span>Explorar Ediciones</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -96,23 +88,27 @@
           </div>
         </div>
 
-        <!-- Espacio destacado para el banner principal de Kinetos -->
-        <div class="hero-banner-wrap">
-          <!-- Reemplaza el src por tu nuevo banner en img/ cuando esté listo -->
-          <img
-            src="https://images.pexels.com/photos/5965684/pexels-photo-5965684.jpeg?auto=compress&cs=tinysrgb&w=1200"
-            alt="Kinetos - Liderazgo Transformador e Innovación en Movimiento"
-            class="hero-banner-img"
-            loading="eager">
-          <div class="hero-banner-overlay"></div>
-          <div class="hero-banner-caption">
-            <strong>Liderazgo Transformador: Tu Ventaja Competitiva</strong>
-            <span>Ediciones Digitales &middot; Archivo Interactivo INNOVART</span>
-          </div>
+        <!-- Fila Editorial Compacta de 3 Ejes (sin tarjetas ni espacios vacíos) -->
+        <div class="mag-pillars" aria-label="Ejes editoriales de Kinetos">
+          <article class="mag-pillar">
+            <h2><span>01.</span> Desarrollo Humano</h2>
+            <p>Liderazgo consciente, gestión del talento e historias reales que impulsan el crecimiento sostenible.</p>
+          </article>
+
+          <article class="mag-pillar">
+            <h2><span>02.</span> Innovación Aplicada</h2>
+            <p>Ideas en movimiento, formación técnica y experiencias de campo conectadas con la industria actual.</p>
+          </article>
+
+          <article class="mag-pillar">
+            <h2><span>03.</span> Cultura Organizacional</h2>
+            <p>Valores vivos, colaboración estratégica y visión compartida para transformar equipos universitarios y
+              profesionales.</p>
+          </article>
         </div>
       </div>
-    </section>
 
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -121,7 +117,7 @@
         id="currentYear">2026</span></span>
   </footer>
 
-  <script src="js/revista.js?v=11" defer></script>
+  <script src="js/revista.js?v=18" defer></script>
 </body>
 
 </html>
