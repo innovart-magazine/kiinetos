@@ -44,9 +44,6 @@
   --accent2: #a855f7;
 
   /* Carpetas 3D (Dark Mode) */
-  --editorial-accent: #7c3aed;
-  --editorial-line: rgba(124, 58, 237, 0.22);
-
   --folder-back-ed1: linear-gradient(145deg, rgba(64, 20, 108, 0.72), rgba(14, 8, 34, 0.96));
   --folder-front-ed1: linear-gradient(155deg, rgba(111, 66, 193, 0.24), rgba(14, 8, 34, 0.88));
   --folder-back-ed2: linear-gradient(145deg, rgba(12, 62, 96, 0.72), rgba(10, 18, 40, 0.96));
@@ -280,6 +277,7 @@ svg {
 
 .lobby-cover {
   min-height: 100vh;
+  min-height: 100dvh;
   justify-content: center;
 }
 
@@ -394,6 +392,7 @@ body.light-mode .btn-ediciones:hover {
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: 70px;
   padding-bottom: 64px;
   background: var(--bg-color);
@@ -411,6 +410,7 @@ body.light-mode .btn-ediciones:hover {
   position: relative;
   width: 100%;
   height: 60vh;
+  height: 60svh;
   min-height: 340px;
   max-height: 520px;
   overflow: hidden;
@@ -1716,6 +1716,18 @@ body.light-mode .site-footer span {
 
   .edition-panel {
     padding: 20px 16px;
+  }
+
+  .theme-toggle,
+  .back-lobby-link,
+  .summary-close-btn {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .btn-ediciones {
+    min-height: 46px;
   }
 }
 

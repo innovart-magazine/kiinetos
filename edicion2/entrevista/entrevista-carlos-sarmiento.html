@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Cero accidentes por diseño: Carlos Sarmiento, Coordinador de Seguridad y Salud en el Trabajo en Colgate-Palmolive Planta Valencia, analiza ergonomía, eficiencia y bienestar humano.">
+  <title>Carlos Sarmiento · Cero Accidentes por Diseño | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: #110b1d;
+      --border-color: rgba(168, 85, 247, 0.3);
+      --accent-purple: #a855f7;
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.13);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f7f4ff;
+      --border-color: rgba(124, 58, 237, 0.28);
+      --accent-purple: #7c3aed;
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.13);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    .feature-main {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 146px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .feature-main {
+        padding: 164px 28px 104px;
+      }
+    }
+
+    /* ===== Cabecera editorial ===== */
+    .feature-head {
+      max-width: 820px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .feature-kicker {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 14px;
+    }
+
+    .feature-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.9rem, 4.3vw, 3rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+
+    .feature-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .feature-deck {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      line-height: 1.65;
+      color: var(--muted-color);
+      max-width: 64ch;
+      margin: 0 auto;
+    }
+
+    /* ===== Layout Split Editorial + Video Vertical 9:16 ===== */
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    @media (min-width: 880px) {
+      .split-stage {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 56px;
+        padding-top: 40px;
+      }
+    }
+
+    /* ===== Columna Editorial (Izquierda) ===== */
+    .editorial-col {
+      min-width: 0;
+    }
+
+    .speaker-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .speaker-monogram {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(124, 58, 237, 0.08));
+      border: 1.5px solid var(--border-color);
+      font-family: "Raleway", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--accent-purple);
+    }
+
+    .speaker-meta {
+      min-width: 0;
+    }
+
+    .speaker-name {
+      font-family: "Raleway", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin-bottom: 4px;
+    }
+
+    .speaker-name span {
+      color: var(--accent-purple);
+    }
+
+    .speaker-role {
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--muted-color);
+    }
+
+    .speaker-role strong {
+      color: var(--heading-color);
+      font-weight: 600;
+    }
+
+    /* Cuerpo editorial con letra capital morada */
+    .editorial-body {
+      max-width: 62ch;
+    }
+
+    .editorial-body p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.82;
+      color: var(--text-color);
+      margin: 0 0 1.45rem;
+    }
+
+    .editorial-body p:first-child::first-letter {
+      float: left;
+      font-family: "Raleway", sans-serif;
+      font-size: 3.35rem;
+      font-weight: 900;
+      line-height: 0.84;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent-purple);
+    }
+
+    /* Cita editorial destacada */
+    .editorial-pull {
+      margin: 32px 0 36px;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid var(--accent-purple);
+      max-width: 58ch;
+    }
+
+    .editorial-pull p {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.12rem, 2vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--heading-color);
+      margin: 0;
+    }
+
+    /* 3 Pilares editoriales sin cajas genéricas */
+    .pillars-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule-color);
+      max-width: 62ch;
+    }
+
+    .pillars-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin: 0 0 18px;
+    }
+
+    .pillars-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-color);
+      align-items: baseline;
+    }
+
+    .pillar-item:last-child {
+      border-bottom: none;
+    }
+
+    .pillar-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      letter-spacing: 0.06em;
+    }
+
+    .pillar-title {
+      font-family: "Raleway", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 4px;
+    }
+
+    .pillar-desc {
+      font-family: "Inter", sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted-color);
+      margin: 0;
+    }
+
+    /* ===== Columna Video Vertical 9:16 (Derecha Sticky) ===== */
+    .video-col {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 880px) {
+      .video-col {
+        position: sticky;
+        top: 136px;
+        margin: 0;
+      }
+    }
+
+    .shorts-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0d0718;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    html.light-mode .shorts-shell,
+    body.light-mode .shorts-shell {
+      background: #140c24;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Sobrescribe las reglas globales de articulos.css (pointer-events: none y 16/9) */
+    .shorts-shell iframe,
+    .shorts-fullscreen-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: 9 / 16 !important;
+      border: 0;
+      display: block;
+      pointer-events: auto !important;
+    }
+
+    /* Overlay pantalla completa para móviles */
+    .shorts-fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      z-index: 2000;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .shorts-fullscreen-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .shorts-fullscreen-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: 100dvh;
+      background: #000000;
+    }
+
+    .shorts-fullscreen-close {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 2010;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(8, 2, 15, 0.78);
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 150ms var(--ease-out), background-color 180ms ease;
+    }
+
+    .shorts-fullscreen-close:active {
+      transform: scale(0.95);
+    }
+
+    /* Fachada Click-to-Play (carga instantánea) */
+    .shorts-facade {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #0d0718;
+      cursor: pointer;
+      display: block;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .shorts-thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 320ms var(--ease-out), opacity 240ms ease;
+    }
+
+    .shorts-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 2, 15, 0.45) 0%, rgba(8, 2, 15, 0.14) 42%, rgba(8, 2, 15, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .shorts-top-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(8, 2, 15, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .shorts-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #a855f7;
+    }
+
+    .shorts-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124, 58, 237, 0.92);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 12px 32px rgba(124, 58, 237, 0.48);
+      transition: transform 200ms var(--ease-out), background-color 200ms ease;
+    }
+
+    .shorts-play-btn svg {
+      margin-left: 3px;
+    }
+
+    .shorts-bottom-info {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .shorts-bottom-title {
+      display: block;
+      font-family: "Raleway", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .shorts-bottom-sub {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .shorts-facade:hover .shorts-thumb {
+        transform: scale(1.03);
+      }
+
+      .shorts-facade:hover .shorts-play-btn {
+        transform: translate(-50%, -50%) scale(1.07);
+        background: #9333ea;
+      }
+    }
+
+    .shorts-facade:active .shorts-play-btn {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .video-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 2px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted-color);
+    }
+
+    .yt-external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-purple);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 160ms ease, transform 160ms var(--ease-out);
+    }
+
+    .yt-external-link:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .yt-external-link:hover {
+        text-decoration: underline;
+      }
+    }
+
+    /* En móviles colocamos el video primero o justo debajo del perfil */
+    @media (max-width: 879px) {
+      .feature-main {
+        padding: 136px 16px 84px;
+      }
+
+      .feature-head {
+        margin-bottom: 28px;
+      }
+
+      .editorial-body p:first-child::first-letter {
+        font-size: 2.75rem;
+      }
+
+      .video-col {
+        max-width: 310px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shorts-thumb,
+      .shorts-play-btn,
+      .yt-external-link {
+        transition: opacity 160ms ease !important;
+        transform: none !important;
+      }
+
+      .shorts-play-btn {
+        transform: translate(-50%, -50%) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Carlos Sarmiento · Cero Accidentes por Diseño</span>
+    <span class="page-indicator">Video Entrevista</span>
+  </div>
+
+  <main class="feature-main">
+
+    <header class="feature-head">
+      <span class="feature-kicker">Seguridad Industrial · Colgate-Palmolive Valencia</span>
+      <h1 class="feature-title">
+        Cero accidentes por diseño: <span class="highlight">ergonomía, eficiencia y bienestar humano</span>
+      </h1>
+      <p class="feature-deck">
+        Una mirada integral a cómo ingenieros y gerentes transforman los espacios de trabajo al equilibrar productividad, innovación y protección de la vida.
+      </p>
+    </header>
+
+    <div class="split-stage">
+
+      <!-- Columna Editorial -->
+      <article class="editorial-col">
+        <div class="speaker-strip">
+          <div class="speaker-monogram" aria-hidden="true">CS</div>
+          <div class="speaker-meta">
+            <div class="speaker-name"><span>Carlos</span> Sarmiento</div>
+            <div class="speaker-role">
+              Coordinador de Seguridad y Salud en el Trabajo &middot; <strong>Planta Colgate Valencia (Colgate-Palmolive)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-body">
+          <p>
+            Durante décadas, la excelencia operativa se midió casi exclusivamente en indicadores de volumen, velocidad y reducción de costos. Sin embargo, en el escenario empresarial contemporáneo, esa fórmula resulta incompleta.
+          </p>
+          <p>
+            Para los futuros ingenieros y licenciados que asumirán el timón de las organizaciones, el verdadero desafío no radica únicamente en optimizar procesos o maximizar recursos, sino en garantizar que el sistema entero proteja a quienes lo hacen posible.
+          </p>
+          <p>
+            La seguridad industrial ha dejado de ser un requisito normativo en el papel para consolidarse como la variable crítica que define la ética, la sostenibilidad y el liderazgo real dentro de cualquier industria.
+          </p>
+        </div>
+
+        <blockquote class="editorial-pull">
+          <p>
+            “El verdadero desafío no radica únicamente en optimizar procesos o maximizar recursos, sino en garantizar que el sistema entero proteja a quienes lo hacen posible.”
+          </p>
+        </blockquote>
+
+        <section class="pillars-section" aria-label="Ejes de la conversación">
+          <h2 class="pillars-label">Claves del enfoque · Cero accidentes por diseño</h2>
+          <ol class="pillars-list">
+            <li class="pillar-item">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3 class="pillar-title">Ergonomía desde el diseño</h3>
+                <p class="pillar-desc">Concebir estaciones y flujos de trabajo adaptados a las personas antes de que surja el riesgo operativo.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3 class="pillar-title">Eficiencia con bienestar</h3>
+                <p class="pillar-desc">Superar la métrica aislada de volumen y costos para integrar la salud ocupacional como motor de productividad sostenible.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3 class="pillar-title">Liderazgo ético en planta</h3>
+                <p class="pillar-desc">Convertir la seguridad industrial en cultura diaria y compromiso real de ingenieros y gerentes con la protección de la vida.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </article>
+
+      <!-- Columna Video Vertical YouTube Shorts (9:16) -->
+      <aside class="video-col" aria-label="Video entrevista en formato vertical">
+        <div class="shorts-shell" id="shortsPlayer" data-video-id="F7gjjzhZYG4">
+          <button type="button" class="shorts-facade" id="shortsPlayBtn"
+            aria-label="Reproducir video entrevista con Carlos Sarmiento">
+            <img
+              class="shorts-thumb"
+              id="shortsThumb"
+              src="https://i.ytimg.com/vi/F7gjjzhZYG4/oar2.jpg"
+              alt="Miniatura del video entrevista con Carlos Sarmiento"
+              loading="eager"
+              decoding="async">
+            <span class="shorts-scrim" aria-hidden="true"></span>
+            <span class="shorts-top-badge">
+              <span class="shorts-dot" aria-hidden="true"></span>
+              YouTube Short · 9:16
+            </span>
+            <span class="shorts-play-btn" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </span>
+            <span class="shorts-bottom-info">
+              <span class="shorts-bottom-title">Ver cápsula con Carlos Sarmiento</span>
+              <span class="shorts-bottom-sub">Toca para reproducir aquí mismo</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="video-meta-bar">
+          <span>Colgate-Palmolive · Valencia</span>
+          <a href="https://youtube.com/shorts/F7gjjzhZYG4" target="_blank" rel="noopener noreferrer"
+            class="yt-external-link">
+            Ver en YouTube
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+
+    <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Cierre de la 2da Edición</span>
+        <span class="ed2-next-title">Explorar el índice completo de entrevistas y reportajes</span>
+      </div>
+      <a href="../section/entrevistas.html" class="ed2-next-link">
+        Volver al índice <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <!-- Reproductor a pantalla completa en móviles -->
+  <div class="shorts-fullscreen-overlay" id="shortsFullscreen" role="dialog" aria-modal="true"
+    aria-label="Video entrevista en pantalla completa" aria-hidden="true">
+    <button type="button" class="shorts-fullscreen-close" id="shortsFullscreenClose" aria-label="Cerrar video">
+      Cerrar
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="shorts-fullscreen-stage" id="shortsFullscreenStage"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Año actual
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tema Claro / Oscuro
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Fallback de miniatura si oar2.jpg no está disponible para este Short
+      var thumb = document.getElementById("shortsThumb");
+      if (thumb) {
+        var fallbackThumb = function () {
+          if (!thumb.dataset.fallback) {
+            thumb.dataset.fallback = "1";
+            thumb.src = "https://i.ytimg.com/vi/F7gjjzhZYG4/hqdefault.jpg";
+          }
+        };
+        thumb.addEventListener("error", fallbackThumb);
+        thumb.addEventListener("load", function () {
+          if (thumb.naturalWidth <= 120) fallbackThumb();
+        });
+      }
+
+      // Fachada Click-to-Play:
+      // - Escritorio (>= 880px): reproduce inline con controles interactivos completos
+      // - Móvil (< 880px): abre el video en pantalla completa del teléfono
+      var player = document.getElementById("shortsPlayer");
+      var playBtn = document.getElementById("shortsPlayBtn");
+      var fsOverlay = document.getElementById("shortsFullscreen");
+      var fsStage = document.getElementById("shortsFullscreenStage");
+      var fsClose = document.getElementById("shortsFullscreenClose");
+      var mobileMQ = window.matchMedia("(max-width: 879px)");
+
+      function buildYouTubeIframe(id) {
+        var iframe = document.createElement("iframe");
+        iframe.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          encodeURIComponent(id) +
+          "?rel=0&autoplay=1&controls=1&fs=1&playsinline=1&modestbranding=1";
+        iframe.title = "Video entrevista con Carlos Sarmiento - Colgate-Palmolive Valencia";
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        return iframe;
+      }
+
+      function closeFullscreenVideo() {
+        if (!fsOverlay || !fsOverlay.classList.contains("is-open")) return;
+        fsOverlay.classList.remove("is-open");
+        fsOverlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (fsStage) fsStage.innerHTML = "";
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      if (player && playBtn) {
+        playBtn.addEventListener("click", function () {
+          var id = player.getAttribute("data-video-id");
+          var iframe = buildYouTubeIframe(id);
+
+          if (mobileMQ.matches && fsOverlay && fsStage) {
+            fsStage.innerHTML = "";
+            fsStage.appendChild(iframe);
+            fsOverlay.classList.add("is-open");
+            fsOverlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+
+            // Intenta pantalla completa nativa del sistema (Android/Chrome); en iOS usa el overlay 100dvh
+            if (fsOverlay.requestFullscreen) {
+              fsOverlay.requestFullscreen().catch(function () {});
+            } else if (fsOverlay.webkitRequestFullscreen) {
+              try { fsOverlay.webkitRequestFullscreen(); } catch (err) {}
+            }
+          } else {
+            player.innerHTML = "";
+            player.appendChild(iframe);
+          }
+        });
+      }
+
+      if (fsClose) {
+        fsClose.addEventListener("click", closeFullscreenVideo);
+      }
+
+      if (fsOverlay) {
+        fsOverlay.addEventListener("click", function (e) {
+          if (e.target === fsOverlay) closeFullscreenVideo();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeFullscreenVideo();
+      });
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement && fsOverlay && fsOverlay.classList.contains("is-open")) {
+          closeFullscreenVideo();
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

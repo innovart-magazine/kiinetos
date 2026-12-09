@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Más allá de la bolsa de basura: ciencia, logística y voluntariado UNITEC en el Día Mundial de las Playas. Reportaje de divulgación científica de EcoUNITEC en Kinetos 2da Edición.">
+  <title>EcoUNITEC · Más allá de la bolsa de basura | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: #110b1d;
+      --border-color: rgba(168, 85, 247, 0.28);
+      --accent-purple: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.13);
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.13);
+      --deep-bg: linear-gradient(155deg, rgba(30, 14, 62, 0.92) 0%, rgba(12, 10, 34, 0.96) 55%, rgba(15, 23, 54, 0.92) 100%);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f8f5ff;
+      --border-color: rgba(124, 58, 237, 0.26);
+      --accent-purple: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.09);
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.13);
+      --deep-bg: linear-gradient(155deg, #f3eeff 0%, #eef2ff 100%);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Barra fina superior de progreso de lectura (3px, GPU scaleX) */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .read-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--accent-purple);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    /* Contenedor principal del reportaje */
+    .science-main {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 146px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .science-main {
+        padding-top: 164px;
+      }
+    }
+
+    .reading-col {
+      width: 100%;
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Cabecera del reportaje */
+    .science-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 34px;
+    }
+
+    .science-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.95rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .science-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .science-meta {
+      padding: 14px 0;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted-color);
+    }
+
+    .science-meta strong {
+      color: var(--heading-color);
+    }
+
+    .science-meta span {
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    /* Fotografía de apertura */
+    .science-hero-frame {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .science-hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    /* Cuerpo narrativo */
+    .science-body p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.03rem;
+      line-height: 1.76;
+      color: var(--text-color);
+      margin-bottom: 1.3rem;
+      text-wrap: pretty;
+    }
+
+    .science-lead::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3.25rem;
+      font-weight: 900;
+      line-height: 0.8;
+      margin-right: 0.14em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.32rem, 2.6vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--heading-color);
+      border-left: 3px solid var(--accent-purple);
+      padding-left: 1rem;
+      margin: 3rem 0 1.25rem;
+      text-wrap: balance;
+    }
+
+    .section-heading .highlight {
+      color: var(--accent-purple);
+    }
+
+    /* ===== MÓDULO 1: DATO < 5 mm + FLUJO DE BIOACUMULACIÓN ===== */
+    .micro-module {
+      margin: 2.2rem auto;
+      max-width: 68ch;
+      padding: 22px 24px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: var(--accent-soft);
+      border-radius: 14px;
+    }
+
+    .micro-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .micro-stat {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent-purple);
+    }
+
+    .micro-stat-desc {
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--heading-color);
+      flex: 1;
+      min-width: 200px;
+      line-height: 1.45;
+    }
+
+    .bio-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    .bio-step {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--heading-color);
+    }
+
+    .bio-arrow {
+      color: var(--accent-purple);
+      font-weight: 800;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* ===== MÓDULO 2: FOTO LOGÍSTICA + BARRA DE PROTOCOLOS ===== */
+    .field-figure {
+      width: 100%;
+      max-width: 920px;
+      margin: 2.2rem auto 1.4rem;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .field-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .protocol-strip {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto 2.2rem;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+    }
+
+    .protocol-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--heading-color);
+    }
+
+    .protocol-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    /* ===== SECCIÓN ESPECIAL: BAJO LOS 12 METROS ===== */
+    .deep-dive {
+      width: 100%;
+      max-width: 920px;
+      margin: 3.4rem auto;
+      padding: clamp(28px, 4.5vw, 48px) clamp(20px, 4.5vw, 48px);
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--deep-bg);
+    }
+
+    .deep-inner {
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .deep-depth {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .deep-dive h2 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.16;
+      color: var(--heading-color);
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+
+    .deep-dive h2 span {
+      color: var(--accent-purple);
+    }
+
+    .deep-dive p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.76;
+      color: var(--text-color);
+      margin-bottom: 1.4rem;
+    }
+
+    .dive-protocols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    @media (min-width: 640px) {
+      .dive-protocols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .dive-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dive-item span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+    }
+
+    .dive-item strong {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--heading-color);
+    }
+
+    /* ===== MÉTRICAS REALES: 3 PILARES EN FILA NUMERADA ===== */
+    .pillars-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 2.2rem auto 2.8rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    @media (min-width: 768px) {
+      .pillars-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pillar-col {
+      padding: 22px 0;
+    }
+
+    .pillar-col + .pillar-col {
+      border-top: 1px solid var(--rule-color);
+    }
+
+    @media (min-width: 768px) {
+      .pillar-col {
+        padding: 24px 24px 24px 0;
+      }
+
+      .pillar-col + .pillar-col {
+        border-top: none;
+        border-left: 1px solid var(--rule-color);
+        padding-left: 24px;
+      }
+
+      .pillar-col:last-child {
+        padding-right: 0;
+      }
+    }
+
+    .pillar-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .pillar-col h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .pillar-col p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted-color);
+      margin: 0;
+    }
+
+    /* Foto de cierre bajo palmeras + créditos oficiales */
+    .closing-split {
+      width: 100%;
+      max-width: 920px;
+      margin: 2.6rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .closing-split {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 36px;
+      }
+    }
+
+    .closing-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .closing-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .official-credits {
+      padding-top: 20px;
+      border-top: 2px solid var(--accent-purple);
+    }
+
+    .official-credits h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--heading-color);
+      margin: 0 0 6px;
+    }
+
+    .official-credits .line-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .official-credits p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--muted-color);
+      margin-bottom: 10px;
+    }
+
+    .official-credits strong {
+      color: var(--heading-color);
+    }
+
+    @media (max-width: 600px) {
+      .science-main {
+        padding: 136px 16px 84px;
+      }
+
+      .science-lead::first-letter {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Barra fina superior de progreso de lectura (3px) -->
+  <div class="read-progress" aria-hidden="true">
+    <div class="read-progress-bar" id="readProgressBar"></div>
+  </div>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">EcoUNITEC · Día Mundial de las Playas</span>
+    <span class="page-indicator">Divulgación Científica</span>
+  </div>
+
+  <main class="science-main">
+
+    <header class="science-header">
+      <h1 class="science-title">
+        Más allá de la bolsa de basura: <span class="highlight">ciencia, logística y voluntariado UNITEC</span> en el Día Mundial de las Playas
+      </h1>
+      <div class="science-meta">
+        <span>Equipo EcoUNITEC</span> &middot; Línea de Investigación Desarrollo Sostenible &middot; <strong>Puerto Cabello &mdash; Guacara</strong>
+      </div>
+    </header>
+
+    <div class="science-hero-frame">
+      <img src="../media/eco-unitec/eco-unitec-playa.webp" alt="Voluntarios de EcoUNITEC frente al mar en el Día Mundial de las Playas" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+
+    <article class="science-body">
+      <!-- Apertura -->
+      <div class="reading-col">
+        <p class="science-lead">
+          A las siete de la mañana, antes de que el sol empiece a quemar la arena de Puerto Cabello, decenas de voluntarios inician su labor entre guantes, bolsas, tapas, colillas, nailon y fragmentos plásticos diminutos. Al cierre, las fotos frente a los sacos apilados y el regreso hacia nuestra sede universitaria en Guacara dejan una pregunta de fondo: ¿estamos curando el océano o solo barriendo un síntoma que regresa con la marea?
+        </p>
+        <p>
+          Desde el equipo <strong>EcoUNITEC</strong> abordamos estas jornadas con un mensaje central: <strong>romper la ilusión de lejanía</strong>. Los residuos costeros nacieron en nuestras ciudades, cuencas y drenajes; participar es asumir responsabilidad directa sobre nuestra huella de consumo e invitar a la comunidad UNITEC a sumarse a esta causa ambiental.
+        </p>
+
+        <!-- Sección 1: Origen Urbano y Microplásticos -->
+        <h2 class="section-heading">El origen urbano y el impacto de los <span class="highlight">microplásticos</span></h2>
+        <p>
+          Limpiar una costa una vez al año equivale a actuar &ldquo;al final del tubo&rdquo;: ataca la consecuencia y no el origen. Las jornadas puntuales no bastan por sí solas para frenar la contaminación marina mientras persistan fallas en la recolección urbana, vertederos cerca de quebradas y el consumo excesivo de plásticos de un solo uso que la marea devuelve en semanas.
+        </p>
+        <p>
+          El problema se agrava cuando el residuo se vuelve invisible: bajo radiación ultravioleta, salinidad y oleaje, los envases se fotodegradan en microplásticos menores a cinco milímetros. En los ecosistemas acuáticos de la región, estas partículas adsorben contaminantes orgánicos persistentes y metales pesados; al ser confundidas con plancton por peces filtradores, crustáceos y moluscos, entran en la cadena trófica y se bioacumulan hasta llegar a nuestro plato.
+        </p>
+      </div>
+
+      <!-- Módulo compacto: < 5 mm + Flujo de Bioacumulación -->
+      <section class="micro-module" aria-label="Dato de microplásticos y bioacumulación">
+        <div class="micro-top">
+          <span class="micro-stat">&lt; 5 mm</span>
+          <span class="micro-stat-desc">Tamaño de los microplásticos invisibles que adsorben contaminantes persistentes y metales pesados en el ecosistema marino.</span>
+        </div>
+        <div class="bio-flow" aria-label="Flujo de bioacumulación">
+          <span class="bio-step">Fotodegradación</span>
+          <span class="bio-arrow" aria-hidden="true">&rarr;</span>
+          <span class="bio-step">Plancton</span>
+          <span class="bio-arrow" aria-hidden="true">&rarr;</span>
+          <span class="bio-step">Fauna marina</span>
+          <span class="bio-arrow" aria-hidden="true">&rarr;</span>
+          <span class="bio-step">Consumo humano</span>
+        </div>
+      </section>
+
+      <!-- Sección 2: Logística y Seguridad en Terreno -->
+      <div class="reading-col">
+        <h2 class="section-heading">Logística, seguridad y <span class="highlight">caracterización en terreno</span></h2>
+        <p>
+          Movilizar a decenas o cientos de voluntarios hacia el litoral carabobeño implica retos logísticos y de seguridad que exigen planificación y liderazgo previo mediante la formación de <strong>capitanes de playa</strong>. En franjas abiertas, los participantes enfrentan golpes de calor, deshidratación y lesiones por vidrios rotos, anzuelos oxidados, latas cortantes o desechos bioinfecciosos.
+        </p>
+      </div>
+
+      <!-- Foto grupal Centro Social + Barra limpia de protocolos -->
+      <div class="field-figure">
+        <img src="../media/eco-unitec/eco-unitec-grupo.webp" alt="Equipo de voluntarios EcoUNITEC reunidos antes de la jornada en el Centro Social" loading="lazy" decoding="async">
+      </div>
+
+      <div class="protocol-strip" aria-label="Protocolos de los Capitanes de Playa">
+        <span class="protocol-item"><span class="protocol-dot"></span>Calzado cerrado</span>
+        <span class="protocol-item"><span class="protocol-dot"></span>Guantes carnaza / nitrilo</span>
+        <span class="protocol-item"><span class="protocol-dot"></span>Hidratación</span>
+        <span class="protocol-item"><span class="protocol-dot"></span>Planillas de caracterización</span>
+        <span class="protocol-item"><span class="protocol-dot"></span>Disposición controlada</span>
+      </div>
+
+      <div class="reading-col">
+        <p>
+          Para evitar que lo recolectado regrese al mar o termine en un vertedero a cielo abierto sin control, la clave es la <strong>caracterización técnica</strong>. Aunque la salinidad, el deterioro y las limitaciones logísticas actuales impiden el reciclaje directo en sitio, los voluntarios guiados por los capitanes clasifican y contabilizan los residuos en planillas estandarizadas y los pesan en estación. Luego, los desechos pasan a puntos de acopio temporal demarcados para su entrega ordenada al aseo urbano municipal y traslado a sitios de disposición final autorizados, generando datos útiles para prevenir desde el origen.
+        </p>
+      </div>
+
+      <!-- Sección Especial: Bajo los 12 Metros -->
+      <section class="deep-dive" aria-labelledby="deepTitle">
+        <div class="deep-inner">
+          <span class="deep-depth">Profundidad · Hasta 12 metros · PADI Scuba Diver</span>
+          <h2 id="deepTitle">Lo que ocurre <span>bajo los 12 metros</span></h2>
+          <p>
+            Donde el voluntariado terrestre no llega comienza otro escenario. Según relata nuestra profesora del Equipo EcoUNITEC, <strong>Lic. Esp. Dilcia Artigas</strong> —buzo certificada PADI Scuba Diver hasta 12 metros de profundidad—, en el fondo marino de las costas de Carabobo se observa de primera mano la acumulación de residuos en zonas arrecifales y praderas de pastos marinos.
+          </p>
+          <p>
+            Plásticos densos, latas, vidrios y cauchos se depositan sobre el sustrato, envolviendo corales y esponjas que tardan décadas en crecer, junto a <strong>&ldquo;redes fantasmas&rdquo;</strong> que atrapan fauna indefinidamente y raspan el ecosistema bentónico. Extraerlos exige protocolos estrictos de buceo ambiental para no dañar el lecho marino ni comprometer la seguridad del buzo:
+          </p>
+
+          <div class="dive-protocols" aria-label="Protocolo de buceo ambiental">
+            <div class="dive-item">
+              <span>01 · Control</span>
+              <strong>Flotabilidad neutra</strong>
+            </div>
+            <div class="dive-item">
+              <span>02 · Liberación</span>
+              <strong>Tijeras de corte preciso</strong>
+            </div>
+            <div class="dive-item">
+              <span>03 · Extracción</span>
+              <strong>Bolsas de malla</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 4: Métricas Reales y Llamado a 2027 -->
+      <div class="reading-col">
+        <h2 class="section-heading">Cambios observados, métricas reales y <span class="highlight">llamado a 2027</span></h2>
+        <p>
+          Medir el éxito solo por los kilogramos recogidos es engañoso: recolectar más basura cada año indicaría mayor contaminación. En las playas intervenidas con continuidad, los cambios más visibles son la reducción de colillas y vasos descartables dejados por bañistas locales y la incorporación de comerciantes y lancheros al cuidado del entorno. Para el Equipo EcoUNITEC, el éxito real se sostiene en tres pilares:
+        </p>
+      </div>
+
+      <section class="pillars-row" aria-label="Los 3 pilares del éxito real de EcoUNITEC">
+        <div class="pillar-col">
+          <span class="pillar-num">01</span>
+          <h3>Calidad de los datos de caracterización</h3>
+          <p>Información técnica estandarizada para orientar políticas reales de prevención desde el origen.</p>
+        </div>
+        <div class="pillar-col">
+          <span class="pillar-num">02</span>
+          <h3>Remoción efectiva con disposición controlada</h3>
+          <p>Acopio demarcado y entrega ordenada hacia sitios de disposición final autorizados.</p>
+        </div>
+        <div class="pillar-col">
+          <span class="pillar-num">03</span>
+          <h3>Cambio de conducta al volver a casa</h3>
+          <p>Transformar hábitos cotidianos de consumo más allá de la jornada en la playa.</p>
+        </div>
+      </section>
+
+      <div class="reading-col">
+        <p>
+          El impacto global de esta crisis —evidenciado en cetáceos hallados sin vida con decenas de kilos de plásticos en sus estómagos— exige pasar de la foto en redes a la acción. Rumbo a <strong>2027</strong>, como parte de la UNITEC, invitamos a estudiantes, docentes y egresados a integrarse como voluntarios, formarse como capitanes de playa y transformar estos datos en soluciones reales desde el aula y la industria.
+        </p>
+      </div>
+
+      <!-- Foto de cierre bajo palmeras + Créditos oficiales -->
+      <section class="closing-split" aria-label="Cierre de jornada y créditos EcoUNITEC">
+        <div class="closing-photo">
+          <img src="../media/eco-unitec/eco-unitec-palmeras.webp" alt="Equipo EcoUNITEC con los sacos recolectados bajo las palmeras" loading="lazy" decoding="async">
+        </div>
+
+        <div class="official-credits">
+          <h3>Equipo EcoUNITEC</h3>
+          <span class="line-sub">Línea de Investigación Desarrollo Sostenible · UNITEC</span>
+          <p><strong>Docentes consultores:</strong> Lic. Esp. Dilcia Artigas Ramírez y Lic. Veronika Storaci.</p>
+          <p><strong>Coordinación y participación estudiantil:</strong> Preparadores líderes y estudiantes que conforman el equipo EcoUNITEC.</p>
+        </div>
+      </section>
+    </article>
+
+    <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
+        <span class="ed2-next-title">Ing. Anais Latouche · Ingeniería Sistémica y Mejora Continua</span>
+      </div>
+      <a href="../entrevista/entrevista-anais-latouche.html" class="ed2-next-link">
+        Siguiente artículo <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Toggle Dark / Light Mode
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Barra de progreso de lectura (3px, compositor GPU scaleX)
+      var progressBar = document.getElementById("readProgressBar");
+      if (progressBar) {
+        var ticking = false;
+        function updateProgress() {
+          var scrollTop = window.scrollY || document.documentElement.scrollTop;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+          progressBar.style.transform = "scaleX(" + ratio + ")";
+          ticking = false;
+        }
+        window.addEventListener("scroll", function () {
+          if (!ticking) {
+            window.requestAnimationFrame(updateProgress);
+            ticking = true;
+          }
+        }, { passive: true });
+        updateProgress();
+      }
+    });
+  </script>
+</body>
+
+</html>

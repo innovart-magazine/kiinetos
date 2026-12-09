@@ -14,6 +14,7 @@
   <title>Lcda. Ingrid Peterson · Neurodivergencia en el Presente | KINETOS</title>
   <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
   <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -21,23 +22,23 @@
     rel="stylesheet">
   <style>
     :root {
-      --ed2-purple: #a855f7;
+      --ed2-purple: var(--accent-purple);
       --ed2-purple-deep: #8e24aa;
-      --ed2-rule: rgba(168, 85, 247, 0.25);
-      --ed2-muted: #b8c2d6;
-      --ed2-heading: #ffffff;
-      --ed2-portrait-bg: #161124;
+      --ed2-rule: var(--border-color);
+      --ed2-muted: var(--muted-color);
+      --ed2-heading: var(--heading-color);
+      --ed2-portrait-bg: var(--card-bg);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     html.light-mode,
     body.light-mode {
-      --ed2-purple: #7c3aed;
+      --ed2-purple: var(--accent-purple);
       --ed2-purple-deep: #6d28d9;
-      --ed2-rule: rgba(124, 58, 237, 0.22);
-      --ed2-muted: #475569;
-      --ed2-heading: #0f172a;
-      --ed2-portrait-bg: #ede9fe;
+      --ed2-rule: var(--border-color);
+      --ed2-muted: var(--muted-color);
+      --ed2-heading: var(--heading-color);
+      --ed2-portrait-bg: var(--card-bg);
     }
 
     ::selection {
@@ -265,7 +266,7 @@
           <div class="interviewee-strip">
             <div class="interviewee-portrait" aria-label="Retrato de la Lcda. Ingrid Peterson">
               <!-- Cuando tengas la foto, reemplaza las iniciales por:
-              <img src="../media/ingrid-peterson.webp" alt="Lcda. Ingrid Peterson">
+              <img src="../media/ingrid-peterson.webp" alt="Lcda. Ingrid Peterson" loading="lazy" decoding="async">
               -->
               IP
             </div>
@@ -357,6 +358,16 @@
             <strong>Centro de Atención Integral San Rafael</strong> &middot; Guacara, Edo. Carabobo<br>
             Instagram: <strong>@cent.atención_sanrafael</strong>
           </div>
+
+          <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+            <div class="ed2-next-meta">
+              <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
+              <span class="ed2-next-title">Lic. Erick Marín · Música y Desarrollo Cognitivo</span>
+            </div>
+            <a href="entrevista-erick-marin.html" class="ed2-next-link">
+              Siguiente artículo <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </nav>
         </div>
       </div>
 

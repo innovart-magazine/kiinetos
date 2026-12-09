@@ -1,9 +1,16 @@
 /* ===== BASE STYLES ===== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Raleway', sans-serif;
   background: #08020f;
   color: #fff;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   overflow-y: auto;
 }
@@ -387,16 +394,86 @@ body.light-mode .text-gray-300:hover {
 @media (max-width: 768px) {
   .global-navbar {
     padding: 0 12px;
+    gap: 8px;
   }
 
   .nav-center-link {
     position: static;
     transform: none;
     font-size: 16px;
+    white-space: nowrap;
   }
 
   .nav-brand-title {
     font-size: 12px;
+  }
+
+  .nav-search-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-navbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .nav-brand {
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .nav-brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .nav-brand-title {
+    font-size: 11px;
+  }
+
+  .nav-brand-sub {
+    font-size: 8.5px;
+  }
+
+  .nav-center-link {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .nav-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 10px;
+    justify-content: center;
+  }
+
+  .card-button,
+  .back-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .theme-label {
+    display: none;
   }
 }
 

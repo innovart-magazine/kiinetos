@@ -14,6 +14,7 @@
   <title>Dr. Yaso Sede Guacara · Que una sonrisa sea tu medicina | KINETOS</title>
   <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
   <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -21,27 +22,25 @@
     rel="stylesheet">
   <style>
     :root {
-      --rep-bg: #08020f;
-      --rep-surface: #110b1d;
-      --accent-purple: #a855f7;
-      --rep-rule: rgba(255, 255, 255, 0.13);
-      --rep-rule-purple: rgba(168, 85, 247, 0.35);
-      --rep-heading: #ffffff;
-      --rep-body: #e2e8f0;
-      --rep-muted: #aeb9ce;
+      --rep-bg: var(--bg-color);
+      --rep-surface: var(--card-bg);
+      --rep-rule: var(--rule-color);
+      --rep-rule-purple: var(--border-color);
+      --rep-heading: var(--heading-color);
+      --rep-body: var(--text-color);
+      --rep-muted: var(--muted-color);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     html.light-mode,
     body.light-mode {
-      --rep-bg: #ffffff;
-      --rep-surface: #f7f4ff;
-      --accent-purple: #7c3aed;
-      --rep-rule: rgba(15, 23, 42, 0.13);
-      --rep-rule-purple: rgba(124, 58, 237, 0.32);
-      --rep-heading: #0f172a;
-      --rep-body: #1e293b;
-      --rep-muted: #475569;
+      --rep-bg: var(--bg-color);
+      --rep-surface: var(--card-bg);
+      --rep-rule: var(--rule-color);
+      --rep-rule-purple: var(--border-color);
+      --rep-heading: var(--heading-color);
+      --rep-body: var(--text-color);
+      --rep-muted: var(--muted-color);
     }
 
     *,
@@ -788,6 +787,16 @@
       </section>
     </article>
 
+    <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
+        <span class="ed2-next-title">EcoUNITEC · Más allá de la bolsa de basura</span>
+      </div>
+      <a href="../articulos/ecounitec.html" class="ed2-next-link">
+        Siguiente artículo <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- LIGHTBOX PANTALLA COMPLETA -->
@@ -795,7 +804,7 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&#10005;</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
     <div class="lightbox-stage">
-      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" decoding="async">
     </div>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente foto">›</button>
   </div>
