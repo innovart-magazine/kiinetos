@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Entrevista a la Ing. Anais L. Latouche A., Coordinadora de Mejora Continua en Mondelēz International Venezuela, sobre ingeniería sistémica, mejora continua y sostenibilidad.">
+  <title>Ing. Anais Latouche · Ingeniería Sistémica y Mejora Continua | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: #110b1d;
+      --border-color: rgba(168, 85, 247, 0.3);
+      --accent-purple: #a855f7;
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.13);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f7f4ff;
+      --border-color: rgba(124, 58, 237, 0.28);
+      --accent-purple: #7c3aed;
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.13);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    .interview-main {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 146px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .interview-main {
+        padding-top: 162px;
+      }
+    }
+
+    /* ===== Cabecera de la entrevista ===== */
+    .interview-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .interview-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.85rem, 4.2vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+
+    .interview-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .interview-deck {
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted-color);
+      max-width: 62ch;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    .interviewee-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+      margin: 0 auto 30px;
+      max-width: 780px;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .interviewee-portrait {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .interviewee-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .interviewee-meta {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .interviewee-name {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin-bottom: 4px;
+    }
+
+    .interviewee-name span {
+      color: var(--accent-purple);
+    }
+
+    .interviewee-role {
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted-color);
+    }
+
+    /* ===== Barra de progreso + contador ===== */
+    .stepper-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--rule-color);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      display: block;
+      height: 100%;
+      width: 20%;
+      border-radius: inherit;
+      background: var(--accent-purple);
+      transition: width 320ms var(--ease-out);
+    }
+
+    .progress-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted-color);
+      white-space: nowrap;
+    }
+
+    .progress-counter span {
+      color: var(--accent-purple);
+    }
+
+    /* ===== Pestañas (deslizables en móvil, centradas completas en escritorio sin cortes) ===== */
+    .axis-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--rule-color);
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    @media (min-width: 768px) {
+      .axis-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+      }
+    }
+
+    .axis-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .axis-tab {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--rule-color);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted-color);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .axis-tab .tab-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--accent-purple);
+    }
+
+    .axis-tab:active {
+      transform: scale(0.97);
+    }
+
+    .axis-tab.is-active {
+      color: var(--heading-color);
+      border-color: var(--accent-purple);
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .axis-tab:not(.is-active):hover {
+        color: var(--heading-color);
+        border-color: var(--border-color);
+      }
+    }
+
+    /* ===== Paneles ===== */
+    .axis-panel {
+      display: none;
+      padding-top: 26px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 300ms var(--ease-out), transform 360ms var(--ease-out);
+    }
+
+    .axis-panel.is-shown {
+      display: block;
+    }
+
+    .axis-panel.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .axis-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .axis-question {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--heading-color);
+      border-left: 3px solid var(--accent-purple);
+      padding-left: 1rem;
+      margin: 0 0 1.4rem;
+      text-wrap: balance;
+    }
+
+    .axis-question .highlight {
+      color: var(--accent-purple);
+    }
+
+    .axis-body {
+      max-width: 72ch;
+    }
+
+    .axis-body p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text-color);
+      margin-bottom: 1.25rem;
+      text-wrap: pretty;
+    }
+
+    .axis-body > p:first-child::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 0.82;
+      margin-right: 0.14em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    /* ===== Cita destacada con botón de copiado ===== */
+    .pull-quote {
+      margin: 1.8rem 0 0.4rem;
+      padding: 0.3rem 0 0.3rem 1.3rem;
+      border-left: 3px solid var(--accent-purple);
+      max-width: 72ch;
+    }
+
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.1rem, 2.1vw, 1.32rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--heading-color);
+      text-wrap: balance;
+    }
+
+    .pull-quote-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pull-quote cite {
+      font-family: "Inter", sans-serif;
+      font-style: normal;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted-color);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--muted-color);
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copy-btn.is-copied {
+      color: var(--accent-purple);
+      border-color: var(--accent-purple);
+      background: rgba(168, 85, 247, 0.1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .copy-btn:hover {
+        color: var(--heading-color);
+        border-color: var(--accent-purple);
+      }
+    }
+
+    /* ===== Cierre del eje 05 ===== */
+    .advice-closing {
+      margin-top: 2rem;
+      max-width: 72ch;
+      padding: 1.3rem 1.4rem;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      background: var(--card-bg);
+    }
+
+    .advice-closing h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin: 0 0 8px;
+    }
+
+    .advice-closing p {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--heading-color);
+      margin: 0;
+    }
+
+    .specialties {
+      margin-top: 1.6rem;
+      max-width: 72ch;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule-color);
+      font-family: "Inter", sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--muted-color);
+    }
+
+    .specialties strong {
+      color: var(--heading-color);
+    }
+
+    .specialties span {
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    /* ===== Navegación inferior ===== */
+    .step-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--heading-color);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .step-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .step-btn:hover:not(:disabled) {
+        border-color: var(--accent-purple);
+      }
+    }
+
+    /* Columna de lectura centrada: todo el contenido de cada eje comparte el mismo ancho y el mismo eje central.
+       Se usa rem (no ch) para que el ancho no cambie según la fuente de cada elemento. */
+    .axis-panel > *,
+    .step-nav {
+      width: 100%;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* El subtítulo se alinea con el texto de la pregunta (borde 3px + padding 1rem) */
+    .axis-panel > .axis-kicker {
+      padding-left: calc(3px + 1rem);
+    }
+
+    @media (max-width: 600px) {
+      .interview-main {
+        padding: 136px 16px 84px;
+      }
+
+      .axis-body > p:first-child::first-letter {
+        font-size: 2.5rem;
+      }
+
+      .step-btn {
+        padding: 11px 16px;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .axis-panel,
+      .progress-fill,
+      .axis-tab,
+      .copy-btn,
+      .step-btn {
+        transition: opacity 160ms ease !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Ing. Anais Latouche · Ingeniería Sistémica y Mejora Continua</span>
+    <span class="page-indicator" id="headerCounter">Eje 1 / 5</span>
+  </div>
+
+  <main class="interview-main">
+
+    <header class="interview-head">
+      <h1 class="interview-title">
+        Ingeniería Sistémica: <span class="highlight">ecosistemas donde máquinas, datos y personas trabajan juntos</span>
+      </h1>
+      <p class="interview-deck">
+        Desde las plantas de Mondelēz International en Valencia y Barquisimeto, la Ing. Anais Latouche analiza la convergencia entre automatización, mejora continua, transferencia de conocimiento y sostenibilidad.
+      </p>
+    </header>
+
+    <div class="interviewee-strip">
+      <div class="interviewee-portrait">
+        <img src="../media/anais-latouche.webp" alt="Ing. Anais L. Latouche A." loading="eager" decoding="async">
+      </div>
+      <div class="interviewee-meta">
+        <div class="interviewee-name">Ing. <span>Anais L. Latouche A.</span></div>
+        <div class="interviewee-role">
+          Coordinadora de Mejora Continua &middot; <strong>Mondelēz International</strong> (Plantas Valencia y Barquisimeto, Venezuela).
+        </div>
+      </div>
+    </div>
+
+    <!-- Progreso -->
+    <div class="stepper-top">
+      <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+      <span class="progress-counter" id="progressCounter" aria-live="polite"><span>01</span> / 05</span>
+    </div>
+
+    <!-- Pestañas -->
+    <div class="axis-tabs" id="axisTabs" role="tablist" aria-label="Ejes temáticos de la entrevista">
+      <button type="button" class="axis-tab is-active" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="tab-num">01</span>Ecosistemas &amp; Datos</button>
+      <button type="button" class="axis-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false"><span class="tab-num">02</span>Pensamiento Sistémico</button>
+      <button type="button" class="axis-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false"><span class="tab-num">03</span>Ingeniería Invisible</button>
+      <button type="button" class="axis-tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false"><span class="tab-num">04</span>Cerrando Brechas</button>
+      <button type="button" class="axis-tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false"><span class="tab-num">05</span>Eficiencia &amp; Sostenibilidad</button>
+    </div>
+
+    <!-- Eje 01 -->
+    <section class="axis-panel is-shown is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <p class="axis-kicker">Automatización y sistemas en tiempo real</p>
+      <h2 class="axis-question">¿Qué <span class="highlight">innovación ingenieril</span> consideras que ha transformado más la vida cotidiana en las últimas décadas y por qué?</h2>
+      <div class="axis-body">
+        <p>La convergencia entre automatización y sistemas de información en tiempo real. No me refiero a sensores o robots aislados, sino a la integración entre el mundo físico de una planta y el mundo digital de los datos, trabajando juntos como un solo sistema.</p>
+        <p>Esa lógica —reemplazar tareas repetitivas por sistemas inteligentes y redirigir la capacidad humana hacia el análisis y la mejora— es lo que ha transformado desde cómo producimos alimentos hasta cómo nos comunicamos. En la industria de consumo masivo, por ejemplo, la inspección automatizada ha permitido elevar los estándares de calidad y seguridad alimentaria a niveles que serían imposibles de sostener de forma puramente manual, liberando al mismo tiempo talento humano para tareas de mayor valor agregado.</p>
+      </div>
+      <figure class="pull-quote">
+        <blockquote>La ingeniería dejó de ser solo construir máquinas; ahora diseña ecosistemas donde las máquinas, los datos y las personas trabajan juntos.</blockquote>
+        <div class="pull-quote-foot">
+          <cite>Ing. Anais L. Latouche A.</cite>
+          <button type="button" class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copiar cita</span></button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Eje 02 -->
+    <section class="axis-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+      <p class="axis-kicker">Del problema aislado a la cadena de valor</p>
+      <h2 class="axis-question">¿Cómo ha cambiado el rol del ingeniero al pasar de resolver problemas aislados a <span class="highlight">diseñar sistemas complejos e interconectados</span>?</h2>
+      <div class="axis-body">
+        <p>El ingeniero de hoy ya no puede darse el lujo de mirar solo su estación de trabajo. Tiene que entender la cadena de valor completa, desde la materia prima hasta el producto terminado que sale de la planta y cómo cada decisión en un punto impacta aguas arriba y aguas abajo.</p>
+        <p>En la mejora continua eso se hace muy tangible. Cuando trabajas en optimización de líneas, por ejemplo, no estás simplemente redistribuyendo recursos; estás rediseñando un sistema. Tienes que considerar tiempos de ciclo, restricciones de los equipos, competencias del personal, estándares de calidad y objetivos de costo, todo al mismo tiempo. Cambiar una variable toca todas las demás.</p>
+        <p>El ingeniero moderno es, esencialmente, un <strong>pensador sistémico</strong>. Necesita dominar herramientas técnicas, sí, pero también entender de gestión del cambio, de análisis de datos y de trabajo colaborativo con áreas que antes parecían ajenas: mantenimiento, calidad, almacén y planificación.</p>
+      </div>
+      <figure class="pull-quote">
+        <blockquote>El ingeniero moderno es, esencialmente, un pensador sistémico. La ingeniería ya no es una disciplina de escritorio ni de piso de planta exclusivamente; es una disciplina de integración.</blockquote>
+        <div class="pull-quote-foot">
+          <cite>Ing. Anais L. Latouche A.</cite>
+          <button type="button" class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copiar cita</span></button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Eje 03 -->
+    <section class="axis-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+      <p class="axis-kicker">Control de proceso, trazabilidad y ciudad</p>
+      <h2 class="axis-question">Cuando miras una ciudad o una industria moderna, ¿qué elementos de ingeniería <span class="highlight">pasan desapercibidos</span>, pero son esenciales para que todo funcione?</h2>
+      <div class="axis-body">
+        <p>En la industria alimentaria, el ejemplo perfecto es el control de proceso. Cuando un consumidor toma un producto del anaquel, espera que tenga el mismo sabor, la misma textura y el mismo aspecto que la última vez. Lo que no ve es que detrás de esa consistencia hay decenas de variables que se monitorean y ajustan continuamente para garantizar que cada unidad cumpla con el estándar.</p>
+        <p>Tampoco se ve la logística interna: cómo se paletiza, cómo se almacena, cómo se asegura la trazabilidad de cada lote. Un defecto que parece menor en cualquiera de esas etapas puede generar reprocesos o, peor aún, producto que no cumple la expectativa del consumidor. En una ciudad pasa lo mismo: nadie piensa en la ingeniería detrás del agua que sale del grifo, la estabilidad de la red eléctrica o el diseño de las intersecciones viales.</p>
+      </div>
+      <figure class="pull-quote">
+        <blockquote>La mejor ingeniería es la que funciona tan bien que se vuelve invisible. Y eso, paradójicamente, es el mayor logro y reto de nuestra profesión: que nuestro trabajo se note solo cuando falla.</blockquote>
+        <div class="pull-quote-foot">
+          <cite>Ing. Anais L. Latouche A.</cite>
+          <button type="button" class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copiar cita</span></button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Eje 04 -->
+    <section class="axis-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+      <p class="axis-kicker">Democratización y transferencia de conocimiento en Venezuela</p>
+      <h2 class="axis-question">¿De qué manera la ingeniería ha <span class="highlight">acortado brechas de acceso</span> y dónde persisten brechas por cerrar?</h2>
+      <div class="axis-body">
+        <p>La ingeniería ha sido el gran democratizador silencioso. La producción en masa hizo que bienes que antes eran lujo —desde alimentos procesados hasta dispositivos electrónicos— estuvieran al alcance de millones. Las telecomunicaciones conectaron comunidades remotas y la ingeniería biomédica llevó diagnósticos que antes requerían hospitales enteros a dispositivos portátiles.</p>
+        <p>Pero las brechas persisten, y en Latinoamérica las vemos de cerca. En Venezuela, por ejemplo, mantener una operación industrial de clase mundial con restricciones de suministro de repuestos, fluctuaciones energéticas y limitaciones de acceso a tecnología de punta es un desafío diario. Ahí es donde la ingeniería de mejora continua cobra un valor enorme: <strong>no siempre se trata de tener la última tecnología, sino de optimizar lo que tienes</strong>. La brecha más grande que queda por cerrar es la de transferencia de conocimiento.</p>
+      </div>
+      <figure class="pull-quote">
+        <blockquote>Que un estudiante de Ingeniería de Producción conozca metodologías como Lean, Six Sigma y TPM desde la universidad y las lleve a donde trabaje es, en sí mismo, una forma de cerrar esa brecha.</blockquote>
+        <div class="pull-quote-foot">
+          <cite>Ing. Anais L. Latouche A.</cite>
+          <button type="button" class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copiar cita</span></button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Eje 05 -->
+    <section class="axis-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5">
+      <p class="axis-kicker">Equilibrio entre costo, operación y huella ambiental</p>
+      <h2 class="axis-question">En un mundo con recursos limitados, ¿cómo equilibras <span class="highlight">eficiencia, costo y sostenibilidad ambiental</span> al tomar una decisión técnica?</h2>
+      <div class="axis-body">
+        <p>En Mejora Continua, ese equilibrio es el pan de cada día. Cada proyecto tiene un <strong>&ldquo;Qué&rdquo;</strong> (el problema u oportunidad), un <strong>&ldquo;Cómo&rdquo;</strong> (la solución técnica) y un <strong>&ldquo;Resultado Medible&rdquo;</strong> que debe contemplar las tres dimensiones: eficiencia operativa, impacto económico y huella ambiental.</p>
+        <p>Te doy un ejemplo concreto: cuando optimizas una línea de producción y reduces desperdicios de masa o de producto no conforme, estás simultáneamente bajando costos (menos materia prima perdida), mejorando la eficiencia (más producto bueno por hora de operación) y reduciendo el impacto ambiental (menos residuos que gestionar). Las tres cosas no siempre compiten entre sí; muchas veces se alinean cuando haces bien la ingeniería.</p>
+        <p>El ingeniero no decide solo con la calculadora ni solo con el corazón. Decide con datos, con contexto y con visión de largo plazo.</p>
+      </div>
+      <figure class="pull-quote">
+        <blockquote>Cuando sí hay tensión, la clave está en el análisis riguroso: costear el ciclo de vida completo, no solo el gasto inmediato; cuantificar el riesgo de no actuar; y presentar los datos con claridad para que la decisión sea informada.</blockquote>
+        <div class="pull-quote-foot">
+          <cite>Ing. Anais L. Latouche A.</cite>
+          <button type="button" class="copy-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copiar cita</span></button>
+        </div>
+      </figure>
+
+      <aside class="advice-closing" aria-label="Consejo para los futuros ingenieros">
+        <h3>Consejo para los futuros ingenieros</h3>
+        <p>No vean la sostenibilidad como una restricción impuesta desde afuera. Véanla como una variable de diseño más, tan legítima como el costo o el tiempo de ciclo.</p>
+      </aside>
+
+      <div class="specialties">
+        <strong>Anais L. Latouche A.</strong> &middot; Coordinadora de Mejora Continua, Mondelēz International Venezuela (Plantas Valencia y Barquisimeto)<br>
+        <span>Especialidades:</span> Lean Manufacturing &middot; Six Sigma &middot; World Class Manufacturing &middot; TPM &middot; Rebalanceo de Línea &middot; Control de Proceso &middot; Mejora Continua
+      </div>
+    </section>
+
+    <!-- Navegación inferior -->
+    <div class="step-nav">
+      <button type="button" class="step-btn" id="prevAxis" disabled>&larr; Eje anterior</button>
+      <button type="button" class="step-btn" id="nextAxis">Siguiente eje &rarr;</button>
+    </div>
+
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tema
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Stepper / Tabs interrumpible: el estado cambia al instante en el clic
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".axis-tab"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".axis-panel"));
+      var prevBtn = document.getElementById("prevAxis");
+      var nextBtn = document.getElementById("nextAxis");
+      var fill = document.getElementById("progressFill");
+      var counter = document.getElementById("progressCounter");
+      var headerCounter = document.getElementById("headerCounter");
+      var tabsWrap = document.getElementById("axisTabs");
+      var current = 0;
+      var total = panels.length;
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function goTo(index, fromUser) {
+        index = Math.max(0, Math.min(total - 1, index));
+        if (index === current && !fromUser) return;
+
+        panels.forEach(function (panel, i) {
+          if (i === index) {
+            panel.classList.add("is-shown");
+            void panel.offsetWidth; // reflow para animar desde el estado inicial
+            panel.classList.add("is-active");
+          } else {
+            panel.classList.remove("is-active", "is-shown");
+          }
+        });
+
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", String(on));
+          tab.tabIndex = on ? 0 : -1;
+        });
+
+        current = index;
+        fill.style.width = ((current + 1) / total * 100) + "%";
+        counter.innerHTML = "<span>" + pad(current + 1) + "</span> / " + pad(total);
+        if (headerCounter) headerCounter.textContent = "Eje " + (current + 1) + " / " + total;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+
+        // Centrar la pestaña activa en la barra deslizable
+        var activeTab = tabs[current];
+        var left = activeTab.offsetLeft - (tabsWrap.clientWidth - activeTab.clientWidth) / 2;
+        tabsWrap.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { goTo(i, true); });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { goTo(current + 1); tabs[current].focus(); }
+          if (e.key === "ArrowLeft") { goTo(current - 1); tabs[current].focus(); }
+        });
+      });
+      prevBtn.addEventListener("click", function () { goTo(current - 1); });
+      nextBtn.addEventListener("click", function () { goTo(current + 1); });
+
+      // Copiar cita (frase + autor)
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy") ? resolve() : reject(); } catch (err) { reject(err); }
+          document.body.removeChild(ta);
+        });
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        var timer = null;
+        btn.addEventListener("click", function () {
+          var fig = btn.closest(".pull-quote");
+          var quote = fig.querySelector("blockquote").textContent.trim();
+          var author = fig.querySelector("cite").textContent.trim();
+          var label = btn.querySelector(".copy-label");
+          copyText("\u201C" + quote + "\u201D \u2014 " + author).then(function () {
+            btn.classList.add("is-copied");
+            label.textContent = "Copiada \u2713";
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.classList.remove("is-copied");
+              label.textContent = "Copiar cita";
+            }, 1800);
+          });
+        });
+      });
+
+      goTo(0, true);
+    });
+  </script>
+</body>
+
+</html>

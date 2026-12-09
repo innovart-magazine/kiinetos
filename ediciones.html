@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="img/favicon-innovart.jpg">
   <meta property="og:image" content="img/favicon-innovart.jpg">
   <link rel="preload" as="image" href="edicion1/visitas/img/image%20copy%206.webp">
-  <link rel="stylesheet" href="css/revista.css?v=17">
+  <link rel="stylesheet" href="css/revista.css?v=21">
   <link
     href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -172,8 +172,9 @@
       <div class="edition-panels-stage">
 
         <!-- SUMARIO EDITORIAL — EDICIÓN 01 -->
-        <div class="edition-panel edition-summary panel-ed1" id="panel-edicion1" role="region" aria-label="Sumario de la Edición 01">
-          <div class="summary-topbar">
+        <div class="edition-panel edition-summary panel-ed1" id="panel-edicion1" role="region" aria-label="Sumario de la Edición 01" aria-hidden="true">
+          <div class="edition-panel-inner">
+            <div class="summary-topbar">
             <div class="summary-heading">
               <span class="summary-kicker">SUMARIO &middot; EDICIÓN 01</span>
               <span class="summary-date">Junio 2026 &middot; UNITEC</span>
@@ -227,45 +228,67 @@
               </a>
             </nav>
           </div>
+          </div>
         </div>
 
-        <!-- ÍNDICE EDICIÓN 02 -->
-        <div class="edition-panel panel-ed2" id="panel-edicion2" role="region" aria-label="Índice de la 2da Edición">
-          <div class="panel-header">
-            <div>
-              <h4>Contenido &mdash; Edición 02 (Nueva Edición)</h4>
-              <p>Arquitectura lista para recibir los nuevos contenidos de INNOVART &middot; UNITEC.</p>
+        <!-- SUMARIO EDITORIAL — EDICIÓN 02 -->
+        <div class="edition-panel edition-summary panel-ed2" id="panel-edicion2" role="region" aria-label="Sumario de la Edición 02" aria-hidden="true">
+          <div class="edition-panel-inner">
+            <div class="summary-topbar">
+            <div class="summary-heading">
+              <span class="summary-kicker">SUMARIO &middot; EDICIÓN 02</span>
+              <span class="summary-date">Diciembre 2026 &middot; UNITEC</span>
             </div>
-            <button type="button" class="panel-close-btn" data-close-panel>Cerrar carpeta</button>
+            <button type="button" class="summary-close-btn" data-close-panel>
+              Cerrar índice <span aria-hidden="true">&#10005;</span>
+            </button>
           </div>
 
-          <div class="index-cards-grid cols-3">
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Equipos</h5>
-                <p>Perfiles, proyectos y protagonistas de la nueva cohorte editorial.</p>
+          <div class="summary-grid">
+            <!-- Columna Izquierda: Entrevista Inaugural Destacada -->
+            <a href="edicion2/entrevista/entrevista-ingrid-peterson.html" class="summary-feature js-transition-link">
+              <div class="summary-feature-media summary-feature-placeholder">
+                <!-- Reemplaza este bloque por <img src="edicion2/media/ingrid-peterson.webp" alt="Lcda. Ingrid Peterson"> cuando tengas la foto -->
+                <div class="summary-placeholder-inner">
+                  <span class="summary-placeholder-badge">Entrevista Inaugural · Ed. 02</span>
+                  <strong>Lcda. Ingrid Peterson</strong>
+                  <span>CAI San Rafael · Guacara</span>
+                </div>
               </div>
-              <span class="index-card-path">edicion2/equipos/</span>
-            </div>
+              <div class="summary-feature-body">
+                <span class="summary-feature-label">Entrevista Destacada</span>
+                <h4>La neurodivergencia en el presente: vivir, nombrar y adaptar</h4>
+                <p>Conversación con la Lcda. Ingrid Peterson sobre educación especial, neuroafirmación, apoyos reales y sobreestimulación en el mundo actual.</p>
+              </div>
+            </a>
 
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Artículos</h5>
-                <p>Nuevas entrevistas, análisis de tendencias y reportajes especiales.</p>
-              </div>
-              <span class="index-card-path">edicion2/articulos/</span>
-            </div>
+            <!-- Columna Derecha: Índice Editorial Ed. 02 -->
+            <nav class="summary-index" aria-label="Secciones de la Edición 02">
+              <a href="edicion2/section/entrevistas.html" class="summary-row js-transition-link">
+                <span class="summary-num">01</span>
+                <div class="summary-row-content">
+                  <h5>Entrevistas</h5>
+                  <p>La neurodivergencia hoy desde los entornos educativos, laborales, digitales y sociales.</p>
+                </div>
+              </a>
 
-            <div class="index-card is-soon">
-              <div>
-                <span class="index-card-tag">En preparación</span>
-                <h5>Media</h5>
-                <p>Fotografías, infografías y recursos audiovisuales de la 2da Edición.</p>
+              <div class="summary-row summary-row-soon">
+                <span class="summary-num">02</span>
+                <div class="summary-row-content">
+                  <h5>Equipos</h5>
+                  <p>Próximamente · Perfiles y proyectos de la nueva cohorte editorial.</p>
+                </div>
               </div>
-              <span class="index-card-path">edicion2/media/</span>
-            </div>
+
+              <div class="summary-row summary-row-soon">
+                <span class="summary-num">03</span>
+                <div class="summary-row-content">
+                  <h5>Media &amp; Galería</h5>
+                  <p>Próximamente · Fotografías, infografías y recursos audiovisuales.</p>
+                </div>
+              </div>
+            </nav>
+          </div>
           </div>
         </div>
 
@@ -280,7 +303,7 @@
         id="currentYear">2026</span></span>
   </footer>
 
-  <script src="js/revista.js?v=14" defer></script>
+  <script src="js/revista.js?v=21" defer></script>
 </body>
 
 </html>

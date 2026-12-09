@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="Kinetos 2da Edición - Entrevistas sobre neurodivergencia, innovación y desarrollo del talento humano.">
+  <title>Entrevistas · 2da Edición | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/entrevista.css?v=12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: rgba(14, 8, 34, 0.92);
+      --border-color: rgba(168, 85, 247, 0.35);
+      --accent-purple: #a855f7;
+      --dot-muted: rgba(255, 255, 255, 0.25);
+      --counter-text: #cbd5e1;
+      --ease-carousel: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f5f0ff;
+      --border-color: rgba(124, 58, 237, 0.28);
+      --accent-purple: #7c3aed;
+      --dot-muted: rgba(15, 23, 42, 0.22);
+      --counter-text: #475569;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: scale(0.97);
+    }
+
+    body.loaded {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Pill superior en CSS nativo (sin depender de Tailwind CDN) */
+    .section-pill-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 16px 0 36px;
+    }
+
+    .section-pill-track {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    html.light-mode .section-pill-track,
+    body.light-mode .section-pill-track {
+      background: rgba(124, 58, 237, 0.08);
+      border-color: rgba(124, 58, 237, 0.32);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+    }
+
+    .section-pill-link {
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(147, 51, 234, 0.42);
+      color: #ffffff;
+      font-family: "Raleway", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.5);
+      transition: background-color 200ms ease, transform 150ms ease;
+    }
+
+    html.light-mode .section-pill-link,
+    body.light-mode .section-pill-link {
+      background: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+    }
+
+    /* Ajustes exclusivos del carrusel móvil (dimensiones desktop vienen de entrevista.css) */
+    .card-image {
+      background: #140d28;
+    }
+
+    @media (max-width: 767px) {
+      .card-grid .card-glow.card-span {
+        grid-column: auto;
+        justify-self: auto;
+        width: 84% !important;
+        max-width: 84% !important;
+        flex: 0 0 84% !important;
+      }
+    }
+
+    /* Controles del carrusel: ocultos en escritorio (>= 768px) */
+    .carousel-controls {
+      display: none;
+    }
+
+    /* ========== CARRUSEL HORIZONTAL TÁCTIL CON SCROLL SNAP (< 768px) ========== */
+    @media (max-width: 767px) {
+      .container {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .container > header,
+      .back-btn-wrapper {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .card-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        padding: 8px 20px 24px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .card-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .card-grid .card-glow {
+        flex: 0 0 84%;
+        width: 84%;
+        max-width: 84%;
+        margin-top: 8px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        transform: scale(0.96);
+        opacity: 0.78;
+        transition:
+          transform 280ms var(--ease-carousel),
+          opacity 280ms var(--ease-carousel),
+          box-shadow 280ms var(--ease-carousel);
+        will-change: transform, opacity;
+      }
+
+      .card-grid .card-glow.is-active {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      /* Evitar hover pegado en pantallas táctiles */
+      .card-grid .card-glow:hover {
+        transform: scale(0.96);
+      }
+
+      .card-grid .card-glow.is-active:hover {
+        transform: scale(1);
+      }
+
+      /* Barra minimalista de indicadores tipo píldora + contador editorial */
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 4px 20px 8px;
+        margin-top: 2px;
+      }
+
+      .carousel-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .carousel-dot {
+        position: relative;
+        width: 6px;
+        height: 6px;
+        padding: 0;
+        border: none;
+        border-radius: 999px;
+        background: var(--dot-muted);
+        cursor: pointer;
+        transition: width 260ms var(--ease-carousel), background-color 220ms ease, transform 140ms var(--ease-carousel);
+      }
+
+      /* Hit target táctil cómodo sin agrandar el punto visual */
+      .carousel-dot::after {
+        content: "";
+        position: absolute;
+        inset: -10px -5px;
+      }
+
+      .carousel-dot:active {
+        transform: scale(0.9);
+      }
+
+      .carousel-dot.is-active {
+        width: 22px;
+        background: var(--accent-purple);
+      }
+
+      .carousel-counter {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--counter-text);
+        white-space: nowrap;
+      }
+
+      .carousel-counter span {
+        color: var(--accent-purple);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-grid {
+        scroll-behavior: auto;
+      }
+
+      .card-grid .card-glow,
+      .carousel-dot {
+        transition: opacity 160ms ease, background-color 160ms ease !important;
+      }
+
+      .card-grid .card-glow {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../../ediciones.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="nav-search-btn" id="searchBtn" aria-label="Buscar" title="Buscar entrevistas">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="search-bar-container" id="searchBarContainer">
+    <input type="text" id="searchInput" placeholder="Buscar entrevistas de la 2da Edición...">
+  </div>
+
+  <div class="container">
+    <header class="section-pill-header">
+      <div class="section-pill-track">
+        <a href="entrevistas.html" class="section-pill-link">
+          Entrevistas · 2da Edición
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <div class="card-grid">
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Entrevista</span>
+            <!-- Reemplaza el src por "../media/ingrid-peterson.webp" cuando tengas la foto de la entrevistada -->
+            <img
+              src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Entrevista a Lcda. Ingrid Peterson"
+              style="object-position: center 20%;"
+              loading="eager"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con Lcda. Ingrid Peterson</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>La Neurodivergencia en el Presente</h3>
+            <p>La Lcda. Ingrid Peterson conversa sobre cómo se vive, se nombra y se adapta la neurodivergencia hoy en los entornos educativos y sociales.</p>
+            <a href="../entrevista/entrevista-ingrid-peterson.html" class="card-button">Leer entrevista</a>
+          </div>
+        </article>
+
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Entrevista</span>
+            <!-- Reemplaza el src por "../media/erick-marin.webp" cuando tengas la foto del entrevistado -->
+            <img
+              src="https://images.pexels.com/photos/164743/pexels-photo-164743.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Entrevista al Lic. Erick Marín"
+              style="object-position: center;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con Lic. Erick Marín</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Música y Desarrollo Cognitivo</h3>
+            <p>El Lic. Erick Marín, fundador de Academia Matices, analiza cómo la experiencia musical transforma la mente a lo largo del ciclo vital.</p>
+            <a href="../entrevista/entrevista-erick-marin.html" class="card-button">Leer entrevista</a>
+          </div>
+        </article>
+
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Reportaje</span>
+            <img
+              src="../entrevista/media/image copy 5.webp"
+              alt="Dr. Yaso Sede Guacara - Payasos de Hospital"
+              style="object-position: center 55%;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Dr. Yaso · Sede Guacara</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Que una Sonrisa sea tu Medicina</h3>
+            <p>Los representantes de Dr. Yaso Guacara nos cuentan cómo el arte del clown hospitalario transforma cada visita y cada habitación.</p>
+            <a href="../entrevista/entrevista-dr-yaso.html" class="card-button">Leer reportaje</a>
+          </div>
+        </article>
+
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Entrevista</span>
+            <img
+              src="../media/eco-unitec/eco-unitec-playa.webp"
+              alt="ECO UNITEC - Jornada de Limpieza de Costas"
+              style="object-position: center 40%;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con ECO UNITEC</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Más que Recoger Basura: Radiografía de Nuestras Costas</h3>
+            <p>ECO UNITEC comparte qué encontramos realmente en nuestras playas y qué hábitos podemos cambiar desde nuestra rutina diaria.</p>
+            <a href="../entrevista/entrevista-eco-unitec.html" class="card-button">Leer entrevista</a>
+          </div>
+        </article>
+
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Entrevista</span>
+            <img
+              src="../media/anais-latouche.webp"
+              alt="Entrevista a Ing. Anais L. Latouche A."
+              style="object-position: center 20%;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con Ing. Anais Latouche</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Ingeniería Sistémica y Mejora Continua</h3>
+            <p>La Ing. Anais Latouche (Mondelēz Venezuela) analiza el pensamiento sistémico, las metodologías Lean y la sostenibilidad industrial.</p>
+            <a href="../entrevista/entrevista-anais-latouche.html" class="card-button">Leer entrevista</a>
+          </div>
+        </article>
+
+        <article class="card-glow">
+          <div class="card-image">
+            <span class="card-badge">Entrevista</span>
+            <img
+              src="../media/dalymar-arenas.webp"
+              alt="Entrevista a Ing. Dalymar Arenas"
+              style="object-position: center 15%;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con Ing. Dalymar Arenas</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Ingeniería y Desarrollo Sostenible</h3>
+            <p>La Ing. Dalymar Arenas reflexiona sobre economía circular, gestión ambiental universitaria y el verdadero significado de hacer buena ingeniería.</p>
+            <a href="../entrevista/entrevista-dalymar-arenas.html" class="card-button">Leer entrevista</a>
+          </div>
+        </article>
+
+        <article class="card-glow card-span">
+          <div class="card-image">
+            <span class="card-badge">Reporte Técnico</span>
+            <!-- Reemplaza el src por "../media/luis-ortega.webp" cuando tengas la foto del entrevistado -->
+            <img
+              src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Entrevista al Ing. Luis Alberto Ortega Quijada"
+              style="object-position: center;"
+              loading="lazy"
+              decoding="async">
+            <div class="card-caption">
+              <h2>Entrevista con Ing. Luis Ortega</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Reingeniería de Control y Mantenimiento Predictivo</h3>
+            <p>El Ing. Luis Alberto Ortega Quijada (Docente UNITEC) comparte claves sobre migración en planta, seguridad eléctrica y diseño EPC.</p>
+            <a href="../entrevista/entrevista-luis-ortega.html" class="card-button">Leer reporte</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Indicadores de progreso táctil (solo visible en < 768px) -->
+      <div class="carousel-controls" id="carouselControls" aria-label="Navegación de entrevistas">
+        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Seleccionar entrevista"></div>
+        <span class="carousel-counter" id="carouselCounter" aria-live="polite"><span>01</span> / 04</span>
+      </div>
+
+      <div class="back-btn-wrapper">
+        <a href="../../ediciones.html" id="interviews-link" class="back-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Volver a Ediciones
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script src="../../js/entrevista.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const grid = document.querySelector(".card-grid");
+      const dotsWrap = document.getElementById("carouselDots");
+      const counterEl = document.getElementById("carouselCounter");
+      const controlsEl = document.getElementById("carouselControls");
+      if (!grid || !dotsWrap || !counterEl) return;
+
+      const mobileMQ = window.matchMedia("(max-width: 767px)");
+      let observer = null;
+      let activeIndex = 0;
+
+      function getVisibleCards() {
+        return Array.from(grid.querySelectorAll(".card-glow")).filter(function (c) {
+          return c.style.display !== "none";
+        });
+      }
+
+      function formatNum(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function updateUI(index, cards) {
+        activeIndex = Math.max(0, Math.min(cards.length - 1, index));
+        cards.forEach(function (card, i) {
+          card.classList.toggle("is-active", i === activeIndex);
+        });
+
+        const dots = dotsWrap.querySelectorAll(".carousel-dot");
+        dots.forEach(function (dot, i) {
+          const isCurrent = i === activeIndex;
+          dot.classList.toggle("is-active", isCurrent);
+          dot.setAttribute("aria-selected", String(isCurrent));
+        });
+
+        counterEl.innerHTML =
+          "<span>" + formatNum(activeIndex + 1) + "</span> / " + formatNum(cards.length);
+      }
+
+      function scrollToCard(index, cards) {
+        const card = cards[index];
+        if (!card) return;
+        const targetLeft = card.offsetLeft - (grid.clientWidth - card.clientWidth) / 2;
+        grid.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+
+      function initCarousel() {
+        if (observer) {
+          observer.disconnect();
+          observer = null;
+        }
+
+        const cards = getVisibleCards();
+        if (!cards.length) {
+          if (controlsEl) controlsEl.style.display = "none";
+          return;
+        }
+        if (controlsEl) controlsEl.style.display = "";
+
+        // Generar puntos dinámicos según la cantidad actual de tarjetas (4, 8, etc.)
+        dotsWrap.innerHTML = "";
+        cards.forEach(function (_, i) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot" + (i === 0 ? " is-active" : "");
+          dot.setAttribute("role", "tab");
+          dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          dot.setAttribute("aria-label", "Ir a entrevista " + (i + 1));
+          dot.addEventListener("click", function () {
+            scrollToCard(i, cards);
+            updateUI(i, cards);
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        updateUI(0, cards);
+
+        if (!mobileMQ.matches) return;
+
+        // IntersectionObserver relativo al contenedor del carrusel
+        observer = new IntersectionObserver(
+          function (entries) {
+            let bestEntry = null;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+                  bestEntry = entry;
+                }
+              }
+            });
+            if (bestEntry) {
+              const idx = cards.indexOf(bestEntry.target);
+              if (idx !== -1 && idx !== activeIndex) {
+                updateUI(idx, cards);
+              }
+            }
+          },
+          {
+            root: grid,
+            threshold: [0.55, 0.75]
+          }
+        );
+
+        cards.forEach(function (card) {
+          observer.observe(card);
+        });
+      }
+
+      initCarousel();
+
+      // Re-sincronizar al cambiar tamaño de pantalla o al filtrar con el buscador
+      mobileMQ.addEventListener("change", initCarousel);
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          setTimeout(initCarousel, 20);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

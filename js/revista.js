@@ -68,8 +68,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     editionPanels.forEach(function (panel) {
       panel.classList.remove("is-visible");
+      panel.setAttribute("aria-hidden", "true");
+      panel.inert = true;
     });
   }
+
+  // Estado inicial accesible: paneles cerrados no enfocables
+  editionPanels.forEach(function (panel) {
+    panel.setAttribute("aria-hidden", "true");
+    panel.inert = true;
+  });
 
   function toggleFolder(card) {
     const targetId = card.getAttribute("data-target");
@@ -82,12 +90,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!alreadyOpen) {
       card.classList.add("is-open");
       card.setAttribute("aria-expanded", "true");
+      targetPanel.inert = false;
+      targetPanel.setAttribute("aria-hidden", "false");
       targetPanel.classList.add("is-visible");
 
-      // Desplazamiento suave para que el índice desplegado quede visible sin exceso de scroll
+      // Scroll suave sincronizado con el despliegue del acordeón (solo si el panel queda fuera de vista)
       setTimeout(function () {
-        targetPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 80);
+        const rect = targetPanel.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 24) {
+          targetPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, 220);
     }
   }
 

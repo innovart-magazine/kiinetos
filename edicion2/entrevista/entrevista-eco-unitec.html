@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Entrevista con ECO UNITEC (Lic. Dilcia, Lic. Verónica y TSU José Rico) sobre limpieza de costas, consumo y acción ambiental. 2da Edición de Kinetos.">
+  <title>ECO UNITEC · Radiografía de Nuestras Costas | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --eco-bg: #08020f;
+      --eco-surface: #110b1d;
+      --accent-purple: #a855f7;
+      --eco-rule: rgba(255, 255, 255, 0.13);
+      --eco-heading: #ffffff;
+      --eco-body: #e2e8f0;
+      --eco-muted: #aeb9ce;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --eco-bg: #ffffff;
+      --eco-surface: #f7f4ff;
+      --accent-purple: #7c3aed;
+      --eco-rule: rgba(15, 23, 42, 0.13);
+      --eco-heading: #0f172a;
+      --eco-body: #1e293b;
+      --eco-muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--eco-bg) !important;
+      color: var(--eco-body);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    .eco-main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 146px 20px 92px;
+    }
+
+    @media (min-width: 769px) {
+      .eco-main {
+        padding-top: 162px;
+      }
+    }
+
+    .eco-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 32px;
+    }
+
+    .eco-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--eco-heading);
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .eco-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .eco-credits {
+      padding: 16px 0;
+      border-top: 1px solid var(--eco-rule);
+      border-bottom: 1px solid var(--eco-rule);
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--eco-muted);
+    }
+
+    .eco-credits strong {
+      color: var(--eco-heading);
+    }
+
+    .eco-credits span {
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    .eco-hero-frame {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto 42px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--eco-surface);
+    }
+
+    .eco-hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .reading-col {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+    }
+
+    .reading-col p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: var(--eco-body);
+      margin-bottom: 1.35rem;
+      text-wrap: pretty;
+    }
+
+    .eco-lead::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3.3rem;
+      font-weight: 900;
+      line-height: 0.8;
+      margin-right: 0.14em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    .eco-gallery-preview {
+      width: 100%;
+      max-width: 960px;
+      margin: 2.8rem auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .eco-gallery-preview {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+    }
+
+    .eco-photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--eco-surface);
+    }
+
+    .eco-photo-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      max-height: 400px;
+      object-fit: cover;
+    }
+
+    .qa-pending {
+      margin-top: 2.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--eco-rule);
+      font-family: "Raleway", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--eco-muted);
+    }
+
+    .qa-pending span {
+      color: var(--accent-purple);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">ECO UNITEC · Radiografía de Nuestras Costas</span>
+    <span class="page-indicator">Entrevista · Ed. 02</span>
+  </div>
+
+  <main class="eco-main">
+    <header class="eco-header">
+      <h1 class="eco-title">
+        ECO UNITEC: <span class="highlight">más que recoger basura, una radiografía de nuestras costas</span>
+      </h1>
+      <div class="eco-credits">
+        Conversación con <span>ECO UNITEC</span><br>
+        <strong>Lic. Dilcia</strong> &middot; <strong>Lic. Verónica</strong> &middot; <strong>TSU José Rico</strong>
+      </div>
+    </header>
+
+    <div class="eco-hero-frame">
+      <img src="../media/eco-unitec/eco-unitec-playa.webp" alt="Jornada de limpieza de playas de ECO UNITEC" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+
+    <article class="reading-col">
+      <p class="eco-lead">
+        Cada tercer sábado de septiembre, miles de personas se reúnen en costas, ríos y playas de todo el mundo con un mismo objetivo: retirar residuos y poner freno a la contaminación marina.
+      </p>
+      <p>
+        Pero una limpieza es mucho más que recoger basura; es una radiografía de cómo consumimos y de lo que llega al mar. Hoy conversamos con <strong>ECO UNITEC</strong> sobre qué encontramos realmente en nuestras costas, qué ocurre después de la jornada y qué podemos cambiar desde nuestra rutina diaria.
+      </p>
+    </article>
+
+    <section class="eco-gallery-preview" aria-label="Fotografías de la jornada ECO UNITEC">
+      <div class="eco-photo-card">
+        <img src="../media/eco-unitec/eco-unitec-palmeras.webp" alt="Voluntarios ECO UNITEC con residuos recolectados" loading="lazy" decoding="async">
+      </div>
+      <div class="eco-photo-card">
+        <img src="../media/eco-unitec/eco-unitec-grupo.webp" alt="Grupo completo de voluntarios de ECO UNITEC" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <div class="reading-col">
+      <div class="qa-pending">
+        <span>Entrevista en preparación:</span> este espacio está listo para recibir las preguntas y respuestas completas con la Lic. Dilcia, Lic. Verónica y el TSU José Rico.
+      </div>
+    </div>
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const themeBtn = document.getElementById("themeToggle");
+      const iconMoon = document.getElementById("iconMoon");
+      const iconSun = document.getElementById("iconSun");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

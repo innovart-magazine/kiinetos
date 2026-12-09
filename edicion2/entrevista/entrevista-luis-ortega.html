@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Reporte editorial con el Ing. Luis Alberto Ortega Quijada (Ingeniero Electricista y Docente UNITEC) sobre reingeniería de control, mantenimiento predictivo, seguridad y diseño EPC.">
+  <title>Ing. Luis Alberto Ortega · Ingeniería Eléctrica y Control | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: #110b1d;
+      --surface-alt: #160f26;
+      --border-color: rgba(168, 85, 247, 0.28);
+      --accent-purple: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.12);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f8f5ff;
+      --surface-alt: #f1ebff;
+      --border-color: rgba(124, 58, 237, 0.26);
+      --accent-purple: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    /* ===== LAYOUT SPLIT (STICKY TOC + LECTURA) ===== */
+    .report-shell {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 138px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .report-shell {
+        padding-top: 158px;
+      }
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .report-grid {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    /* ===== ÍNDICE MÓVIL COMPACTO (< 900px) ===== */
+    .mobile-toc {
+      position: sticky;
+      top: 122px;
+      z-index: 40;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-toc {
+        display: none;
+      }
+    }
+
+    .mobile-toc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--heading-color);
+    }
+
+    .mobile-toc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-toc summary span {
+      color: var(--accent-purple);
+    }
+
+    .mobile-toc-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-color);
+      padding: 8px 10px 10px;
+      gap: 4px;
+    }
+
+    .mobile-toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted-color);
+    }
+
+    .mobile-toc-list a.is-active {
+      background: var(--accent-soft);
+      color: var(--heading-color);
+    }
+
+    .mobile-toc-list a span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    /* ===== PANEL STICKY LATERAL (DESKTOP >= 900px) ===== */
+    .toc-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .toc-sidebar {
+        display: block;
+        position: sticky;
+        top: 152px;
+        border-right: 1px solid var(--rule-color);
+        padding-right: 26px;
+      }
+    }
+
+    .author-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--accent-purple);
+      font-family: "Raleway", sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      overflow: hidden;
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .author-name {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      line-height: 1.25;
+    }
+
+    .author-role {
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted-color);
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    .toc-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-color);
+      margin-bottom: 10px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--muted-color);
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+    }
+
+    .toc-link span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    .toc-link.is-active {
+      color: var(--heading-color);
+      background: var(--accent-soft);
+      border-left-color: var(--accent-purple);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .toc-link:not(.is-active):hover {
+        color: var(--heading-color);
+        transform: translateX(3px);
+      }
+    }
+
+    /* ===== COLUMNA DE LECTURA ===== */
+    .report-article {
+      min-width: 0;
+      max-width: 74ch;
+    }
+
+    .report-hero {
+      padding-bottom: 26px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .report-hero h1 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+
+    .report-hero h1 .highlight {
+      color: var(--accent-purple);
+    }
+
+    .report-hero-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--muted-color);
+      text-wrap: pretty;
+    }
+
+    .mobile-author-line {
+      margin-top: 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted-color);
+    }
+
+    .mobile-author-line strong {
+      color: var(--heading-color);
+    }
+
+    @media (min-width: 900px) {
+      .mobile-author-line {
+        display: none;
+      }
+    }
+
+    /* Capítulos */
+    .chapter {
+      scroll-margin-top: 165px;
+      padding-bottom: 42px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chapter h2 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.58rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--heading-color);
+      border-left: 3px solid var(--accent-purple);
+      padding-left: 1rem;
+      margin: 0 0 1.4rem;
+      text-wrap: balance;
+    }
+
+    .chapter h2 .highlight {
+      color: var(--accent-purple);
+    }
+
+    .chapter p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.01rem;
+      line-height: 1.75;
+      color: var(--text-color);
+      margin-bottom: 1.2rem;
+      text-wrap: pretty;
+    }
+
+    .chapter > p:first-of-type::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 0.82;
+      margin-right: 0.13em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    /* Componente 1: Recuadro Caso Real (Planta de corte de caucho) */
+    .case-callout {
+      margin: 1.8rem 0;
+      padding: 20px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-purple);
+      background: var(--card-bg);
+    }
+
+    .case-callout-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .case-callout h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 8px;
+    }
+
+    .case-callout p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--text-color);
+    }
+
+    /* Componente 2: Comparativa Preventivo vs Predictivo + 3 pasos */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 1.8rem 0;
+    }
+
+    @media (min-width: 680px) {
+      .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .compare-col {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    .compare-col.is-predictive {
+      border-color: var(--accent-purple);
+      background: var(--surface-alt);
+    }
+
+    .compare-col h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 8px;
+    }
+
+    .compare-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .compare-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-purple);
+    }
+
+    .compare-col p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+
+    .compare-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 1.6rem 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .step-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    .steps-list strong {
+      color: var(--heading-color);
+    }
+
+    /* Componente 3: Principio No Negociable + Compromisos */
+    .non-negotiable {
+      margin: 1.6rem 0 1.8rem;
+      padding: 24px 24px 24px 22px;
+      border-left: 4px solid var(--accent-purple);
+      background: var(--accent-soft);
+      border-radius: 0 14px 14px 0;
+    }
+
+    .non-negotiable-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .non-negotiable blockquote {
+      margin: 0;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.22rem, 2.5vw, 1.58rem);
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--heading-color);
+      text-wrap: balance;
+    }
+
+    /* Componente 4: 4 Reglas de Oro EPC (Grid 2x2) */
+    .epc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 1.8rem 0;
+    }
+
+    @media (min-width: 680px) {
+      .epc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .epc-card {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    .epc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .epc-card h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .epc-card p {
+      font-size: 0.9rem;
+      line-height: 1.62;
+      margin: 0;
+      color: var(--muted-color);
+    }
+
+    /* Componente 5: 4 Indicadores Técnicos (Grid 2x2) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 1.8rem 0;
+    }
+
+    @media (min-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      border-top: 3px solid var(--accent-purple);
+    }
+
+    .kpi-card h3 {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin: 0 0 8px;
+    }
+
+    .kpi-card p {
+      font-size: 0.9rem;
+      line-height: 1.64;
+      margin: 0;
+      color: var(--muted-color);
+    }
+
+    /* Cierre y saludo */
+    .closing-note {
+      margin-top: 1.5rem;
+      padding: 26px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    .closing-note p {
+      margin-bottom: 1rem;
+    }
+
+    .closing-quote {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--heading-color);
+      margin: 1rem 0 1.2rem;
+    }
+
+    .closing-quote span {
+      color: var(--accent-purple);
+    }
+
+    .closing-sign {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-color);
+      font-size: 0.9rem;
+      color: var(--muted-color);
+    }
+
+    .closing-sign strong {
+      color: var(--heading-color);
+      display: block;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .report-shell {
+        padding: 132px 16px 84px;
+      }
+
+      .chapter > p:first-of-type::first-letter {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .toc-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Ing. Luis Alberto Ortega · Ingeniería Eléctrica y Control</span>
+    <span class="page-indicator">Reporte Técnico</span>
+  </div>
+
+  <main class="report-shell">
+
+    <!-- Índice desplegable compacto para móviles (< 900px) -->
+    <details class="mobile-toc" id="mobileToc">
+      <summary>Índice de capítulos <span id="mobileTocActive">01 · Migración</span></summary>
+      <nav class="mobile-toc-list" aria-label="Índice móvil">
+        <a href="#cap-1" class="js-toc-link is-active"><span>01</span>Migración y riesgos en planta</a>
+        <a href="#cap-2" class="js-toc-link"><span>02</span>Preventivo vs. Predictivo</a>
+        <a href="#cap-3" class="js-toc-link"><span>03</span>Seguridad y criterios técnicos</a>
+        <a href="#cap-4" class="js-toc-link"><span>04</span>4 reglas de oro del diseño EPC</a>
+        <a href="#cap-5" class="js-toc-link"><span>05</span>Indicadores más allá del kWh</a>
+        <a href="#cierre" class="js-toc-link"><span>06</span>Cierre y consejo a estudiantes</a>
+      </nav>
+    </details>
+
+    <div class="report-grid">
+
+      <!-- Índice Sticky Lateral (Escritorio >= 900px) -->
+      <aside class="toc-sidebar" aria-label="Perfil e índice de capítulos">
+        <div class="author-box">
+          <div class="author-avatar" aria-label="Ing. Luis Alberto Ortega Quijada">
+            <!-- Reemplaza por <img src="../media/luis-ortega.webp" alt="Ing. Luis Alberto Ortega Quijada"> cuando tengas su foto -->
+            LO
+          </div>
+          <div>
+            <div class="author-name">Ing. Luis Alberto Ortega Quijada</div>
+            <div class="author-role">Ingeniero Electricista y Docente en la UNITEC</div>
+          </div>
+        </div>
+
+        <div class="toc-title">Contenido técnico</div>
+        <nav class="toc-nav">
+          <a href="#cap-1" class="toc-link js-toc-link is-active"><span>01</span>Migración y riesgos en planta</a>
+          <a href="#cap-2" class="toc-link js-toc-link"><span>02</span>Preventivo vs. Predictivo</a>
+          <a href="#cap-3" class="toc-link js-toc-link"><span>03</span>Seguridad y criterios técnicos</a>
+          <a href="#cap-4" class="toc-link js-toc-link"><span>04</span>4 reglas de oro del diseño EPC</a>
+          <a href="#cap-5" class="toc-link js-toc-link"><span>05</span>Indicadores más allá del kWh</a>
+          <a href="#cierre" class="toc-link js-toc-link"><span>06</span>Cierre y consejo a estudiantes</a>
+        </nav>
+      </aside>
+
+      <!-- Columna Principal del Reporte -->
+      <article class="report-article">
+        <header class="report-hero">
+          <h1>Reingeniería de Control, Mantenimiento Predictivo y <span class="highlight">Ética en Planta</span></h1>
+          <p class="report-hero-sub">
+            Una guía práctica desde la experiencia en campo sobre cómo modernizar sistemas eléctricos en marcha, defender la seguridad sin concesiones y traducir la confiabilidad técnica en valor real.
+          </p>
+          <div class="mobile-author-line">
+            <strong>Ing. Luis Alberto Ortega Quijada</strong> &middot; Ingeniero Electricista y Docente en la UNITEC
+          </div>
+        </header>
+
+        <!-- CAPÍTULO 01 -->
+        <section class="chapter" id="cap-1">
+          <span class="chapter-num">Capítulo 01 · Migración en marcha</span>
+          <h2>¿Qué riesgos sueles encontrar al intervenir procesos en marcha durante una <span class="highlight">reingeniería de control</span> y cómo planificas la migración para minimizar paradas?</h2>
+
+          <p>Cuando intervenimos un proceso que ya está andando, lo primero que tenemos que mirar es qué puede verse afectado. El riesgo más importante, sin duda, es la <strong>seguridad de las personas</strong>: prevenir accidentes laborales y cuidar la integridad física de quienes trabajan allí es siempre la prioridad. A eso se suma el riesgo de dañar maquinarias, infraestructura o líneas de producción, además de la pérdida de materia prima y el impacto en la calidad del producto final o en las metas de producción.</p>
+
+          <p>Para planificar la migración, lo ideal es armar un equipo con especialistas de cada área e involucrar de entrada a quienes operan día a día. El truco está en la <strong>humildad</strong> con la que abordamos esto: conversar primero con los operadores nos ayuda a entender cómo funciona el proceso de verdad, porque conocen los &ldquo;trucos&rdquo;, las fallas recurrentes y los detalles reales de los equipos, y a la vez les da confianza y cercanía con los nuevos cambios de control.</p>
+
+          <div class="case-callout">
+            <span class="case-callout-label">Caso real en planta</span>
+            <h3>Planta de corte de caucho para neumáticos</h3>
+            <p>En una planta con varias líneas de corte de caucho, se fueron deteniendo de una en una cada estación para sustituir los tableros antiguos por otros modernos, bien ordenados y cableados, con sus protecciones y equipos digitales para señales de control. En pocas semanas quedó todo actualizado, parando apenas un par de días por estación y trabajando de forma coordinada y segura, sin frenar nunca toda la planta.</p>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 02 -->
+        <section class="chapter" id="cap-2">
+          <span class="chapter-num">Capítulo 02 · Datos eléctricos reales</span>
+          <h2>¿Cómo pasas de una cultura reactiva basada en emergencias a un esquema <span class="highlight">preventivo o predictivo</span> respaldado por datos eléctricos reales?</h2>
+
+          <p>La cultura reactiva, basada en el mantenimiento correctivo, suele justificarse por temas monetarios, sin consciencia de que, a la larga, el mantenimiento programado no es una pérdida, sino una garantía para extender la vida útil de los equipos y cumplir metas sin sufrir daños irreversibles. Para dar el salto, primero hay que distinguir claramente ambos enfoques:</p>
+
+          <div class="compare-grid">
+            <div class="compare-col">
+              <h3>Mantenimiento Preventivo</h3>
+              <div class="compare-tags">
+                <span class="compare-tag">Calendario</span>
+                <span class="compare-tag">Horas</span>
+                <span class="compare-tag">Datasheets</span>
+              </div>
+              <p>Se basa en planificación por calendarios, horas de operación o ciclos (limpieza, lubricación, ajustes y cambios de piezas), apoyado en manuales y datasheets del fabricante —como el servicio periódico de un vehículo.</p>
+              <p>Esperar bajo la excusa de &ldquo;todavía funciona&rdquo; termina deteniendo el proceso y provocando un correctivo mucho más costoso.</p>
+            </div>
+
+            <div class="compare-col is-predictive">
+              <h3>Mantenimiento Predictivo</h3>
+              <div class="compare-tags">
+                <span class="compare-tag">Sensores</span>
+                <span class="compare-tag">Vibración</span>
+                <span class="compare-tag">Temperatura</span>
+                <span class="compare-tag">Corriente</span>
+              </div>
+              <p>Utiliza sensores, software y diagnóstico para medir variables físicas en tiempo real (vibración, temperatura y corriente en un motor eléctrico) mientras el equipo sigue operando.</p>
+              <p>Permite <strong>detectar una falla cuando apenas comienza</strong> y programar la reparación exacta antes de una parada imprevista.</p>
+            </div>
+          </div>
+
+          <p>Para lograr la transición frente a las condiciones del cliente y convencer a la gerencia, recomiendo seguir tres pasos:</p>
+
+          <ol class="steps-list">
+            <li>
+              <span class="step-badge">01</span>
+              <div><strong>Hablar en términos de rentabilidad:</strong> demostrar con pruebas reales y estudios previos que vivir atendiendo emergencias no es rentable, y que prevenir fallas se traduce en menos gastos y mayores ganancias.</div>
+            </li>
+            <li>
+              <span class="step-badge">02</span>
+              <div><strong>Empezar por la falla más recurrente:</strong> atacar primero el problema que más se repite en planta; mostrar resultados rápidos en ese punto crítico hace evidente la necesidad del sistema.</div>
+            </li>
+            <li>
+              <span class="step-badge">03</span>
+              <div><strong>Migrar de forma progresiva según el presupuesto:</strong> si al inicio no se puede costear termografía o ultrasonido, arrancar con un buen mantenimiento preventivo e incorporar gradualmente mediciones eléctricas y físicas oportunas.</div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- CAPÍTULO 03 -->
+        <section class="chapter" id="cap-3">
+          <span class="chapter-num">Capítulo 03 · Ética y criterio profesional</span>
+          <h2>Cuando hay restricciones presupuestarias o tiempos ajustados, ¿qué compromisos aceptas y qué aspectos consideras <span class="highlight">no negociables</span>?</h2>
+
+          <div class="non-negotiable">
+            <span class="non-negotiable-label">Principio no negociable</span>
+            <blockquote>&ldquo;El único aspecto que jamás es negociable es poner en riesgo la seguridad del trabajador. Eso no tiene precio: desenergizar equipos, aplicar bloqueo y etiquetado, y garantizar todas las condiciones antes de intervenir.&rdquo;</blockquote>
+          </div>
+
+          <p>En el plano estrictamente técnico, tampoco es negociable el cumplimiento mínimo de normativas, estándares y regulaciones nacionales e internacionales, ni permitir que un equipo opere en condiciones que comprometan a las personas o a la maquinaria. Sin embargo, ante restricciones reales de tiempo y presupuesto, sí podemos acordar tres estrategias:</p>
+
+          <ol class="steps-list">
+            <li>
+              <span class="step-badge">01</span>
+              <div><strong>Planificación por escenarios y fases:</strong> dividir el proyecto en etapas prioritarias, plantear escenarios de intervención y anticipar contratiempos para no detener la producción sin saltar protocolos básicos.</div>
+            </li>
+            <li>
+              <span class="step-badge">02</span>
+              <div><strong>Dimensionamiento realista del personal y los tiempos:</strong> calcular bien los recursos antes de comprometerse y nunca exigirle al trabajador que &ldquo;haga magia&rdquo; cuando una maniobra requiere mínimo dos especialistas.</div>
+            </li>
+            <li>
+              <span class="step-badge">03</span>
+              <div><strong>Apoyo en la experiencia del equipo:</strong> sumar el conocimiento de quienes operan la planta día a día permite diseñar soluciones ingeniosas y ajustadas al presupuesto sin sacrificar operatividad.</div>
+            </li>
+          </ol>
+
+          <p>La ingeniería no es una receta de cocina con pasos idénticos para cada situación. Cuando en las aulas formamos bases técnicas sólidas y una ética profesional inquebrantable, el ingeniero desarrolla verdadero <strong>criterio</strong> para saber qué es negociable y qué nunca se debe ceder.</p>
+        </section>
+
+        <!-- CAPÍTULO 04 -->
+        <section class="chapter" id="cap-4">
+          <span class="chapter-num">Capítulo 04 · Diseño EPC</span>
+          <h2>¿Qué lección aprendida de un proyecto aplicas hoy al planificar un <span class="highlight">nuevo rediseño</span>?</h2>
+
+          <p>Mi mayor experiencia ha sido en proyectos de Ingeniería, Procura y Construcción (EPC), donde se repite una frase célebre: <strong>&ldquo;el papel aguanta todo&rdquo;</strong>. Pero en la vida real siempre ocurren ajustes al construir nuestros diseños. Estas son las 4 reglas de oro que aplico religiosamente:</p>
+
+          <div class="epc-grid">
+            <div class="epc-card">
+              <span class="epc-num">01</span>
+              <h3>Conocer el terreno real antes de dibujar</h3>
+              <p>Recopilar planos actualizados, datos técnicos, dimensiones, registro fotográfico y levantamiento de campo para que lo que está en el papel coincida con la realidad del sitio.</p>
+            </div>
+
+            <div class="epc-card">
+              <span class="epc-num">02</span>
+              <h3>Comunicación multidisciplinaria sin asumir nada</h3>
+              <p>Confirmar versiones finales entre especialidades y respaldar siempre la trazabilidad formal por correo electrónico para evitar sorpresas.</p>
+            </div>
+
+            <div class="epc-card">
+              <span class="epc-num">03</span>
+              <h3>Definir los alcances desde el principio</h3>
+              <p>Dejar por escrito qué incluye y qué no incluye el diseño evita retrabajos, malentendidos y cargas no contempladas sobre la marcha.</p>
+            </div>
+
+            <div class="epc-card">
+              <span class="epc-num">04</span>
+              <h3>Cuidar lo que firmamos y entregamos</h3>
+              <p>Nunca &ldquo;inventar&rdquo; para salir del paso: cumplir siempre con los mínimos legales y normados, respaldando técnicamente nuestro diseño e imagen profesional.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 05 -->
+        <section class="chapter" id="cap-5">
+          <span class="chapter-num">Capítulo 05 · Valor financiero y técnico</span>
+          <h2>¿Qué indicadores energéticos y operativos (más allá del consumo total en kWh) demuestran que un rediseño <span class="highlight">realmente aportó valor</span>?</h2>
+
+          <p>En iluminación industrial, migrar de vapor de sodio o metal halide a LED reduce a la mitad o a un tercio la potencia instalada y simplifica el mantenimiento. Pero cuando llevamos la mejora continua a sistemas críticos —motores, tableros y líneas automatizadas—, los cuatro indicadores que realmente convencen a la gerencia son estos:</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <h3>Disponibilidad Operativa</h3>
+              <p>Una máquina que antes se detenía cuatro veces al mes por fallas eléctricas o disparos térmicos pasa meses operando de forma continua sin interrumpir metas.</p>
+            </div>
+
+            <div class="kpi-card">
+              <h3>Estabilidad Térmica</h3>
+              <p>Medir con termografía una disminución real de temperatura en tableros y motores confirma que los aislamientos eléctricos trabajan descansados y alarga la vida útil de los activos.</p>
+            </div>
+
+            <div class="kpi-card">
+              <h3>Reducción de Gastos Correctivos</h3>
+              <p>Evita compras de emergencia con sobreprecio, horas extras de madrugada y rebobinado de motores quemados: planificar siempre es mucho más rentable que correr.</p>
+            </div>
+
+            <div class="kpi-card">
+              <h3>Horas de Producción Salvadas</h3>
+              <p>Traducir la confiabilidad técnica en horas de planta aseguradas y producto no perdido tiene un impacto financiero mucho más contundente que el solo ahorro en kWh.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CIERRE -->
+        <section class="chapter" id="cierre">
+          <div class="closing-note">
+            <p>Para terminar, quiero enviar un saludo especial y agradecer a la profesora <strong>Mery Bastidas</strong> por la invitación a participar en Kinetos. Espero que este aporte les sirva de guía, especialmente a nuestros estudiantes.</p>
+            <p class="closing-quote">&ldquo;Sigo aprendiendo algo nuevo cada día, porque en nuestra profesión es indispensable actualizarse, adaptarse y evolucionar constantemente; <span>en esta carrera, lo único que no podemos hacer es quedarnos atrás.</span>&rdquo;</p>
+            <div class="closing-sign">
+              <strong>Luis Alberto Ortega Quijada</strong>
+              Ingeniero Electricista y Docente en la UNITEC
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tema Dark / Light
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // IntersectionObserver para iluminar capítulo activo en el Sticky TOC y selector móvil
+      var sections = Array.prototype.slice.call(document.querySelectorAll(".chapter[id]"));
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".js-toc-link"));
+      var mobileToc = document.getElementById("mobileToc");
+      var mobileActiveLabel = document.getElementById("mobileTocActive");
+
+      var shortLabels = {
+        "cap-1": "01 · Migración",
+        "cap-2": "02 · Predictivo",
+        "cap-3": "03 · Seguridad",
+        "cap-4": "04 · Diseño EPC",
+        "cap-5": "05 · Indicadores",
+        "cierre": "06 · Cierre"
+      };
+
+      function setActiveId(id) {
+        tocLinks.forEach(function (link) {
+          var match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("is-active", match);
+        });
+        if (mobileActiveLabel && shortLabels[id]) {
+          mobileActiveLabel.textContent = shortLabels[id];
+        }
+      }
+
+      if ("IntersectionObserver" in window && sections.length) {
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveId(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-22% 0px -62% 0px", threshold: 0 }
+        );
+        sections.forEach(function (sec) { obs.observe(sec); });
+      }
+
+      // Cerrar el desplegable móvil al elegir un capítulo
+      if (mobileToc) {
+        mobileToc.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobileToc.removeAttribute("open");
+          });
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

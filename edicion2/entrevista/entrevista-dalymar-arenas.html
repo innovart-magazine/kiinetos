@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Entrevista a la Ing. Dalymar Arenas sobre ingeniería regenerativa, desarrollo sostenible, economía circular y gestión ambiental. 2da Edición de Kinetos.">
+  <title>Ing. Dalymar Arenas · Ingeniería y Desarrollo Sostenible | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #08020f;
+      --card-bg: #110b1d;
+      --card-hover: #170f28;
+      --border-color: rgba(168, 85, 247, 0.28);
+      --accent-purple: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.12);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f8f5ff;
+      --card-hover: #f0e9ff;
+      --border-color: rgba(124, 58, 237, 0.26);
+      --accent-purple: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.1);
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    /* Contenedor principal */
+    .bento-main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 146px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .bento-main {
+        padding-top: 162px;
+      }
+    }
+
+    /* ===== Cabecera editorial ===== */
+    .bento-head {
+      max-width: 820px;
+      margin: 0 auto 36px;
+    }
+
+    .bento-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      text-align: center;
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    .bento-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .bento-intro {
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      line-height: 1.74;
+      color: var(--text-color);
+      text-wrap: pretty;
+      margin-bottom: 16px;
+    }
+
+    .bento-intro.is-lead::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 0.82;
+      margin-right: 0.14em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    .interviewee-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+      margin-top: 24px;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .interviewee-portrait {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .interviewee-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .interviewee-meta {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .interviewee-name {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      margin-bottom: 4px;
+    }
+
+    .interviewee-name span {
+      color: var(--accent-purple);
+    }
+
+    .interviewee-role {
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted-color);
+    }
+
+    /* ===== CUADRÍCULA BENTO ASIMÉTRICA (6 MÓDULOS) ===== */
+    .bento-hint {
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted-color);
+      margin-bottom: 14px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    @media (min-width: 700px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .bento-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .bento-card.span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .bento-card {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      padding: 24px 24px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 200ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .bento-card.is-featured {
+      border-color: var(--accent-purple);
+    }
+
+    .bento-card:active {
+      transform: scale(0.985);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bento-card:hover {
+        transform: translateY(-3px);
+        background: var(--card-hover);
+        border-color: var(--accent-purple);
+      }
+    }
+
+    .bento-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bento-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+    }
+
+    .bento-tag {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-color);
+    }
+
+    .bento-question {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--heading-color);
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+
+    .bento-excerpt {
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--muted-color);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Mini-badges operativos (Módulo 04) */
+    .shield-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .shield-badge {
+      font-family: "Inter", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      color: var(--heading-color);
+    }
+
+    .shield-badge span {
+      color: var(--accent-purple);
+      margin-right: 3px;
+    }
+
+    /* Métrica circular destacada (Módulo 05) */
+    .circular-metric {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-purple);
+      background: var(--accent-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--heading-color);
+    }
+
+    .bento-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-color);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .bento-card:hover .bento-cta {
+        transform: translateX(4px);
+      }
+    }
+
+    /* ===== DRAWER LATERAL (DESKTOP) / BOTTOM SHEET (MÓVIL) ===== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 2, 15, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 240ms var(--ease-out), visibility 0ms linear 240ms;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transition: opacity 280ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .reading-drawer {
+      position: fixed;
+      z-index: 210;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 88vh;
+      border-radius: 20px 20px 0 0;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        transform 280ms var(--ease-out),
+        opacity 200ms var(--ease-out),
+        visibility 0ms linear 280ms;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .reading-drawer.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transition:
+        transform 340ms var(--ease-out),
+        opacity 240ms var(--ease-out),
+        visibility 0ms linear 0ms;
+    }
+
+    @media (min-width: 768px) {
+      .reading-drawer {
+        top: 0;
+        bottom: 0;
+        left: auto;
+        right: 0;
+        width: min(580px, 92vw);
+        max-height: 100vh;
+        border-radius: 20px 0 0 20px;
+        border-top: none;
+        border-left: 1px solid var(--border-color);
+        transform: translateX(100%);
+        box-shadow: -20px 0 64px rgba(0, 0, 0, 0.48);
+      }
+
+      .reading-drawer.is-open {
+        transform: translateX(0);
+      }
+    }
+
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--rule-color);
+      margin: 10px auto 0;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .drawer-handle {
+        display: none;
+      }
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--rule-color);
+      flex-shrink: 0;
+    }
+
+    .drawer-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .drawer-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent-purple);
+    }
+
+    .drawer-axis-name {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--heading-color);
+    }
+
+    .drawer-close {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--heading-color);
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease;
+    }
+
+    .drawer-close:active {
+      transform: scale(0.95);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px 24px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .drawer-question {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--heading-color);
+      border-left: 3px solid var(--accent-purple);
+      padding-left: 1rem;
+      margin: 0 0 1.5rem;
+      text-wrap: balance;
+    }
+
+    .drawer-answer p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.76;
+      color: var(--text-color);
+      margin-bottom: 1.2rem;
+      text-wrap: pretty;
+    }
+
+    .drawer-answer > p:first-child::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 2.9rem;
+      font-weight: 900;
+      line-height: 0.82;
+      margin-right: 0.13em;
+      margin-top: 0.06em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    .drawer-extra {
+      margin-top: 1.2rem;
+    }
+
+    .drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--rule-color);
+      flex-shrink: 0;
+    }
+
+    .drawer-nav-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--heading-color);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .drawer-nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .drawer-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .drawer-close:hover,
+      .drawer-nav-btn:hover:not(:disabled) {
+        border-color: var(--accent-purple);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bento-main {
+        padding: 136px 16px 84px;
+      }
+
+      .bento-intro.is-lead::first-letter {
+        font-size: 2.5rem;
+      }
+
+      .drawer-body {
+        padding: 20px 18px 24px;
+      }
+
+      .drawer-header,
+      .drawer-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bento-card,
+      .bento-cta,
+      .drawer-backdrop,
+      .reading-drawer,
+      .drawer-close,
+      .drawer-nav-btn {
+        transition: opacity 160ms ease !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Ing. Dalymar Arenas · Ingeniería y Desarrollo Sostenible</span>
+    <span class="page-indicator">6 Módulos Bento</span>
+  </div>
+
+  <main class="bento-main">
+
+    <header class="bento-head">
+      <h1 class="bento-title">
+        Ingeniería y Desarrollo Sostenible: <span class="highlight">diseñar soluciones capaces de sostener la vida</span>
+      </h1>
+
+      <p class="bento-intro is-lead">
+        Durante décadas, el éxito en la ingeniería se midió casi exclusivamente bajo tres variables: costo, tiempo y rendimiento técnico. Hoy, esa ecuación se ha quedado corta. En un mundo marcado por la transición energética, la escasez de recursos y la urgencia climática, el verdadero desafío de la disciplina consiste en diseñar soluciones capaces de sostener la vida, regenerar entornos y generar valor real para las personas.
+      </p>
+      <p class="bento-intro">
+        Hablar de desarrollo sostenible desde la ingeniería implica abandonar la idea de la sostenibilidad como un simple cumplimiento normativo o un sello decorativo al final de un proyecto. En esta conversación, la <strong>Ing. Dalymar Arenas</strong> explora cómo evoluciona el rol del ingeniero contemporáneo, qué brechas persisten entre el aula y la industria, y cómo la eficiencia operativa y la ética profesional se convierten en motores para construir un futuro viable.
+      </p>
+
+      <div class="interviewee-strip">
+        <div class="interviewee-portrait">
+          <img src="../media/dalymar-arenas.webp" alt="Ing. Dalymar Arenas" loading="eager" decoding="async">
+        </div>
+        <div class="interviewee-meta">
+          <div class="interviewee-name">Ing. <span>Dalymar Arenas</span></div>
+          <div class="interviewee-role">
+            Especialista en Ingeniería, Gestión Ambiental y Desarrollo Sostenible &middot; 2da Edición de KINETOS.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <p class="bento-hint">Toca cualquier módulo para abrir la respuesta completa en el panel de lectura.</p>
+
+    <!-- CUADRÍCULA BENTO ASIMÉTRICA (6 MÓDULOS) -->
+    <section class="bento-grid" aria-label="6 ejes de la entrevista con la Ing. Dalymar Arenas">
+
+      <!-- 01 · El Factor Humano (span 1) -->
+      <button type="button" class="bento-card" data-module="0">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">01</span>
+            <span class="bento-tag">El Factor Humano</span>
+          </div>
+          <h2 class="bento-question">¿Cómo cambia el rol del ingeniero cuando deja de optimizar solo el costo y el tiempo, y empieza a medir también el impacto regenerativo y social de cada decisión?</h2>
+          <p class="bento-excerpt">Los resultados y la sostenibilidad empresarial van más allá de mantenerse a flote económicamente: siempre será la gente quien mueva el engranaje.</p>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+      <!-- 02 · De la Cuna a la Cuna (Destacada, span 2) -->
+      <button type="button" class="bento-card span-2 is-featured" data-module="1">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">02</span>
+            <span class="bento-tag">De la Cuna a la Cuna · Destacada</span>
+          </div>
+          <h2 class="bento-question">¿En qué punto deja la sostenibilidad de ser un &ldquo;requisito normativo&rdquo; o un apéndice del proyecto para convertirse en el núcleo del diseño técnico?</h2>
+          <p class="bento-excerpt">Debe tenerse presente el ciclo de vida completo del proyecto: de la cuna a la cuna ya no es una opción, sino la vía para resultados sociales, económicos y ambientales atractivos.</p>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+      <!-- 03 · Aula y Territorio (span 1) -->
+      <button type="button" class="bento-card" data-module="2">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">03</span>
+            <span class="bento-tag">Aula y Territorio</span>
+          </div>
+          <h2 class="bento-question">¿Qué brecha existe hoy entre lo que se enseña en las aulas de ingeniería y las exigencias reales de sostenibilidad en la industria y el territorio?</h2>
+          <p class="bento-excerpt">No basta con incluir una materia en el pensum; hay que incorporar la cultura sostenible implementando un Sistema de Gestión Ambiental (SGA) en la universidad.</p>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+      <!-- 04 · Los 3 Escudos Operativos (span 2) -->
+      <button type="button" class="bento-card span-2" data-module="3">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">04</span>
+            <span class="bento-tag">Los 3 Escudos Operativos</span>
+          </div>
+          <h2 class="bento-question">¿Por qué un proyecto técnicamente impecable puede fracasar en sostenibilidad si ignora las condiciones humanas, ergonómicas y culturales de quienes lo operan y habitan?</h2>
+          <p class="bento-excerpt">Para operar a satisfacción y evitar el riesgo de detenerse o no poder iniciar operaciones, el desarrollo técnico debe acompañarse de un estudio integral de riesgos.</p>
+          <div class="shield-badges" aria-label="Tres escudos operativos">
+            <span class="shield-badge"><span>01.</span>Factibilidad Ambiental</span>
+            <span class="shield-badge"><span>02.</span>Diseño Ergonómico</span>
+            <span class="shield-badge"><span>03.</span>Seguridad Industrial</span>
+          </div>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+      <!-- 05 · Indicador Circular (span 1) -->
+      <button type="button" class="bento-card" data-module="4">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">05</span>
+            <span class="bento-tag">Indicador Circular</span>
+          </div>
+          <h2 class="bento-question">¿Cómo se traduce la eficiencia operativa —reducir desperdicios, variabilidad y tiempos muertos— en una ventaja ambiental medible y no solo financiera?</h2>
+          <p class="bento-excerpt">Los indicadores ambientales están ligados a la producción y permiten medir ahorros en materia prima, disposición de residuos y prevención de sanciones.</p>
+          <div class="circular-metric">Aspecto Ambiental / Unidad Producida</div>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+      <!-- 06 · Hacer Buena Ingeniería (Cierre Ancho, span 2) -->
+      <button type="button" class="bento-card span-2" data-module="5">
+        <div>
+          <div class="bento-card-top">
+            <span class="bento-num">06</span>
+            <span class="bento-tag">Hacer Buena Ingeniería</span>
+          </div>
+          <h2 class="bento-question">Si tuvieras que resumir en una sola idea qué significa &ldquo;hacer buena ingeniería&rdquo; en tiempos de transición ecológica y social, ¿cuál sería?</h2>
+          <p class="bento-excerpt">Conocer los fundamentos, investigar con visión global, escuchar a quienes viven el proceso en planta y construir redes de economía circular más allá de la propia organización.</p>
+        </div>
+        <span class="bento-cta">Leer respuesta completa +</span>
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- DRAWER LATERAL / BOTTOM SHEET DE LECTURA -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="reading-drawer" id="readingDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerQuestion" aria-hidden="true">
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <div class="drawer-meta">
+        <span class="drawer-counter" id="drawerCounter">01 / 06</span>
+        <span class="drawer-axis-name" id="drawerAxisName">El Factor Humano</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose">Cerrar &#10005;</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <h2 class="drawer-question" id="drawerQuestion"></h2>
+      <div class="drawer-answer" id="drawerAnswer"></div>
+      <div class="drawer-extra" id="drawerExtra"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="drawer-nav-btn" id="drawerPrev">&larr; Pregunta anterior</button>
+      <button type="button" class="drawer-nav-btn" id="drawerNext">Siguiente pregunta &rarr;</button>
+    </div>
+  </aside>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tema Dark/Light
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Contenido íntegro y corregido editorialmente de los 6 módulos
+      var modules = [
+        {
+          num: "01",
+          tag: "El Factor Humano",
+          question: "¿Cómo cambia el rol del ingeniero cuando deja de optimizar solo el costo y el tiempo, y empieza a medir también el impacto regenerativo y social de cada decisión?",
+          paragraphs: [
+            "Los resultados y la sostenibilidad de las empresas han demostrado que van más allá de solo mantenerse a flote económicamente a pesar del contexto, especialmente el venezolano.",
+            "De allí que el rol del ingeniero no puede verse limitado exclusivamente a esa idea, pues sería sesgar su alcance. Y más allá, desde su preparación debe estar claro de que, aunque le toque servir como empleado, emprender en algún momento o actuar desde la academia, siempre será la gente quien mueva el engranaje que él requiere para echar adelante los proyectos."
+          ],
+          extraHtml: ""
+        },
+        {
+          num: "02",
+          tag: "De la Cuna a la Cuna",
+          question: "¿En qué punto deja la sostenibilidad de ser un “requisito normativo” o un apéndice del proyecto para convertirse en el núcleo del diseño técnico?",
+          paragraphs: [
+            "Debe tenerse presente el ciclo de vida completo del proyecto: el enfoque de la cuna a la cuna ya no es una opción, sino la vía para que la sostenibilidad real exista, se produzca y genere resultados verdaderamente atractivos desde cada punto de vista de la sostenibilidad: social, económica y ambiental."
+          ],
+          extraHtml: ""
+        },
+        {
+          num: "03",
+          tag: "Aula y Territorio",
+          question: "¿Qué brecha existe hoy entre lo que se enseña en las aulas de ingeniería y las exigencias reales de sostenibilidad en la industria y el territorio?",
+          paragraphs: [
+            "Aún es amplia la brecha y retadores los esfuerzos que hay que hacer para cerrarla.",
+            "En principio, no es solo incluir en el pensum “una materia” dedicada al estudio de impacto ambiental, la sostenibilidad o el cumplimiento regulatorio en materia ambiental, sino incorporar la cultura de lo sostenible en la universidad. Ejemplo de ello es implementando un Sistema de Gestión Ambiental (SGA) dentro de la propia institución universitaria."
+          ],
+          extraHtml: ""
+        },
+        {
+          num: "04",
+          tag: "Los 3 Escudos Operativos",
+          question: "¿Por qué un proyecto técnicamente impecable puede fracasar en sostenibilidad si ignora las condiciones humanas, ergonómicas y culturales de quienes lo operan y habitan?",
+          paragraphs: [
+            "Un proyecto, para que opere a satisfacción, debe evitar a toda costa el riesgo de detenerse o simplemente no poder iniciar sus operaciones.",
+            "Esa consideración se consigue estudiando tres pilares fundamentales: 1) su factibilidad desde el punto de vista ambiental, 2) el diseño ergonómico y 3) los elementos de seguridad industrial. En líneas generales, se trata de un estudio integral de riesgos acompañado del desarrollo técnico."
+          ],
+          extraHtml:
+            '<div class="shield-badges">' +
+              '<span class="shield-badge"><span>01.</span>Factibilidad Ambiental</span>' +
+              '<span class="shield-badge"><span>02.</span>Diseño Ergonómico</span>' +
+              '<span class="shield-badge"><span>03.</span>Seguridad Industrial</span>' +
+            '</div>'
+        },
+        {
+          num: "05",
+          tag: "Indicador Circular",
+          question: "¿Cómo se traduce la eficiencia operativa —reducir desperdicios, variabilidad y tiempos muertos— en una ventaja ambiental medible y no solo financiera?",
+          paragraphs: [
+            "Los indicadores de gestión ambiental están totalmente relacionados con los elementos de la producción: el indicador Aspecto Ambiental / Unidad Producida y el cumplimiento regulatorio.",
+            "Tienen que ver directamente con la medición de la eficiencia en el uso de recursos y la aplicación de una economía circular transparente, que permite medir ahorros en adquisición de nueva materia prima, gastos en manejo y disposición de residuos, posibles multas e incluso el cierre de las operaciones en la organización."
+          ],
+          extraHtml:
+            '<div class="circular-metric">Métrica clave: Aspecto Ambiental / Unidad Producida</div>'
+        },
+        {
+          num: "06",
+          tag: "Hacer Buena Ingeniería",
+          question: "Si tuvieras que resumir en una sola idea qué significa “hacer buena ingeniería” en tiempos de transición ecológica y social, ¿cuál sería?",
+          paragraphs: [
+            "Hacer buena ingeniería es conocer los fundamentos que aprendemos de las ciencias aplicadas, actualizarse con las novedades en esa materia que se pueden obtener de este mundo globalizado (saber investigar), y aplicar este conocimiento en la realidad cotidiana y específica que se tenga con los recursos disponibles.",
+            "Todo ello considerando que muchas veces la solución puede partir de ideas de quienes trabajan directamente en el proceso productivo —porque están allí en primera persona viviéndolo— y que se puede pensar más allá de las fronteras de la organización: en networking con otras organizaciones es posible aplicar economía circular sin limitarse a las fronteras de la propia empresa."
+          ],
+          extraHtml: ""
+        }
+      ];
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".bento-card"));
+      var backdrop = document.getElementById("drawerBackdrop");
+      var drawer = document.getElementById("readingDrawer");
+      var closeBtn = document.getElementById("drawerClose");
+      var prevBtn = document.getElementById("drawerPrev");
+      var nextBtn = document.getElementById("drawerNext");
+      var counterEl = document.getElementById("drawerCounter");
+      var axisNameEl = document.getElementById("drawerAxisName");
+      var questionEl = document.getElementById("drawerQuestion");
+      var answerEl = document.getElementById("drawerAnswer");
+      var extraEl = document.getElementById("drawerExtra");
+      var bodyEl = document.getElementById("drawerBody");
+
+      var currentIdx = 0;
+      var lastTrigger = null;
+
+      function renderModule(idx) {
+        currentIdx = Math.max(0, Math.min(modules.length - 1, idx));
+        var item = modules[currentIdx];
+        counterEl.textContent = item.num + " / 0" + modules.length;
+        axisNameEl.textContent = item.tag;
+        questionEl.textContent = item.question;
+        answerEl.innerHTML = item.paragraphs.map(function (p) {
+          return "<p>" + p + "</p>";
+        }).join("");
+        extraEl.innerHTML = item.extraHtml || "";
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === modules.length - 1;
+        bodyEl.scrollTop = 0;
+      }
+
+      function openDrawer(idx, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        renderModule(idx);
+        backdrop.classList.add("is-open");
+        drawer.classList.add("is-open");
+        backdrop.setAttribute("aria-hidden", "false");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        backdrop.classList.remove("is-open");
+        drawer.classList.remove("is-open");
+        backdrop.setAttribute("aria-hidden", "true");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          var idx = parseInt(card.getAttribute("data-module"), 10) || 0;
+          openDrawer(idx, card);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      prevBtn.addEventListener("click", function () { renderModule(currentIdx - 1); });
+      nextBtn.addEventListener("click", function () { renderModule(currentIdx + 1); });
+
+      document.addEventListener("keydown", function (e) {
+        if (!drawer.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeDrawer();
+        if (e.key === "ArrowLeft") renderModule(currentIdx - 1);
+        if (e.key === "ArrowRight") renderModule(currentIdx + 1);
+      });
+    });
+  </script>
+</body>
+
+</html>

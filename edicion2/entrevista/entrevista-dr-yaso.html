@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Reportaje editorial con Dr. Yaso Sede Guacara (Payasos de Hospital). Arte del clown hospitalario, preparación ética y voluntariado en Kinetos 2da Edición.">
+  <title>Dr. Yaso Sede Guacara · Que una sonrisa sea tu medicina | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --rep-bg: #08020f;
+      --rep-surface: #110b1d;
+      --accent-purple: #a855f7;
+      --rep-rule: rgba(255, 255, 255, 0.13);
+      --rep-rule-purple: rgba(168, 85, 247, 0.35);
+      --rep-heading: #ffffff;
+      --rep-body: #e2e8f0;
+      --rep-muted: #aeb9ce;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --rep-bg: #ffffff;
+      --rep-surface: #f7f4ff;
+      --accent-purple: #7c3aed;
+      --rep-rule: rgba(15, 23, 42, 0.13);
+      --rep-rule-purple: rgba(124, 58, 237, 0.32);
+      --rep-heading: #0f172a;
+      --rep-body: #1e293b;
+      --rep-muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--rep-bg) !important;
+      color: var(--rep-body);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--rep-heading);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja oficial .article-header FIJA debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    /* Contenedor principal del reportaje (compensa navbar + article-header fijos) */
+    .reportage-main {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 146px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .reportage-main {
+        padding-top: 162px;
+      }
+    }
+
+    /* Columna de lectura centrada (72ch máximo) */
+    .reading-col {
+      width: 100%;
+      max-width: 72ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Cabecera del reportaje */
+    .reportage-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 36px;
+    }
+
+    .reportage-title {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(2rem, 4.6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--rep-heading);
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .reportage-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .reportage-deck {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(1.02rem, 1.8vw, 1.14rem);
+      line-height: 1.7;
+      color: var(--rep-muted);
+      max-width: 64ch;
+      margin: 0 auto 24px;
+      text-wrap: pretty;
+    }
+
+    /* Créditos de los representantes entrevistados */
+    .reportage-credits {
+      padding: 16px 0;
+      border-top: 1px solid var(--rep-rule);
+      border-bottom: 1px solid var(--rep-rule);
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--rep-muted);
+    }
+
+    .reportage-credits strong {
+      color: var(--rep-heading);
+      font-weight: 700;
+    }
+
+    .reportage-credits span {
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    /* Fotografía de apertura panorámica */
+    .reportage-hero-frame {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto 48px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--rep-surface);
+      cursor: zoom-in;
+    }
+
+    .reportage-hero-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 65%;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .reportage-hero-frame:hover img {
+        transform: scale(1.02);
+      }
+    }
+
+    /* Párrafos editoriales con interlineado 1.75 */
+    .reportage-body p {
+      font-family: "Inter", sans-serif;
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: var(--rep-body);
+      margin-bottom: 1.35rem;
+      text-wrap: pretty;
+    }
+
+    .reportage-lead::first-letter {
+      float: left;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 3.3rem;
+      font-weight: 900;
+      line-height: 0.8;
+      margin-right: 0.14em;
+      margin-top: 0.08em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    /* Preguntas editoriales con borde izquierdo morado de 3px */
+    .qa-question {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.18rem, 2.3vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.01em;
+      color: var(--rep-heading);
+      border-left: 3px solid var(--accent-purple);
+      padding-left: 1rem;
+      margin: 2.6rem 0 1rem;
+      text-wrap: balance;
+    }
+
+    .qa-question .highlight {
+      color: var(--accent-purple);
+    }
+
+    /* ========== INTERCALADO 1: PULL QUOTE + FOTO VERTICAL DEL DÚO ========== */
+    .interleave-split {
+      width: 100%;
+      max-width: 980px;
+      margin: 3.4rem auto;
+      padding: 2.4rem 0;
+      border-top: 1px solid var(--rep-rule);
+      border-bottom: 1px solid var(--rep-rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .interleave-split {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
+
+    .pull-quote-block {
+      min-width: 0;
+    }
+
+    .pull-quote-mark {
+      font-family: "Raleway", serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      line-height: 0.7;
+      color: var(--accent-purple);
+      display: block;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .pull-quote-block blockquote {
+      margin: 0;
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.92rem);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--rep-heading);
+      text-wrap: balance;
+    }
+
+    .pull-quote-block cite {
+      display: block;
+      margin-top: 18px;
+      font-family: "Inter", sans-serif;
+      font-style: normal;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+    }
+
+    .duo-photo-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--rep-surface);
+      cursor: zoom-in;
+    }
+
+    .duo-photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .duo-photo-frame:hover img {
+        transform: scale(1.025);
+      }
+    }
+
+    /* ========== INTERCALADO 2: MOSAICO ASIMÉTRICO DE 3 FOTOS + LIGHTBOX ========== */
+    .editorial-mosaic {
+      width: 100%;
+      max-width: 980px;
+      margin: 3.4rem auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .editorial-mosaic {
+        grid-template-columns: 1.05fr 1fr;
+        grid-template-rows: repeat(2, 265px);
+        gap: 16px;
+      }
+
+      .mosaic-tile.is-tall {
+        grid-row: 1 / span 2;
+      }
+    }
+
+    .mosaic-tile {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      border: none;
+      padding: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--rep-surface);
+      cursor: zoom-in;
+      display: block;
+      transition: transform 150ms var(--ease-out);
+    }
+
+    .mosaic-tile:active {
+      transform: scale(0.985);
+    }
+
+    .mosaic-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .mosaic-tile:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    /* ========== CIERRE Y CTA COMUNITARIO ========== */
+    .community-cta {
+      width: 100%;
+      max-width: 72ch;
+      margin: 3.6rem auto 0;
+      padding-top: 2.2rem;
+      border-top: 2px solid var(--accent-purple);
+    }
+
+    .community-motto {
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: clamp(1.55rem, 3.4vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--rep-heading);
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .community-motto span {
+      color: var(--accent-purple);
+    }
+
+    .community-requirements {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 22px 0 28px;
+      padding: 18px 0;
+      border-top: 1px solid var(--rep-rule);
+      border-bottom: 1px solid var(--rep-rule);
+    }
+
+    @media (min-width: 600px) {
+      .community-requirements {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    .req-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--rep-body);
+    }
+
+    .req-num {
+      font-family: "Raleway", sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      color: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    .community-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ig-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--rep-rule-purple);
+      background: var(--rep-surface);
+      color: var(--rep-heading);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: transform 150ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .ig-link-btn svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent-purple);
+      flex-shrink: 0;
+    }
+
+    .ig-link-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ig-link-btn:hover {
+        border-color: var(--accent-purple);
+        transform: translateY(-2px);
+      }
+    }
+
+    /* ========== LIGHTBOX INTERACTIVO (TRANSICIÓN INTERRUMPIBLE) ========== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8, 2, 15, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 220ms var(--ease-out), visibility 0ms linear 220ms;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transition: opacity 260ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: min(92vw, 1080px);
+      max-height: 86vh;
+      transform: scale(0.95);
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .lightbox.is-open .lightbox-stage {
+      transform: scale(1);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: fixed;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 11, 29, 0.85);
+      color: #ffffff;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 140ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+    }
+
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+    }
+
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+
+    .lightbox-close:active {
+      transform: scale(0.94);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lightbox-close:hover,
+      .lightbox-nav:hover {
+        border-color: var(--accent-purple);
+        background: rgba(124, 58, 237, 0.35);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .reportage-main {
+        padding: 136px 16px 84px;
+      }
+
+      .reportage-lead::first-letter {
+        font-size: 2.6rem;
+      }
+
+      .lightbox-nav {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+      }
+
+      .lightbox-nav:active {
+        transform: scale(0.94);
+      }
+
+      .lightbox-prev { left: calc(50% - 54px); }
+      .lightbox-next { right: calc(50% - 54px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reportage-hero-frame img,
+      .duo-photo-frame img,
+      .mosaic-tile,
+      .mosaic-tile img,
+      .ig-link-btn,
+      .lightbox,
+      .lightbox-stage {
+        transition: opacity 160ms ease !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/entrevistas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Franja cabecera oficial de Kinetos -->
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Dr. Yaso Sede Guacara · Payasos de Hospital</span>
+    <span class="page-indicator">Reportaje Editorial</span>
+  </div>
+
+  <main class="reportage-main">
+
+    <!-- CABECERA DEL REPORTAJE -->
+    <header class="reportage-header">
+      <h1 class="reportage-title">
+        Dr. Yaso Sede Guacara: <span class="highlight">el arte del clown que transforma realidades</span>
+      </h1>
+      <p class="reportage-deck">
+        Batas blancas, narices rojas y preparación ética al servicio de pacientes, familiares y personal médico.
+      </p>
+      <div class="reportage-credits">
+        Conversación con <span>Dr. Yaso · Payasos de Hospital (Sede Guacara)</span><br>
+        <strong>Lic. Rafael Guevara</strong> &middot; <strong>Lic. Loullin Macías</strong> &middot; <strong>Lic. Alejandro Carrillo</strong> &middot; <strong>Lic. Gregory Araque</strong>
+      </div>
+    </header>
+
+    <!-- FOTOGRAFÍA DE APERTURA -->
+    <div class="reportage-hero-frame js-lightbox-trigger" data-lightbox-src="media/image copy 5.webp" data-lightbox-alt="Equipo de voluntarios Dr. Yaso Sede Guacara" role="button" tabindex="0" aria-label="Ampliar fotografía del equipo Dr. Yaso Guacara">
+      <img src="media/image copy 5.webp" alt="Equipo de voluntarios Dr. Yaso Sede Guacara" loading="eager" fetchpriority="high" decoding="async">
+    </div>
+
+    <!-- BLOQUE 1: INTRODUCCIÓN + PREGUNTAS 1 Y 2 -->
+    <article class="reportage-body">
+      <div class="reading-col">
+        <p class="reportage-lead">
+          Dicen que la risa es la mejor medicina, pero cuando entramos a un hospital o atravesamos un momento difícil, reír parece lo más lejano. Sin embargo, existe un ejército de batas blancas y narices rojas que demuestra todos los días que una sonrisa puede cambiar por completo el ánimo de un paciente, de su familia e incluso del personal médico.
+        </p>
+        <p>
+          Hoy tenemos el honor de conversar con representantes de <strong>Dr. Yaso, Payasos de Hospital — Sede Guacara</strong>, una organización sin fines de lucro que transforma realidades a través del arte del clown y el amor al prójimo. Este encuentro busca dar a conocer el impacto positivo del clown hospitalario, la preparación ética de sus voluntarios y cómo su gestión transforma la experiencia dentro de cada habitación.
+        </p>
+
+        <h2 class="qa-question">
+          ¿Cuál es realmente el <span class="highlight">rol de un Payaso de Hospital</span> frente a un niño o un adulto hospitalizado?
+        </h2>
+        <p>
+          Nuestro rol es desdramatizar el ambiente hospitalario, creando en los pacientes un momento agradable en donde ellos puedan despejar su mente —que muchas veces está cargada de preocupaciones, tristeza, desesperación y emociones que impiden que la recuperación sea rápida y completa.
+        </p>
+
+        <h2 class="qa-question">
+          ¿Qué ocurre <span class="highlight">emocionalmente</span> cuando logran conectar con ellos?
+        </h2>
+        <p>
+          Ocurren muchas cosas cuando esa conexión se hace efectiva; se le puede llamar magia, mística o energía. Lo que sucede entre un payaso y un paciente durante cada visita es difícil de describir por la profundidad de emociones que se viven: no siempre son risas y chistes, existen ocasiones en las que el silencio y una simple mirada pueden ser tan influyentes e importantes para el paciente.
+        </p>
+      </div>
+
+      <!-- INTERCALADO 1: PULL QUOTE + FOTO VERTICAL DEL DÚO -->
+      <section class="interleave-split" aria-label="Cita destacada y retrato de voluntarios">
+        <div class="pull-quote-block">
+          <span class="pull-quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>
+            No siempre son risas y chistes; a veces el silencio y una simple mirada pueden ser lo más importante para el paciente.
+          </blockquote>
+          <cite>Dr. Yaso · Payasos de Hospital, Sede Guacara</cite>
+        </div>
+
+        <div class="duo-photo-frame js-lightbox-trigger" data-lightbox-src="media/image copy 4.webp" data-lightbox-alt="Dos voluntarios de Dr. Yaso Sede Guacara con batas blancas y narices rojas" role="button" tabindex="0" aria-label="Ampliar fotografía de voluntarios Dr. Yaso">
+          <img src="media/image copy 4.webp" alt="Dos voluntarios de Dr. Yaso Sede Guacara con batas blancas y narices rojas" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <!-- BLOQUE 2: PREGUNTAS 3 Y 4 -->
+      <div class="reading-col">
+        <h2 class="qa-question">
+          ¿Cómo se prepara un <span class="highlight">voluntario de Dr. Yaso</span> antes de entrar a una habitación de hospital?
+        </h2>
+        <p>
+          Primero se realiza un proceso formativo inicial de una semana completa, en donde brindamos herramientas clown y también trabajamos la sensibilidad, la bioseguridad y, sobre todo, el volver a ser niños. Esa es la primera parte; la segunda es que antes de cada visita cada voluntario se toma su tiempo para conectar con esa energía del hospital y con su payaso, ya que al colocarse su nariz roja su vida ordinaria se detiene y empieza su clown a tomar el control del tiempo.
+        </p>
+
+        <h2 class="qa-question">
+          ¿Qué herramientas utilizan para manejar <span class="highlight">situaciones delicadas o de dolor</span>?
+        </h2>
+        <p>
+          Existen técnicas clown como la improvisación y la conexión de mirada. El payaso es un <strong>navegante de emociones</strong> que tiene la capacidad de estar al lado de cada persona y saber si necesita reír —y buscar los medios para lograrlo— o si el paciente quiere llorar, estando también allí para acompañarlo y, con un abrazo, transmitir la energía suficiente para que se sienta mejor.
+        </p>
+      </div>
+
+      <!-- INTERCALADO 2: MOSAICO EDITORIAL ASIMÉTRICO DE 3 FOTOS + LIGHTBOX -->
+      <section class="editorial-mosaic" aria-label="Galería fotográfica Dr. Yaso Sede Guacara">
+        <button type="button" class="mosaic-tile is-tall js-lightbox-trigger" data-lightbox-src="media/image.webp" data-lightbox-alt="Voluntarios de Dr. Yaso Guacara en el corredor de murales" aria-label="Ampliar fotografía 1 de la galería">
+          <img src="media/image.webp" alt="Voluntarios de Dr. Yaso Guacara en el corredor de murales" style="object-position: center 55%;" loading="lazy" decoding="async">
+        </button>
+
+        <button type="button" class="mosaic-tile js-lightbox-trigger" data-lightbox-src="media/image copy.webp" data-lightbox-alt="Equipo Dr. Yaso frente al monumento de Guacara" aria-label="Ampliar fotografía 2 de la galería">
+          <img src="media/image copy.webp" alt="Equipo Dr. Yaso frente al monumento de Guacara" style="object-position: center 68%;" loading="lazy" decoding="async">
+        </button>
+
+        <button type="button" class="mosaic-tile js-lightbox-trigger" data-lightbox-src="media/image copy 2.webp" data-lightbox-alt="Voluntarios de Dr. Yaso celebrando juntos en Guacara" aria-label="Ampliar fotografía 3 de la galería">
+          <img src="media/image copy 2.webp" alt="Voluntarios de Dr. Yaso celebrando juntos en Guacara" style="object-position: center 75%;" loading="lazy" decoding="async">
+        </button>
+      </section>
+
+      <!-- BLOQUE 3: PREGUNTAS 5 Y 6 -->
+      <div class="reading-col">
+        <h2 class="qa-question">
+          Sin revelar identidades, ¿recuerdan algún momento en Guacara que les haya confirmado <span class="highlight">por qué vale la pena cada hora de voluntariado</span>?
+        </h2>
+        <p>
+          Claro, cada visita en el hospital es única y cada paciente es único. El que un paciente agradezca la presencia de un Payaso Humanitario es de mucho valor. Existe un sentimiento muy especial dentro del voluntariado: uno piensa con certeza que solo está allí para dar, y se lleva la sorpresa de que recibe muchísima más energía bonita al entregar ese tiempo en cada visita, lo que nos impulsa a querer volver a una y otra visita más.
+        </p>
+
+        <h2 class="qa-question">
+          Dr. Yaso se sostiene gracias al corazón de su gente. ¿Cómo pueden los ciudadanos, estudiantes o empresas de Guacara <span class="highlight">sumarse como voluntarios o aliados</span>?
+        </h2>
+        <p>
+          Lo primero es seguirnos en nuestras redes sociales: <strong>@doctoryasoguacara</strong> y <strong>@doctoresclown</strong> en Instagram. Quienes deseen formar parte de nuestra labor solo necesitan cumplir dos requisitos fundamentales: ser mayor de edad y tener un corazón gigante con ganas de sumarse a la gran familia de Doctor Yaso. Y si desean colaborar como empresa o aliado, pueden escribirnos directamente por nuestras redes para brindarles toda la información que necesiten.
+        </p>
+      </div>
+
+      <!-- CIERRE Y LLAMADO A LA ACCIÓN (CTA COMUNITARIO) -->
+      <section class="community-cta" aria-label="Cómo sumarte a Dr. Yaso Sede Guacara">
+        <h2 class="community-motto">&ldquo;Que una sonrisa sea <span>tu medicina</span>&rdquo;</h2>
+
+        <div class="community-requirements">
+          <div class="req-item">
+            <span class="req-num">01.</span>
+            <span><strong>Ser mayor de edad</strong> para iniciar el proceso formativo como voluntario.</span>
+          </div>
+          <div class="req-item">
+            <span class="req-num">02.</span>
+            <span><strong>Tener un corazón gigante</strong> con vocación de servicio y amor al prójimo.</span>
+          </div>
+        </div>
+
+        <div class="community-links">
+          <a href="https://www.instagram.com/doctoryasoguacara/" target="_blank" rel="noopener noreferrer" class="ig-link-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @doctoryasoguacara
+          </a>
+          <a href="https://www.instagram.com/doctoresclown/" target="_blank" rel="noopener noreferrer" class="ig-link-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @doctoresclown
+          </a>
+        </div>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- LIGHTBOX PANTALLA COMPLETA -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&#10005;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <div class="lightbox-stage">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente foto">›</button>
+  </div>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    (function () {
+      if (localStorage.getItem("kinetos-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+        document.body.classList.add("light-mode");
+      }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Toggle Dark / Light Mode
+      const themeBtn = document.getElementById("themeToggle");
+      const iconMoon = document.getElementById("iconMoon");
+      const iconSun = document.getElementById("iconSun");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Lightbox accesible e interrumpible
+      const triggers = Array.from(document.querySelectorAll(".js-lightbox-trigger"));
+      const lightbox = document.getElementById("photoLightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbClose = document.getElementById("lightboxClose");
+      const lbPrev = document.getElementById("lightboxPrev");
+      const lbNext = document.getElementById("lightboxNext");
+      let currentIdx = 0;
+      let lastFocused = null;
+
+      function showPhoto(idx) {
+        currentIdx = (idx + triggers.length) % triggers.length;
+        const trigger = triggers[currentIdx];
+        lbImg.src = trigger.getAttribute("data-lightbox-src");
+        lbImg.alt = trigger.getAttribute("data-lightbox-alt") || "";
+      }
+
+      function openLightbox(idx) {
+        lastFocused = document.activeElement;
+        showPhoto(idx);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      triggers.forEach(function (el, idx) {
+        el.addEventListener("click", function () {
+          openLightbox(idx);
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", function () { showPhoto(currentIdx - 1); });
+      lbNext.addEventListener("click", function () { showPhoto(currentIdx + 1); });
+
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showPhoto(currentIdx - 1);
+        if (e.key === "ArrowRight") showPhoto(currentIdx + 1);
+      });
+    });
+  </script>
+</body>
+
+</html>
