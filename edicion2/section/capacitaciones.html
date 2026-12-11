@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <script>
+    (function () {
+      const isLight = localStorage.getItem("kinetos-theme") === "light";
+      document.documentElement.classList.toggle("dark", !isLight);
+      document.documentElement.classList.toggle("light-mode", isLight);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Kinetos 2da Edición — Capacitaciones de formación aplicada: Cultura Sísmica, prevención y respuesta en tiempo real.">
+  <title>KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="apple-touch-icon" href="../../img/favicon-innovart.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../js/kinetos-tailwind-config.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
+</head>
+
+<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Header -->
+    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="../../index.html"
+          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
+          aria-label="Ir a la portada de KINETOS">
+          <img src="../../img/logo.jpg" alt="Logo INNOVART"
+            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../../ediciones.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Ediciones</a>
+          <a href="entrevistas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Entrevistas</a>
+          <span
+            class="font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
+            aria-current="page"
+            data-design-text-token="label-lg">Capacitaciones</span>
+          <a href="visitas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Visitas</a>
+          <a href="../../edicion1/section/innovart.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">INNOVART</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
+            aria-label="Cambiar entre modo oscuro y modo claro"
+            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="capacitaciones" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm max-w-3xl mx-auto text-center items-center">
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">2DA EDICIÓN · FORMACIÓN APLICADA</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Capacitaciones</h1>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Jornadas prácticas orientadas a transformar el conocimiento técnico en criterio, prevención y respuesta segura en situaciones reales.
+          </p>
+        </div>
+      </section>
+
+      <!-- Featured Training: Cultura Sísmica -->
+      <section aria-labelledby="cap-sismos-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+          class="kinetos-card group grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border">
+          <a href="../capacitaciones/sismologia.html"
+            class="js-transition-link lg:col-span-6 relative aspect-[4/3] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-light-surface-container-highest dark:bg-dark-surface-container-highest">
+            <img src="../capacitaciones/media/cultura-sismica-portada.webp"
+              alt="Ponente durante la capacitación de Cultura Sísmica en UNITEC"
+              width="1024" height="768" decoding="async" fetchpriority="high"
+              class="w-full h-full object-cover object-[center_22%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]">
+            <span class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></span>
+            <span class="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 border border-purple-400/40 text-white text-xs font-medium backdrop-blur-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">play_circle</span>
+              Video · 40s
+            </span>
+          </a>
+
+          <div class="lg:col-span-6 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md md:gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm uppercase" data-design-text-token="label-sm">Capacitación · Prevención</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">2da Edición</span>
+              </div>
+              <h2 id="cap-sismos-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Cultura Sísmica: Prevención y Respuesta en Tiempo Real
+              </h2>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Análisis del mapa sismológico de Venezuela (referencias FUNVISIS), comprensión de fallas geológicas nacionales y simulacro práctico de autoprotección en aula.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Conciencia territorial y mapa FUNVISIS</span>
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">01</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Criterio ante escalas de magnitud</span>
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">02</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Entrenamiento práctico en simulacro</span>
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">03</span>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+              <a href="../capacitaciones/sismologia.html"
+                class="kinetos-pill-btn js-transition-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Ver capacitación</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
+        </span>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+          Innovación en movimiento
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <nav class="kinetos-bottom-nav md:hidden" aria-label="Navegación móvil">
+    <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
+      <span class="kinetos-bottom-label">Ediciones</span>
+    </a>
+    <a href="entrevistas.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
+      <span class="kinetos-bottom-label">Entrevistas</span>
+    </a>
+    <a href="capacitaciones.html" class="kinetos-bottom-item is-active" aria-current="page">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span></span>
+      <span class="kinetos-bottom-label">Capacit.</span>
+    </a>
+    <a href="visitas.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">factory</span></span>
+      <span class="kinetos-bottom-label">Visitas</span>
+    </a>
+    <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
+      <span class="kinetos-bottom-label">INNOVART</span>
+    </a>
+  </nav>
+
+  <script src="../../js/kinetos-shell.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="../../js/kinetos-motion.js?v=1" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Capacitación sobre Cultura Sísmica: Prevención y Respuesta en Tiempo Real. Sección Capacitaciones · 2da Edición de KINETOS · INNOVART – UNITEC.">
+  <title>KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-color: #08020f;
+      --card-bg: #120b20;
+      --border-color: rgba(168, 85, 247, 0.32);
+      --accent-purple: #a855f7;
+      --text-color: rgba(255, 255, 255, 0.88);
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.13);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f7f4ff;
+      --border-color: rgba(124, 58, 237, 0.28);
+      --accent-purple: #7c3aed;
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.13);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      font-family: var(--font-body);
+      overflow-x: clip;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: rgba(168, 85, 247, 0.32);
+      color: var(--heading-color);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    /* Franja fija debajo del navbar */
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    /* Contenedor principal */
+    .cap-main {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 142px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .cap-main {
+        padding: 164px 32px 104px;
+      }
+    }
+
+    /* ===== LAYOUT EDITORIAL DIVIDIDO (VIDEO 9:16 IZQ + SINOPSIS DER EN >768px) ===== */
+    /* En móvil (<769px): Cabecera → Video centrado → Sinopsis y claves */
+    .cap-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "header"
+        "video"
+        "body";
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 769px) {
+      .cap-split {
+        grid-template-columns: 340px minmax(0, 1fr);
+        grid-template-areas:
+          "video header"
+          "video body";
+        column-gap: 52px;
+        row-gap: 26px;
+      }
+    }
+
+    /* ===== COLUMNA IZQUIERDA: REPRODUCTOR VERTICAL 9:16 ===== */
+    .cap-video-col {
+      grid-area: video;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 769px) {
+      .cap-video-col {
+        position: sticky;
+        top: 136px;
+        margin: 0;
+      }
+    }
+
+    .reel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0718;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    html.light-mode .reel-frame,
+    body.light-mode .reel-frame {
+      background: #140c24;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+    }
+
+    .reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0d0718;
+    }
+
+    .reel-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-color);
+    }
+
+    .reel-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 160ms ease, transform 160ms var(--ease-out);
+    }
+
+    .reel-ig-link:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .reel-ig-link:hover {
+        text-decoration: underline;
+      }
+    }
+
+    /* ===== COLUMNA DERECHA: CABECERA, SINOPSIS Y 3 CLAVES ===== */
+    .cap-header {
+      grid-area: header;
+      min-width: 0;
+    }
+
+    .cap-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 14px;
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+
+    .cap-title .highlight {
+      color: var(--accent-purple);
+    }
+
+    .cap-subline {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-color);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule-color);
+      margin: 0;
+    }
+
+    .cap-body {
+      grid-area: body;
+      min-width: 0;
+      max-width: 64ch;
+    }
+
+    .cap-synopsis p {
+      font-family: var(--font-body);
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text-color);
+      margin: 0 0 1.35rem;
+    }
+
+    .cap-synopsis p:first-child::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 0.84;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent-purple);
+    }
+
+    /* Lista estilizada de 3 puntos clave (líneas finas, sin cajas SaaS) */
+    .keys-block {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule-color);
+    }
+
+    .keys-heading {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin: 0 0 14px;
+    }
+
+    .keys-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .key-row {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-color);
+      align-items: baseline;
+    }
+
+    .key-row:last-child {
+      border-bottom: none;
+    }
+
+    .key-num {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--accent-purple);
+      letter-spacing: 0.04em;
+    }
+
+    .key-title {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin: 0 0 5px;
+    }
+
+    .key-desc {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted-color);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .cap-main {
+        padding: 132px 16px 84px;
+      }
+
+      .cap-header {
+        text-align: center;
+      }
+
+      .cap-video-col {
+        max-width: 310px;
+      }
+
+      .cap-synopsis p:first-child::first-letter {
+        font-size: 2.65rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/capacitaciones.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/capacitaciones.html" class="back-btn">Volver a capacitaciones</a>
+    <span class="article-title">Cultura Sísmica · Capacitaciones</span>
+    <span class="page-indicator">Edición 02</span>
+  </div>
+
+  <main class="cap-main" id="capacitaciones">
+    <article class="cap-split">
+
+      <!-- Cabecera editorial (arriba en móvil, columna derecha arriba en escritorio) -->
+      <header class="cap-header">
+        <span class="cap-kicker">EDICIÓN 02 &middot; CAPACITACIONES &middot; PREVENCIÓN</span>
+        <h1 class="cap-title">
+          Cultura Sísmica: <span class="highlight">Prevención y Respuesta en Tiempo Real</span>
+        </h1>
+        <p class="cap-subline">Sección Capacitaciones &middot; Edición 02 &middot; INNOVART &ndash; UNITEC</p>
+      </header>
+
+      <!-- Columna izquierda: Reproductor vertical 9:16 -->
+      <aside class="cap-video-col" aria-label="Video resumen de la capacitación sobre Cultura Sísmica">
+        <div class="reel-frame">
+          <video controls playsinline preload="metadata">
+            <source src="media/capacitacion-sismos.mp4" type="video/mp4">
+            <source src="media/IMG_5403.MOV" type="video/mp4">
+            <source src="media/IMG_5403.MOV" type="video/quicktime">
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+        </div>
+
+        <div class="reel-meta-row">
+          <span>REEL 9:16 &middot; 40s</span>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="reel-ig-link">
+            Ver publicación en Instagram &nearr;
+          </a>
+        </div>
+      </aside>
+
+      <!-- Columna derecha: Sinopsis editorial y 3 puntos clave -->
+      <div class="cap-body">
+        <div class="cap-synopsis">
+          <p>
+            Vivir en un país con actividad sísmica exige transformar el conocimiento técnico en reflejos seguros. En esta capacitación sobre Cultura Sísmica, los estudiantes analizaron el mapa sismológico de Venezuela (con base en referencias de <strong>FUNVISIS</strong>), comprendiendo el comportamiento de las fallas geológicas nacionales y el significado real detrás de las escalas de magnitud.
+          </p>
+          <p>
+            Más allá de la teoría, la sesión puso a prueba la capacidad de reacción del grupo mediante un simulacro práctico dentro del aula, donde los participantes aplicaron protocolos de autoprotección y resguardo bajo los pupitres ante una alerta repentina.
+          </p>
+        </div>
+
+        <section class="keys-block" aria-label="Tres claves de la jornada">
+          <h2 class="keys-heading">3 Claves de la Jornada</h2>
+          <ol class="keys-list">
+            <li class="key-row">
+              <span class="key-num">01</span>
+              <div>
+                <h3 class="key-title">Conciencia territorial</h3>
+                <p class="key-desc">Lectura del mapa sismológico de Venezuela con referencias de FUNVISIS para comprender las fallas geológicas activas del país.</p>
+              </div>
+            </li>
+            <li class="key-row">
+              <span class="key-num">02</span>
+              <div>
+                <h3 class="key-title">Criterio ante la emergencia</h3>
+                <p class="key-desc">Comprensión práctica de las escalas de magnitud y toma de decisiones serenas para actuar con rapidez y sin pánico.</p>
+              </div>
+            </li>
+            <li class="key-row">
+              <span class="key-num">03</span>
+              <div>
+                <h3 class="key-title">Entrenamiento práctico en simulacro</h3>
+                <p class="key-desc">Aplicación directa en el aula de protocolos de autoprotección y resguardo bajo los pupitres frente a una alerta súbita.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+          <div class="ed2-next-meta">
+            <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
+            <span class="ed2-next-title">Colgate-Palmolive Planta Valencia · Visita Empresarial</span>
+          </div>
+          <a href="../visitas/colgate.html" class="ed2-next-link">
+            Leer crónica <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </nav>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="../../js/kinetos-motion.js?v=1" defer></script>
+</body>
+
+</html>
