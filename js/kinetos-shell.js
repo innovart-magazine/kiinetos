@@ -70,6 +70,7 @@
 
   document.querySelectorAll('.js-transition-link').forEach(function (link) {
     link.addEventListener('click', function (e) {
+      if (window.__kinetosMotionActive) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const href = this.getAttribute('href');
       if (!href || href.startsWith('#')) return;

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
 /* ==========================================================================
    KINETOS — LOBBY PRINCIPAL & SELECTOR DE EDICIONES 3D (GLASSMORPHISM)
    ========================================================================== */
@@ -11,11 +13,17 @@
 }
 
 :root {
+  /* Tipografía Editorial Moderna (Syne + Plus Jakarta Sans + JetBrains Mono) */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
   /* Variables globales estándar (Paleta KINETOS viva) */
   --bg-color: #08020f;
   --card-bg: rgba(14, 8, 34, 0.92);
   --border-color: rgba(168, 85, 247, 0.35);
   --text-color: #ffffff;
+  --accent-purple: #a855f7;
 
   /* Aliases y tokens de diseño Kinetos */
   --bg: var(--bg-color);
@@ -77,6 +85,7 @@ body.light-mode {
   --folder-front-ed2: linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(224, 242, 254, 0.88));
   --sheet-bg: rgba(255, 255, 255, 0.92);
   --sheet-border: rgba(124, 58, 237, 0.22);
+  --accent-purple: #7c3aed;
 }
 
 html,
@@ -84,11 +93,11 @@ body {
   width: 100%;
   max-width: 100%;
   min-height: 100%;
-  font-family: "Alata", sans-serif;
+  font-family: var(--font-body);
   background: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.35s ease, color 0.35s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -100,58 +109,94 @@ svg {
   max-width: 100%;
 }
 
-/* ========== SPLASH ========== */
-.splash {
+/* ========== TELÓN EDITORIAL CON MÁSCARA (EFECTO 01) ========== */
+html.skip-intro .splash-curtain {
+  display: none !important;
+}
+
+.splash-curtain {
   position: fixed;
   inset: 0;
-  background: #08020f;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg-color);
+  color: var(--text-color);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  transition: opacity 0.75s ease;
+  transform: translateY(0);
+  will-change: transform;
+  transition: transform 500ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.splash h1 {
-  font-family: "Bitter", serif;
-  font-size: clamp(44px, 12vw, 92px);
-  font-weight: 800;
-  letter-spacing: 6px;
-  color: #ffffff;
-  animation: pulseIn 0.9s ease both;
+.splash-curtain.is-lifting {
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
-.splash h1 span {
-  background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.curtain-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 24px;
 }
 
-.splash p {
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: #c4b5fd;
-  margin-top: 12px;
-  animation: pulseIn 1.2s ease both;
+.curtain-mask {
+  overflow: hidden;
+  padding-bottom: 4px;
 }
 
-@keyframes pulseIn {
+.curtain-word {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 9.5vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  color: var(--text-color);
+  transform: translateY(110%);
+  will-change: transform;
+  animation: curtainWordRise 550ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.curtain-line {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-purple);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  animation: curtainLineDraw 550ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
+@keyframes curtainWordRise {
   from {
-    opacity: 0;
-    transform: scale(0.92);
+    transform: translateY(110%);
   }
 
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
-.splash.hide {
-  opacity: 0;
-  pointer-events: none;
+@keyframes curtainLineDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-curtain {
+    display: none !important;
+  }
 }
 
 html.light-mode .splash,
@@ -309,9 +354,9 @@ body.light-mode .navbar-brand-logo {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #f3e8ff;
-  font-family: "Alata", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-decoration: none;
   box-shadow:
@@ -494,11 +539,11 @@ body.light-mode .btn-ediciones:hover {
 }
 
 .mag-title {
-  font-family: "Bitter", serif;
-  font-size: clamp(3.8rem, 11vw, 8.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6.8vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
   text-transform: uppercase;
   color: #E7E0EC;
   text-shadow: 0 10px 36px rgba(15, 13, 21, 0.7);
@@ -520,10 +565,10 @@ body.light-mode .mag-title {
 }
 
 .mag-signature {
-  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: clamp(0.7rem, 1.6vw, 0.82rem);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-soft);
 }
@@ -579,23 +624,23 @@ body.light-mode .mag-signature {
 }
 
 .mag-pillar h2 {
-  font-family: "Bitter", serif;
-  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--text-color);
   margin-bottom: 6px;
-  letter-spacing: 0em;
+  letter-spacing: -0.01em;
 }
 
 .mag-pillar h2 span {
-  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   color: var(--editorial-accent);
   margin-right: 6px;
   font-weight: 500;
 }
 
 .mag-pillar p {
-  font-family: "Alata", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text-soft);

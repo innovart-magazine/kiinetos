@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Crónica de visita empresarial a Colgate-Palmolive Planta Valencia: seguridad industrial, robótica, Sopladora Sidel S14 y laboratorio de control de calidad. 2da Edición de KINETOS.">
+  <title>KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../../css/editorial-spread.css?v=1">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Barra superior de progreso de lectura (3px) */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1100;
+      pointer-events: none;
+    }
+
+    .read-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--sp-accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Fotos clicables para Lightbox dentro del pliego */
+    .spread-photo-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .spread-photo-btn img {
+      transition: transform 320ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spread-photo-btn:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    /* Mini díptico de 2 fotos dentro de una columna del periódico */
+    .spread-mini-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .spread-mini-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .spread-mini-pair .spread-photo img {
+      aspect-ratio: 4 / 3;
+      object-position: center 30%;
+    }
+
+    /* Hitos compactos dentro del bloque acento morado */
+    .box-milestones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .box-milestones strong {
+      display: block;
+      font-family: "Raleway", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .box-milestones span {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Sección desplegable de videos de planta */
+    .videos-section {
+      margin-top: 42px;
+      padding-top: 30px;
+      border-top: 1px solid var(--sp-rule);
+      text-align: center;
+    }
+
+    .videos-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--sp-card-border);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(168, 85, 247, 0.14));
+      color: var(--sp-heading);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 180ms ease;
+    }
+
+    .videos-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    html.light-mode .videos-toggle-btn,
+    body.light-mode .videos-toggle-btn {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .videos-grid.is-hidden {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .videos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .video-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--sp-rule);
+      background: var(--sp-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b0614;
+      object-fit: contain;
+    }
+
+    .video-card-cap {
+      padding: 10px 14px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      color: var(--sp-muted);
+      border-top: 1px solid var(--sp-rule);
+    }
+
+    .video-card-cap strong {
+      color: var(--sp-heading);
+    }
+
+    /* Lightbox accesible */
+    .colgate-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 2, 14, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), visibility 0ms linear 200ms;
+    }
+
+    .colgate-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .colgate-lightbox img {
+      max-width: min(92vw, 1080px);
+      max-height: 85dvh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .colgate-lb-btn {
+      position: fixed;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 8, 28, 0.82);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .colgate-lb-close {
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+    }
+
+    .colgate-lb-prev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .colgate-lb-next {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="read-progress" aria-hidden="true">
+    <div class="read-progress-bar" id="readProgressBar"></div>
+  </div>
+
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="../section/visitas.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="../section/visitas.html" class="back-btn">Volver a visitas</a>
+    <span class="article-title">Colgate-Palmolive · Planta Valencia</span>
+    <span class="page-indicator">Edición 02</span>
+  </div>
+
+  <main class="spread-main">
+
+    <!-- MASTHEAD + TITULAR -->
+    <div class="spread-masthead">
+      <span><strong>EDICIÓN 02</strong> · CRÓNICA DE VISITA EMPRESARIAL</span>
+      <span>PLANTA VALENCIA · 23 NOV · 15 ESTUDIANTES</span>
+    </div>
+
+    <h1 class="spread-headline">
+      Colgate-Palmolive: <span class="highlight">El latido industrial detrás del cuidado diario</span>
+    </h1>
+    <p class="spread-deck">
+      Crónica de campo en <strong>Planta Valencia (Carabobo)</strong>: más de ocho décadas de arraigo industrial en Venezuela, seguridad sin doble discurso, robótica en final de línea y control analítico de clase mundial.
+    </p>
+    <div class="spread-rule-double" aria-hidden="true"></div>
+
+    <!-- PLIEGO 1: 2 COLUMNAS ESTILO REVISTA (APERTURA + SEGURIDAD + FOTO + BLOQUE ACENTO MORADO) -->
+    <section class="spread-grid" aria-label="Primera parte de la crónica">
+      <div class="spread-col">
+        <p class="spread-p is-lead">
+          Hay nombres que dejan de ser simples marcas para convertirse en parte del mobiliario emocional de la casa. En Venezuela, durante más de ocho décadas, el tubo en el lavamanos y el aroma del jabón en la ducha han marcado el ritmo de las mañanas de abuelos, padres e hijos. Desde su llegada en 1943 y el levantamiento de su primera planta en 1955, Colgate-Palmolive ha tejido una historia de permanencia en el país que se mide tanto en anaqueles como en hábitos transmitidos de generación en generación.
+        </p>
+
+        <p class="spread-p">
+          Pocas compañías multinacionales han atravesado tantas transformaciones del mercado venezolano sin soltar el pulso de su operación local. Con más de ochenta años de presencia en el territorio —iniciada en 1943 y afianzada en la manufactura nacional desde mediados del siglo XX, con anclaje clave en Carabobo—, Colgate-Palmolive representa un caso singular de arraigo industrial en el cuidado bucal y personal. Detrás de cada producto en el punto de venta hay una cadena de adaptación, logística y oficio que explica cómo una marca global se vuelve doméstica.
+        </p>
+
+        <span class="spread-kicker">01 · El primer filtro en planta</span>
+        <h2 class="spread-subhead">Seguridad sin doble discurso: <span class="highlight">coherencia en infraestructura</span></h2>
+
+        <p class="spread-p">
+          El lunes 23 de noviembre, una delegación de aproximadamente quince estudiantes universitarios cruzó las puertas de la Planta Valencia para ver de cerca esa maquinaria. Antes de recorrer cualquier línea de producción, la jornada arrancó en el auditorio con una inducción de normas generales y el análisis de las estadísticas históricas de seguridad de la sede.
+        </p>
+
+        <blockquote class="spread-lead-quote">
+          &ldquo;La seguridad industrial no se sostiene solo con discursos, sino con coherencia en la infraestructura.&rdquo;
+        </blockquote>
+
+        <p class="spread-p">
+          Pasillos peatonales estrictamente demarcados, segregación de tráfico y mantenimiento visible forman parte del estándar diario. Ese principio se comprobó minutos después en piso de planta con una demostración práctica de un montacargas eléctrico equipado con proyectores láser rojos en el suelo y alertas sonoras, diseñados para delimitar físicamente la zona segura y prevenir incidentes con peatones.
+        </p>
+
+        <figure class="spread-photo is-wide">
+          <button type="button" class="spread-photo-btn js-colgate-photo"
+            data-src="media/481768.webp"
+            data-alt="Demostración del montacargas eléctrico con proyectores láser rojos delimitando la zona segura"
+            aria-label="Ampliar fotografía del montacargas eléctrico">
+            <img src="media/481768.webp"
+              alt="Demostración del montacargas eléctrico con proyectores láser rojos delimitando la zona segura"
+              style="aspect-ratio: 4 / 3; object-position: center 45%;" loading="lazy" decoding="async">
+          </button>
+          <figcaption>
+            <strong>Seguridad en piso de planta:</strong> Demostración práctica del montacargas eléctrico con proyectores láser rojos y alertas sonoras sobre el pasillo peatonal demarcado.
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="spread-col">
+        <figure class="spread-photo is-wide">
+          <button type="button" class="spread-photo-btn js-colgate-photo"
+            data-src="media/481052.webp"
+            data-alt="Celdas de brazos robóticos del sistema de paletizado de Cuidado Bucal en Planta Valencia"
+            aria-label="Ampliar fotografía de celdas robóticas">
+            <img src="media/481052.webp"
+              alt="Celdas de brazos robóticos del sistema de paletizado de Cuidado Bucal en Planta Valencia"
+              style="aspect-ratio: 4 / 3; object-position: center;" loading="eager" fetchpriority="high" decoding="async">
+          </button>
+          <figcaption>
+            <strong>Planta de Cuidado Bucal · Valencia:</strong> Celdas cerradas de brazos robóticos en el área de empaque y nuevo sistema de paletizado.
+          </figcaption>
+        </figure>
+
+        <div class="spread-accent-box">
+          <h3>Hitos y Cultura en Planta</h3>
+          <div class="box-milestones" aria-label="Hitos históricos">
+            <div><strong>1943</strong><span>Llegada al país</span></div>
+            <div><strong>1955</strong><span>Primera planta</span></div>
+            <div><strong>+80</strong><span>Años en operación</span></div>
+          </div>
+          <p>
+            Al ingresar al corredor de la <strong>Planta de Cuidado Bucal</strong>, el recorrido es guiado por tres principios visibles en pared que sostienen cada turno:
+          </p>
+          <ul>
+            <li><strong>01 · Cuidado de la gente:</strong> Infraestructura segura, pasillos demarcados y prevención activa.</li>
+            <li><strong>02 · Trabajo en equipo:</strong> Coordinación entre operación, mantenimiento y control de calidad.</li>
+            <li><strong>03 · Mejoramiento continuo:</strong> Convivencia entre manufactura tradicional y automatización moderna.</li>
+          </ul>
+        </div>
+
+        <figure class="spread-photo is-wide">
+          <button type="button" class="spread-photo-btn js-colgate-photo"
+            data-src="media/IMG_20261123_084306.webp"
+            data-alt="Inducción y análisis de estadísticas históricas de seguridad en el auditorio de Planta Valencia"
+            aria-label="Ampliar fotografía del auditorio">
+            <img src="media/IMG_20261123_084306.webp"
+              alt="Inducción y análisis de estadísticas históricas de seguridad en el auditorio de Planta Valencia"
+              style="aspect-ratio: 4 / 3; object-position: center 42%;" loading="lazy" decoding="async">
+          </button>
+          <figcaption>
+            <strong>Auditorio Planta Valencia:</strong> Inducción de normas generales y revisión de estadísticas históricas de seguridad antes de ingresar a piso.
+          </figcaption>
+        </figure>
+      </aside>
+    </section>
+
+    <hr class="spread-divider">
+
+    <!-- PLIEGO 2: 2 COLUMNAS ESTILO PERIÓDICO (ROBÓTICA/SOPLADORA + LABORATORIO EN SUB-COLUMNAS) -->
+    <section class="spread-grid is-newspaper" aria-label="Segunda parte de la crónica">
+      <div class="spread-col">
+        <span class="spread-kicker">02 · Manufactura de Clase Mundial</span>
+        <h2 class="spread-subhead">Robótica, precisión y <span class="highlight">control visual en la línea</span></h2>
+
+        <p class="spread-p">
+          En el área de empaque y final de línea, la delegación observó las celdas cerradas de los brazos robóticos encargados del movimiento de carga, justamente en el espacio donde se despliega el nuevo sistema de paletizado para Cuidado Bucal.
+        </p>
+
+        <p class="spread-p">
+          Más adelante, ya equipados con cofias y lentes de protección, los estudiantes conocieron a pie de máquina los procesos de formado y manufactura, deteniéndose en equipos como la <strong>Sopladora 14 (Sidel S14)</strong>, donde cada detalle responde a estándares de clase mundial: desde mapas de lubricación visibles hasta identificación de líneas de fluidos y protocolos de protección auditiva.
+        </p>
+
+        <div class="spread-mini-pair">
+          <figure class="spread-photo">
+            <button type="button" class="spread-photo-btn js-colgate-photo"
+              data-src="media/481819.webp"
+              data-alt="Estudiantes con cofias y lentes de protección conociendo la línea de manufactura"
+              aria-label="Ampliar fotografía en línea de manufactura">
+              <img src="media/481819.webp"
+                alt="Estudiantes con cofias y lentes de protección conociendo la línea de manufactura"
+                loading="lazy" decoding="async">
+            </button>
+            <figcaption>La delegación con cofias y lentes recorriendo los procesos de formado a pie de máquina.</figcaption>
+          </figure>
+
+          <figure class="spread-photo">
+            <button type="button" class="spread-photo-btn js-colgate-photo"
+              data-src="media/481744.webp"
+              data-alt="Sopladora 14 Sidel S14 con mapa de lubricación y protocolos de protección auditiva"
+              aria-label="Ampliar fotografía de Sopladora 14">
+              <img src="media/481744.webp"
+                alt="Sopladora 14 Sidel S14 con mapa de lubricación y protocolos de protección auditiva"
+                style="object-position: center 18%;" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Sopladora 14 (Sidel S14): mapa de lubricación, fluidos y protección auditiva.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="spread-col spread-col-right">
+        <span class="spread-kicker">03 · Control Analítico y Cierre</span>
+        <h2 class="spread-subhead">Del laboratorio <span class="highlight">al anaquel</span></h2>
+
+        <div class="spread-subcols">
+          <p>
+            La visita cerró el círculo productivo en el <strong>Laboratorio de Control de Calidad</strong>, donde los especialistas explicaron el funcionamiento de los equipos de análisis instrumental encargados de verificar la estabilidad y especificaciones de cada lote.
+          </p>
+          <p>
+            Para los quince estudiantes que participaron en la jornada, la experiencia tradujo la teoría del aula en operación real: entender que detrás de un producto cotidiano existe una sincronización milimétrica entre seguridad humana, automatización, mantenimiento preventivo y control analítico.
+          </p>
+        </div>
+
+        <div class="spread-mini-pair">
+          <figure class="spread-photo">
+            <button type="button" class="spread-photo-btn js-colgate-photo"
+              data-src="media/481756.webp"
+              data-alt="Especialista explicando análisis instrumental en el Laboratorio de Control de Calidad"
+              aria-label="Ampliar fotografía del laboratorio 1">
+              <img src="media/481756.webp"
+                alt="Especialista explicando análisis instrumental en el Laboratorio de Control de Calidad"
+                style="object-position: center 35%;" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Equipos de análisis instrumental en el Laboratorio de Control de Calidad.</figcaption>
+          </figure>
+
+          <figure class="spread-photo">
+            <button type="button" class="spread-photo-btn js-colgate-photo"
+              data-src="media/481813.webp"
+              data-alt="Estudiantes durante la explicación técnica de verificación por lote"
+              aria-label="Ampliar fotografía del laboratorio 2">
+              <img src="media/481813.webp"
+                alt="Estudiantes durante la explicación técnica de verificación por lote"
+                style="object-position: center 35%;" loading="lazy" decoding="async">
+            </button>
+            <figcaption>Verificación de estabilidad y especificaciones antes de llegar al anaquel.</figcaption>
+          </figure>
+        </div>
+
+        <div class="spread-footer-note">
+          <strong>Visita Empresarial · Planta Colgate-Palmolive Valencia</strong> &middot; Delegación estudiantil UNITEC &middot; 2da Edición de KINETOS · INNOVART.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS DEL RECORRIDO (DESPLEGABLE) -->
+    <section class="videos-section" aria-label="Videos del recorrido en Planta Valencia">
+      <button type="button" id="toggleColgateVideos" class="videos-toggle-btn" aria-expanded="false"
+        aria-controls="colgateVideosGrid">
+        Ver videos del recorrido en planta (4)
+      </button>
+
+      <div id="colgateVideosGrid" class="videos-grid is-hidden">
+        <div class="video-card">
+          <video data-src="media/VID_20261123_091204.mp4" controls playsinline preload="none"></video>
+          <div class="video-card-cap"><strong>01 · Seguridad en piso de planta</strong> — Demostración operativa en pasillos demarcados.</div>
+        </div>
+
+        <div class="video-card">
+          <video data-src="media/VID_20261123_094539.mp4" controls playsinline preload="none"></video>
+          <div class="video-card-cap"><strong>02 · Automatización y paletizado</strong> — Operación en la línea de Cuidado Bucal.</div>
+        </div>
+
+        <div class="video-card">
+          <video data-src="media/VID_20261123_094609.mp4" controls playsinline preload="none"></video>
+          <div class="video-card-cap"><strong>03 · Proceso continuo</strong> — Movimiento sincronizado en final de línea.</div>
+        </div>
+
+        <div class="video-card">
+          <video data-src="media/VID_20261123_094621.mp4" controls playsinline preload="none"></video>
+          <div class="video-card-cap"><strong>04 · Estándares de planta</strong> — Precisión industrial en Colgate-Palmolive Valencia.</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Seguir explorando · 2da Edición</span>
+        <span class="ed2-next-title">Entrevistas y reportajes de la 2da Edición</span>
+      </div>
+      <a href="../section/entrevistas.html" class="ed2-next-link">
+        Ir a entrevistas <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+  </main>
+
+  <!-- Lightbox fotográfico -->
+  <div class="colgate-lightbox" id="colgateLightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" aria-hidden="true">
+    <button type="button" class="colgate-lb-btn colgate-lb-close" id="colgateLbClose" aria-label="Cerrar">&#10005;</button>
+    <button type="button" class="colgate-lb-btn colgate-lb-prev" id="colgateLbPrev" aria-label="Anterior">&#8249;</button>
+    <img src="" alt="" id="colgateLbImg" decoding="async">
+    <button type="button" class="colgate-lb-btn colgate-lb-next" id="colgateLbNext" aria-label="Siguiente">&#8250;</button>
+  </div>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Tema Claro / Oscuro
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+
+      // Barra de progreso de lectura
+      var progressBar = document.getElementById("readProgressBar");
+      if (progressBar) {
+        var updateProgress = function () {
+          var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          progressBar.style.transform = "scaleX(" + pct + ")";
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        updateProgress();
+      }
+
+      // Desplegable de videos de planta
+      var vidBtn = document.getElementById("toggleColgateVideos");
+      var vidGrid = document.getElementById("colgateVideosGrid");
+      if (vidBtn && vidGrid) {
+        vidBtn.addEventListener("click", function () {
+          var willOpen = vidGrid.classList.contains("is-hidden");
+          vidGrid.classList.toggle("is-hidden", !willOpen);
+          vidBtn.setAttribute("aria-expanded", String(willOpen));
+          vidBtn.textContent = willOpen ? "Ocultar videos de planta" : "Ver videos del recorrido en planta (4)";
+          if (willOpen) {
+            vidGrid.querySelectorAll("video").forEach(function (v) {
+              if (!v.src && v.dataset.src) {
+                v.src = v.dataset.src;
+                v.preload = "metadata";
+                v.load();
+              }
+            });
+          } else {
+            vidGrid.querySelectorAll("video").forEach(function (v) { v.pause(); });
+          }
+        });
+      }
+
+      // Lightbox fotográfico
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".js-colgate-photo"));
+      var lb = document.getElementById("colgateLightbox");
+      var lbImg = document.getElementById("colgateLbImg");
+      var lbClose = document.getElementById("colgateLbClose");
+      var lbPrev = document.getElementById("colgateLbPrev");
+      var lbNext = document.getElementById("colgateLbNext");
+      var idx = 0;
+
+      function showPhoto(i) {
+        if (!triggers.length || !lbImg) return;
+        idx = (i + triggers.length) % triggers.length;
+        lbImg.src = triggers[idx].getAttribute("data-src");
+        lbImg.alt = triggers[idx].getAttribute("data-alt") || "";
+      }
+
+      function openLb(i) {
+        showPhoto(i);
+        lb.classList.add("is-open");
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLb() {
+        if (!lb || !lb.classList.contains("is-open")) return;
+        lb.classList.remove("is-open");
+        lb.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      triggers.forEach(function (btn, i) {
+        btn.addEventListener("click", function () { openLb(i); });
+      });
+      if (lbClose) lbClose.addEventListener("click", closeLb);
+      if (lbPrev) lbPrev.addEventListener("click", function () { showPhoto(idx - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { showPhoto(idx + 1); });
+      if (lb) {
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb) closeLb();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (!lb || !lb.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") showPhoto(idx - 1);
+        if (e.key === "ArrowRight") showPhoto(idx + 1);
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="../../js/kinetos-motion.js?v=1" defer></script>
+</body>
+
+</html>
