@@ -73,7 +73,7 @@
         <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm max-w-3xl">
           <div class="flex flex-wrap items-center gap-gutter-sm">
             <a href="index.html"
-              class="kinetos-back-pill js-transition-link font-body text-label-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              class="kinetos-back-pill inline-flex js-transition-link font-body text-label-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
               data-design-text-token="label-sm">
               <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
               <span>Portada</span>
@@ -90,13 +90,11 @@
 
       <!-- Featured Current Edition: Edición 02 -->
       <section aria-labelledby="edicion-actual-section-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
-        <div class="flex flex-wrap items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <h2 id="edicion-actual-section-heading" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
-              Edición 02 <span class="text-light-primary dark:text-dark-primary">· Edición actual</span>
-            </h2>
-          </div>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tabular-nums" data-design-text-token="label-sm">Diciembre 2026 · Publicación vigente</span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 id="edicion-actual-section-heading" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            Edición 02 <span class="text-light-primary dark:text-dark-primary">· Edición actual</span>
+          </h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">Diciembre 2026 · Publicación vigente</span>
         </div>
 
         <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
@@ -170,9 +168,11 @@
 
       <!-- Archive Grid: Edición 01 -->
       <section aria-labelledby="archivo-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
-        <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
-          <h2 id="archivo-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Edición anterior · 1ra Edición</h2>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 secciones · Junio 2026</span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 id="archivo-heading" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            Edición 01 <span class="text-light-primary dark:text-dark-primary">· Edición anterior</span>
+          </h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">Junio 2026 · 3 secciones</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
@@ -264,9 +264,11 @@
 
       <!-- Institutional Dossier Strip: Sobre INNOVART -->
       <section aria-labelledby="innovart-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
-        <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
-          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Proyecto institucional</h2>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">UNITEC</span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">
+            Proyecto institucional <span class="text-light-primary dark:text-dark-primary">· INNOVART</span>
+          </h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap" data-design-text-token="label-sm">UNITEC · Capital Humano</span>
         </div>
 
         <article class="kinetos-card kinetos-card-hover edition-card group grid grid-cols-1 md:grid-cols-12 rounded-xl overflow-hidden border">
