@@ -89,7 +89,7 @@ iframe {
   border: 1px solid var(--border-color);
   background: var(--card-bg);
   color: var(--heading-color);
-  font-family: "Inter", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;

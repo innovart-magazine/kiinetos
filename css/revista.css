@@ -636,7 +636,7 @@ body.light-mode .section-kicker {
 }
 
 .section-desc {
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.92rem;
   color: var(--text-soft);
   margin-top: 8px;
@@ -1166,7 +1166,7 @@ body.light-mode .edition-panel.edition-summary.is-visible {
 }
 
 .summary-kicker {
-  font-family: "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.95rem;
   font-weight: 900;
   letter-spacing: 0.18em;
@@ -1188,7 +1188,7 @@ body.light-mode .edition-panel.edition-summary.is-visible {
   border: none;
   padding: 6px 0;
   color: var(--text-soft);
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1264,7 +1264,7 @@ body.light-mode .edition-panel.edition-summary.is-visible {
 }
 
 .summary-feature-body h4 {
-  font-family: "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: clamp(1.25rem, 2.6vw, 1.55rem);
   font-weight: 800;
   line-height: 1.22;
@@ -1278,7 +1278,7 @@ body.light-mode .edition-panel.edition-summary.is-visible {
 }
 
 .summary-feature-body p {
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--text-soft);
@@ -1342,7 +1342,7 @@ body.light-mode .summary-num {
 }
 
 .summary-row-content h5 {
-  font-family: "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 1.18rem;
   font-weight: 800;
   color: var(--text-color);
@@ -1351,7 +1351,7 @@ body.light-mode .summary-num {
 }
 
 .summary-row-content p {
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.87rem;
   line-height: 1.55;
   color: var(--text-soft);
@@ -1435,14 +1435,14 @@ body.light-mode .summary-row-content p {
 }
 
 .summary-placeholder-inner strong {
-  font-family: "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 1.3rem;
   font-weight: 900;
   letter-spacing: -0.01em;
 }
 
 .summary-placeholder-inner span:last-child {
-  font-family: "Inter", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.8rem;
   color: #cbd5e1;
 }
@@ -1488,7 +1488,7 @@ body.light-mode .summary-row-content p {
 }
 
 .panel-header p {
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.86rem;
   color: var(--text-soft);
   margin-top: 3px;
@@ -1604,7 +1604,7 @@ body.light-mode .panel-ed2 .index-card-tag {
 }
 
 .index-card p {
-  font-family: "Inter", "Raleway", sans-serif;
+  font-family: "Raleway", "Inter", sans-serif;
   font-size: 0.84rem;
   line-height: 1.55;
   color: var(--text-soft);
