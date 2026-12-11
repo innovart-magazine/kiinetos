@@ -23,25 +23,30 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
     rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
     rel="stylesheet">
   <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
 </head>
 
-<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+<body
+  class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
   <div class="min-h-screen flex flex-col justify-between">
     <!-- Header -->
-    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+    <header
+      class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div
+        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
         <a href="../../index.html"
           class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
           aria-label="Ir a la portada de KINETOS">
           <img src="../../img/logo.jpg" alt="Logo INNOVART"
             class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
           <span class="flex flex-col">
-            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none"
+              data-design-text-token="title-lg">KINETOS</span>
+            <span
+              class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase"
+              data-design-text-token="label-sm">INNOVART · UNITEC</span>
           </span>
         </a>
 
@@ -51,8 +56,7 @@
             data-design-text-token="label-lg">Ediciones</a>
           <span
             class="font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
-            aria-current="page"
-            data-design-text-token="label-lg">Entrevistas</span>
+            aria-current="page" data-design-text-token="label-lg">Entrevistas</span>
           <a href="visitas.html"
             class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
             data-design-text-token="label-lg">Visitas</a>
@@ -65,8 +69,8 @@
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
-            aria-label="Cambiar entre modo oscuro y modo claro"
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button"
+            data-component-variant="secondary" type="button" aria-label="Cambiar entre modo oscuro y modo claro"
             class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
             <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
             <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
@@ -76,47 +80,67 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+    <main
+      class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
       <!-- Page Header -->
       <section class="flex flex-col gap-gutter-md md:gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm max-w-3xl mx-auto text-center items-center">
-          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">2DA EDICIÓN · ENTREVISTAS Y REPORTAJES</span>
-          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Voces de la segunda edición</h1>
-          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
-            Conversaciones con especialistas de la industria, docentes de UNITEC y reportajes de campo sobre talento, sostenibilidad y mejora continua.
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+            data-design-text-token="label-sm">2DA EDICIÓN · ENTREVISTAS Y REPORTAJES</span>
+          <h1
+            class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+            data-design-text-token="display-lg">Voces de la segunda edición</h1>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+            data-design-text-token="body-lg">
+            Conversaciones con especialistas de la industria, docentes de UNITEC y reportajes de campo sobre talento,
+            sostenibilidad y mejora continua.
           </p>
         </div>
       </section>
 
       <!-- Section 1: Entrevistas (6-card balanced 3x2 grid) -->
-      <section id="sec-entrevistas" aria-labelledby="entrevistas-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
-          <h2 id="entrevistas-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Entrevistas con especialistas</h2>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">6 conversaciones</span>
+      <section id="sec-entrevistas" aria-labelledby="entrevistas-heading"
+        class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div
+          class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 id="entrevistas-heading"
+            class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            data-design-text-token="headline-md">Entrevistas con especialistas</h2>
+          <span
+            class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums"
+            data-design-text-token="label-sm">6 conversaciones</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
           <!-- 1. Lcda. Ingrid Peterson -->
-          <a href="../entrevista/entrevista-ingrid-peterson.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-ingrid-peterson.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="../entrevista/media/IMG_20261210_154513.webp"
-                  alt="Entrevista a la Lcda. Ingrid Peterson"
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="../entrevista/media/IMG_20261210_154513.webp" alt="Entrevista a la Lcda. Ingrid Peterson"
                   class="w-full h-full object-cover object-[center_20%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="eager" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Entrevista · Lcda. Ingrid Peterson</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">La Neurodivergencia en el Presente</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Entrevista · Lcda. Ingrid Peterson</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">La Neurodivergencia en el Presente</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
                 Cómo se vive, se nombra y se adapta la neurodivergencia hoy en los entornos educativos y sociales.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CAI San Rafael · Guacara</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">CAI San Rafael · Guacara</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Leer entrevista
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -124,26 +148,35 @@
           </a>
 
           <!-- 2. Lic. Erick Marín -->
-          <a href="../entrevista/entrevista-erick-marin.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-erick-marin.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="../entrevista/media/IMG_20261210_152004.webp"
-                  alt="Entrevista al Lic. Erick Marín"
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="../entrevista/media/IMG_20261210_152004.webp" alt="Entrevista al Lic. Erick Marín"
                   class="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="lazy" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Entrevista · Lic. Erick Marín</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Música y Desarrollo Cognitivo</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Entrevista · Lic. Erick Marín</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">Música y Desarrollo Cognitivo</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                El fundador de Academia Matices analiza cómo la experiencia musical transforma la mente a lo largo del ciclo vital.
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
+                El fundador de Academia Matices analiza cómo la experiencia musical transforma la mente a lo largo del
+                ciclo vital.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Academia Matices</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">Academia Matices</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Leer entrevista
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -151,26 +184,35 @@
           </a>
 
           <!-- 3. Ing. Anais Latouche -->
-          <a href="../entrevista/entrevista-anais-latouche.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-anais-latouche.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="../media/anais-latouche.webp"
-                  alt="Entrevista a la Ing. Anais L. Latouche A."
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="../media/anais-latouche.webp" alt="Entrevista a la Ing. Anais L. Latouche A."
                   class="w-full h-full object-cover object-[center_20%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="lazy" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Entrevista · Ing. Anais Latouche</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Ingeniería Sistémica y Mejora Continua</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Entrevista · Ing. Anais Latouche</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">Ingeniería Sistémica y Mejora Continua</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Desde Mondelēz Venezuela, analiza el pensamiento sistémico, las metodologías Lean y la sostenibilidad industrial.
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
+                Desde Mondelēz Venezuela, analiza el pensamiento sistémico, las metodologías Lean y la sostenibilidad
+                industrial.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mondelēz Venezuela</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">Mondelēz Venezuela</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Leer entrevista
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -178,26 +220,35 @@
           </a>
 
           <!-- 4. Ing. Dalymar Arenas -->
-          <a href="../entrevista/entrevista-dalymar-arenas.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-dalymar-arenas.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="../media/dalymar-arenas.webp"
-                  alt="Entrevista a la Ing. Dalymar Arenas"
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="../media/dalymar-arenas.webp" alt="Entrevista a la Ing. Dalymar Arenas"
                   class="w-full h-full object-cover object-[center_15%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="lazy" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Entrevista · Ing. Dalymar Arenas</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Ingeniería y Desarrollo Sostenible</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Entrevista · Ing. Dalymar Arenas</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">Ingeniería y Desarrollo Sostenible</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Reflexiones sobre economía circular, gestión ambiental universitaria y el verdadero significado de hacer buena ingeniería.
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
+                Reflexiones sobre economía circular, gestión ambiental universitaria y el verdadero significado de hacer
+                buena ingeniería.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Economía Circular</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">Economía Circular</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Leer entrevista
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -205,26 +256,34 @@
           </a>
 
           <!-- 5. Ing. Luis Ortega -->
-          <a href="../entrevista/entrevista-luis-ortega.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-luis-ortega.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
-                <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=900"
-                  alt="Entrevista al Ing. Luis Alberto Ortega Quijada"
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="../entrevista/media/image copy 7.png" alt="Entrevista al Ing. Luis Alberto Ortega Quijada"
                   class="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="lazy" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Reporte Técnico · Ing. Luis Ortega</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Reingeniería de Control y Mantenimiento Predictivo</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Reporte Técnico · Ing. Luis Ortega</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">Reingeniería de Control y Mantenimiento Predictivo</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
                 El docente de UNITEC comparte claves sobre migración en planta, seguridad eléctrica y diseño EPC.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Docente UNITEC</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">Docente UNITEC</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Leer reporte
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -232,26 +291,36 @@
           </a>
 
           <!-- 6. Carlos Sarmiento -->
-          <a href="../entrevista/entrevista-carlos-sarmiento.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+          <a href="../entrevista/entrevista-carlos-sarmiento.html" data-component-id="card-interactive"
+            data-component-type="card" data-component-variant="interactive"
             class="kinetos-card kinetos-card-hover interview-card js-transition-link group h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
             <div class="flex flex-col gap-gutter-md">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <div
+                class="aspect-[4/3] w-full overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
                 <img src="../entrevista/media/IMG_20261123_105620~2.webp"
                   alt="Video entrevista con Carlos Sarmiento — Colgate-Palmolive Valencia"
                   class="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                   loading="lazy" decoding="async">
               </div>
               <header class="flex flex-col gap-gutter-xs">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Video Entrevista · Carlos Sarmiento</span>
-                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Cero Accidentes por Diseño</h3>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                  data-design-text-token="label-sm">Video Entrevista · Carlos Sarmiento</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-design-text-token="title-lg">Cero Accidentes por Diseño</h3>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Desde Colgate-Palmolive Valencia, aborda el reto de integrar ergonomía, eficiencia y protección de la vida en la industria.
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-design-text-token="body-md">
+                Desde Colgate-Palmolive Valencia, aborda el reto de integrar ergonomía, eficiencia y protección de la
+                vida en la industria.
               </p>
             </div>
-            <div class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Colgate-Palmolive</span>
-              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+            <div
+              class="pt-gutter-sm flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-design-text-token="label-sm">Colgate-Palmolive</span>
+              <span
+                class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary"
+                data-design-text-token="label-lg">
                 Ver entrevista
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </span>
@@ -261,34 +330,46 @@
       </section>
 
       <!-- Section 2: Reportajes especiales (2-column balanced grid) -->
-      <section id="sec-reportajes" aria-labelledby="reportajes-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
-          <h2 id="reportajes-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Reportajes de campo</h2>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">2 crónicas</span>
+      <section id="sec-reportajes" aria-labelledby="reportajes-heading"
+        class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div
+          class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 id="reportajes-heading"
+            class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"
+            data-design-text-token="headline-md">Reportajes de campo</h2>
+          <span
+            class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums"
+            data-design-text-token="label-sm">2 crónicas</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
           <!-- Reportaje 1: Dr. Yaso -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
             class="kinetos-card kinetos-card-hover interview-card group h-full flex flex-col justify-between rounded-xl overflow-hidden border">
-            <a href="../entrevista/entrevista-dr-yaso.html" class="js-transition-link aspect-video w-full overflow-hidden block bg-light-surface-container-low dark:bg-dark-surface-container-low">
-              <img src="../entrevista/media/image copy 5.webp"
-                alt="Dr. Yaso Sede Guacara — Payasos de Hospital"
+            <a href="../entrevista/entrevista-dr-yaso.html"
+              class="js-transition-link aspect-video w-full overflow-hidden block bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="../entrevista/media/image copy 5.webp" alt="Dr. Yaso Sede Guacara — Payasos de Hospital"
                 class="w-full h-full object-cover object-[center_55%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
                 loading="lazy" decoding="async">
             </a>
             <div class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
                 <header class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Reportaje · Dr. Yaso · Sede Guacara</span>
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Que una Sonrisa sea tu Medicina</h3>
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                    data-design-text-token="label-sm">Reportaje · Dr. Yaso · Sede Guacara</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                    data-design-text-token="title-lg">Que una Sonrisa sea tu Medicina</h3>
                 </header>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Los representantes de Dr. Yaso Guacara nos cuentan cómo el arte del clown hospitalario transforma cada visita y cada habitación.
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-design-text-token="body-md">
+                  Los representantes de Dr. Yaso Guacara nos cuentan cómo el arte del clown hospitalario transforma cada
+                  visita y cada habitación.
                 </p>
               </div>
-              <footer class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
-                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Voluntariado hospitalario</span>
+              <footer
+                class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-design-text-token="label-sm">Voluntariado hospitalario</span>
                 <a href="../entrevista/entrevista-dr-yaso.html"
                   class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
                   <span class="font-body text-label-lg" data-design-text-token="label-lg">Leer reportaje</span>
@@ -301,7 +382,8 @@
           <!-- Reportaje 2: EcoUNITEC -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
             class="kinetos-card kinetos-card-hover interview-card group h-full flex flex-col justify-between rounded-xl overflow-hidden border">
-            <a href="../articulos/ecounitec.html" class="js-transition-link aspect-video w-full overflow-hidden block bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <a href="../articulos/ecounitec.html"
+              class="js-transition-link aspect-video w-full overflow-hidden block bg-light-surface-container-low dark:bg-dark-surface-container-low">
               <img src="../media/eco-unitec/eco-unitec-playa.webp"
                 alt="Voluntariado EcoUNITEC durante la jornada del Día Mundial de las Playas"
                 class="w-full h-full object-cover object-[center_40%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
@@ -310,15 +392,21 @@
             <div class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-sm">
                 <header class="flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Divulgación · EcoUNITEC · Día Mundial de las Playas</span>
-                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Más allá de la bolsa de basura</h3>
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+                    data-design-text-token="label-sm">Divulgación · EcoUNITEC · Día Mundial de las Playas</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                    data-design-text-token="title-lg">Más allá de la bolsa de basura</h3>
                 </header>
-                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Ciencia, logística, buceo ambiental bajo los 12 metros y voluntariado UNITEC frente a la contaminación marina.
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-design-text-token="body-md">
+                  Ciencia, logística, buceo ambiental bajo los 12 metros y voluntariado UNITEC frente a la contaminación
+                  marina.
                 </p>
               </div>
-              <footer class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
-                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Gestión ambiental</span>
+              <footer
+                class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-design-text-token="label-sm">Gestión ambiental</span>
                 <a href="../articulos/ecounitec.html"
                   class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
                   <span class="font-body text-label-lg" data-design-text-token="label-lg">Leer reportaje</span>
@@ -333,11 +421,14 @@
 
     <!-- Footer -->
     <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
-        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+      <div
+        class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          data-design-text-token="label-sm">
           Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
         </span>
-        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase"
+          data-design-text-token="label-sm">
           Innovación en movimiento
         </span>
       </div>
@@ -346,23 +437,28 @@
 
   <nav class="kinetos-bottom-nav md:hidden" aria-label="Navegación móvil">
     <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg"
+          aria-hidden="true">auto_stories</span></span>
       <span class="kinetos-bottom-label">Ediciones</span>
     </a>
     <a href="entrevistas.html" class="kinetos-bottom-item is-active" aria-current="page">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg"
+          aria-hidden="true">mic</span></span>
       <span class="kinetos-bottom-label">Entrevistas</span>
     </a>
     <a href="visitas.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">factory</span></span>
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg"
+          aria-hidden="true">factory</span></span>
       <span class="kinetos-bottom-label">Visitas</span>
     </a>
     <a href="../../edicion1/section/entrevista.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span></span>
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg"
+          aria-hidden="true">menu_book</span></span>
       <span class="kinetos-bottom-label">1ra Ed.</span>
     </a>
     <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg"
+          aria-hidden="true">groups</span></span>
       <span class="kinetos-bottom-label">INNOVART</span>
     </a>
   </nav>
