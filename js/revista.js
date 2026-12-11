@@ -14,34 +14,50 @@ document.addEventListener("DOMContentLoaded", function () {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Splash Screen (al cargar y al pulsar KINETOS / logo INNOVART en el header)
+  // Telón Editorial con Máscara (una vez por sesión al cargar, y reproducible al pulsar KINETOS / logo INNOVART)
   const splash = document.getElementById("splash");
-  let splashFadeTimer = null;
-  let splashHideTimer = null;
+  let curtainLiftTimer = null;
+  let curtainHideTimer = null;
 
   function playSplash(replay) {
     if (!splash) return;
-    if (splashFadeTimer) clearTimeout(splashFadeTimer);
-    if (splashHideTimer) clearTimeout(splashHideTimer);
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadySeen = sessionStorage.getItem("kinetos-intro-seen") === "1";
 
-    splash.classList.remove("hide");
+    if (prefersReduced || (!replay && alreadySeen)) {
+      splash.style.display = "none";
+      return;
+    }
+
+    if (curtainLiftTimer) clearTimeout(curtainLiftTimer);
+    if (curtainHideTimer) clearTimeout(curtainHideTimer);
+
+    document.documentElement.classList.remove("skip-intro");
+    splash.classList.remove("is-lifting");
     splash.style.display = "flex";
 
     if (replay) {
-      const animatedEls = splash.querySelectorAll("h1, p");
+      const animatedEls = splash.querySelectorAll(".curtain-word, .curtain-line");
       animatedEls.forEach(function (el) {
         el.style.animation = "none";
         void el.offsetWidth;
         el.style.animation = "";
       });
+    } else {
+      sessionStorage.setItem("kinetos-intro-seen", "1");
     }
 
-    splashFadeTimer = setTimeout(function () {
-      splash.classList.add("hide");
-      splashHideTimer = setTimeout(function () {
-        splash.style.display = "none";
-      }, 800);
-    }, 1150);
+    const finishCurtain = function () {
+      splash.style.display = "none";
+    };
+
+    // 0.95s: inicia el ascenso del telón (0.95s - 1.45s)
+    curtainLiftTimer = setTimeout(function () {
+      splash.classList.add("is-lifting");
+      splash.addEventListener("transitionend", finishCurtain, { once: true });
+      curtainHideTimer = setTimeout(finishCurtain, 650);
+    }, 950);
   }
 
   if (splash) {
