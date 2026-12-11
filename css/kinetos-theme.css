@@ -284,6 +284,10 @@ html.dark .kinetos-bottom-item.is-active .kinetos-bottom-icon {
 }
 
 @media (max-width: 767px) {
+  .kinetos-back-pill {
+    display: none !important;
+  }
+
   body.has-bottom-nav {
     padding-bottom: 72px;
   }
