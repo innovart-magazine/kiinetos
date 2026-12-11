@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <script>
+    (function () {
+      const isLight = localStorage.getItem("kinetos-theme") === "light";
+      document.documentElement.classList.toggle("dark", !isLight);
+      document.documentElement.classList.toggle("light-mode", isLight);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Taller de Fotografía y Dirección Creativa dirigido por Andri Crespo — 2da Edición de KINETOS, proyecto INNOVART.">
+  <title>Dirección Creativa y Fundamentos de Fotografía · Andri Crespo | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="apple-touch-icon" href="../../img/favicon-innovart.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../js/kinetos-tailwind-config.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
+  <style>
+    .expo-pillar-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+      color: #ffffff;
+      border-color: rgba(192, 132, 252, 0.75);
+      box-shadow: 0 8px 22px -6px rgba(147, 51, 234, 0.55);
+    }
+
+    .retouch-tab[aria-pressed="true"] {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(168, 85, 247, 0.7);
+      color: #ffffff;
+    }
+
+    html.light-mode .retouch-tab[aria-pressed="true"] {
+      background: #6d28d9;
+      color: #ffffff;
+      border-color: #6d28d9;
+    }
+  </style>
+</head>
+
+<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Header con descripción de logo y ponente -->
+    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="../section/capacitaciones.html"
+          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
+          aria-label="Volver al módulo de Capacitaciones de la 2da Edición">
+          <img src="../../img/logo.jpg" alt="Logo INNOVART — Capacitación de fotografía dirigida por Andri Crespo"
+            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase truncate max-w-[190px] sm:max-w-none" data-design-text-token="label-sm">INNOVART · Fotografía por Andri Crespo</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../../ediciones.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Ediciones</a>
+          <a href="../section/entrevistas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Entrevistas</a>
+          <a href="../section/capacitaciones.html"
+            class="js-transition-link font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
+            aria-current="page"
+            data-design-text-token="label-lg">Capacitaciones</a>
+          <a href="../../edicion1/section/entrevista.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">1ra Edición</a>
+          <a href="../../edicion1/section/innovart.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">INNOVART</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
+            aria-label="Cambiar entre modo oscuro y modo claro"
+            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+
+      <!-- Portada y Sinopsis (Lámina 1) -->
+      <section aria-labelledby="taller-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-3xl mx-auto text-center items-center">
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+            2DA EDICIÓN · TALLER DE FOTOGRAFÍA | DIRECCIÓN CREATIVA
+          </span>
+          <h1 id="taller-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Dirección Creativa y Fundamentos de Fotografía
+          </h1>
+          <p class="font-display text-headline-sm text-light-primary dark:text-dark-primary italic" data-design-text-token="headline-sm">
+            “Antes de disparar, hay una idea”
+          </p>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Capacitación dirigida por <strong class="text-light-on-surface dark:text-dark-on-surface">Andri Crespo</strong> para el proyecto INNOVART: una ruta práctica desde la intención conceptual y el moodboard hasta el control técnico de la luz, la exposición, la composición, el retoque digital y el trabajo real con marcas.
+          </p>
+        </div>
+
+        <!-- Ficha de ponente + Portada -->
+        <article class="kinetos-card rounded-xl overflow-hidden border grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Descripción de logo y dirección de capacitación -->
+              <div class="flex items-center gap-gutter-sm p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="../../img/logo.jpg" alt="Logo INNOVART"
+                  class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">INNOVART · Capacitación de Fotografía</span>
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dirigida por Andri Crespo</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Director Creativo y Fotógrafo · 2da Edición KINETOS</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Sinopsis del taller</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Más allá de apretar el obturador, la fotografía editorial y comercial nace de una narrativa clara. En esta formación se articulan la conceptualización de historias, la coordinación de estilismo y vestuario en preproducción, la dirección de energía en el set, los fundamentos del triángulo de exposición y los criterios estéticos de composición y posproducción.
+                </p>
+              </div>
+            </div>
+
+            <!-- Índice rápido de módulos -->
+            <nav aria-label="Módulos del taller" class="flex flex-wrap gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <a href="#bloque-direccion" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">01 · Dirección creativa</a>
+              <a href="#bloque-preproduccion" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">02 · Preproducción y luz</a>
+              <a href="#bloque-exposicion" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">03 · Exposición</a>
+              <a href="#bloque-composicion" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">04 · Composición y retoque</a>
+              <a href="#bloque-marcas" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">05 · Marcas y cierre</a>
+            </nav>
+          </div>
+
+          <div class="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-black">
+            <img src="media/01-portada-roja.jpg"
+              alt="Portada del Taller de Fotografía y Dirección Creativa por Andri Crespo"
+              class="w-full h-full object-cover object-top" loading="eager" decoding="async">
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 01: Dirección Creativa y Nacimiento de la Idea (Láminas 2, 3 y 4) -->
+      <section id="bloque-direccion" aria-labelledby="heading-direccion" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-direccion" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            01 · ¿Qué es la Dirección Creativa?
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 2 – 4</span>
+        </div>
+
+        <!-- Lámina 2 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 grid grid-cols-2 gap-gutter-sm">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4]">
+              <img src="media/02-direccion-creativa-1.jpg" alt="Ejemplo de atmósfera y vestuario en dirección creativa exterior"
+                class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4]">
+              <img src="media/03-direccion-creativa-2.jpg" alt="Retrato de dirección creativa enfatizando expresión y tono"
+                class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Conceptualización</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">La cámara es solo el lápiz</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              La cámara es solo un lápiz; la dirección creativa es el guion, color, atmósfera e intención. Antes de disparar, hay un proceso mental: ¿qué queremos decir y por qué?
+            </p>
+            <div class="p-gutter-md rounded-lg bg-light-primary-container/25 dark:bg-dark-primary-container/40 border border-light-primary/30 dark:border-dark-primary/40">
+              <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase tracking-wider font-semibold">La intención antes del clic.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lámina 3 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md order-2 lg:order-1">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Del concepto al cuadro</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">El nacimiento de la idea</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant italic">
+              De la página en blanco a la narrativa visual. Inspiración en moodboards, cine, música y literatura.
+            </p>
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-title-lg text-light-primary dark:text-dark-primary shrink-0">01</span>
+                <div>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ancla conceptual</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Historias, épocas y texturas como punto de partida para construir significado.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-title-lg text-light-primary dark:text-dark-primary shrink-0">02</span>
+                <div>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Cohesión visual</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Paleta de colores y tono definidos para mantener unidad estética en toda la serie.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figure class="lg:col-span-6 overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3] lg:aspect-[4/4] order-1 lg:order-2">
+            <img src="media/04-nacimiento-idea.jpg" alt="Narrativa visual y color editorial en el nacimiento de la idea"
+              class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+        <!-- Lámina 4 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Estudio estético</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Inspiración visual y narrativa</h3>
+            </div>
+            <p class="font-body text-body-md text-light-primary dark:text-dark-primary">Cada inspiración alimenta una historia única y consistente.</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm md:gap-gutter-md">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4]">
+              <img src="media/05-inspiracion-1.jpg" alt="Referencia narrativa exterior con luz cálida y tul magenta"
+                class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-surface-enter" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4] bg-white">
+              <img src="media/06-inspiracion-2.jpg" alt="Referencia editorial minimalista sobre fondo blanco de alto contraste"
+                class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-surface-enter" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4]">
+              <img src="media/07-inspiracion-3.jpg" alt="Referencia de estudio en tonos azul pastel con sombra definida"
+                class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-surface-enter" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/4]">
+              <img src="media/08-inspiracion-4.jpg" alt="Primer plano con atmósfera cálida y textura de piel suave"
+                class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-surface-enter" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 02: Preproducción, Luz e Iluminación y Dirección en el Set (Láminas 5, 6 y 7) -->
+      <section id="bloque-preproduccion" aria-labelledby="heading-preproduccion" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-preproduccion" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            02 · Preproducción, luz y dirección en el set
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 5 – 7</span>
+        </div>
+
+        <!-- Lámina 5 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Planificación estratégica</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">La preproducción es el plan maestro</h3>
+            <ol class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-white font-body text-label-md font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Casting y estilismo construyen personajes</span>
+              </li>
+              <li class="flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-white font-body text-label-md font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Maquillaje y vestuario trabajan en colaboración</span>
+              </li>
+              <li class="flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-white font-body text-label-md font-bold flex items-center justify-center shrink-0">3</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Atmósfera y luz: dura o suave</span>
+              </li>
+              <li class="flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-light-primary-container/25 dark:bg-dark-primary-container/40 border border-light-primary/40 dark:border-dark-primary/40">
+                <span class="w-8 h-8 rounded-full bg-[#c084fc] text-[#08020f] font-body text-label-md font-bold flex items-center justify-center shrink-0">4</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">Guion visual y shot list para el set</span>
+              </li>
+            </ol>
+          </div>
+          <figure class="lg:col-span-6 overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/4]">
+            <img src="media/09-preproduccion.jpg" alt="Producción exterior combinando vestuario en cuero, tela roja y paisaje de montaña"
+              class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+        <!-- Lámina 6 -->
+        <article class="kinetos-card rounded-xl border overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <figure class="flex flex-col border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="media/10-luz-dura.jpg" alt="Fotografía con luz dura para generar drama y contraste marcado"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex items-center justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase tracking-wider">Luz dura · Drama</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sombras definidas y fuerza visual</span>
+              </figcaption>
+            </figure>
+            <figure class="flex flex-col">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src="media/11-luz-suave-retocada.jpg" alt="Fotografía con luz suave para transmitir calma y delicadeza"
+                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex items-center justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase tracking-wider">Luz suave · Calma</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Transiciones sutiles y armonía</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="p-gutter-md text-center border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <p class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface italic">“La luz y el vestuario hablan por sí solos.”</p>
+          </div>
+        </article>
+
+        <!-- Lámina 7 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <figure class="lg:col-span-6 overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/4] bg-white">
+            <img src="media/12-en-el-set.jpg" alt="Dirección de pose, actitud y energía en estudio"
+              class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+          </figure>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Ejecución en cámara</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">En el set: dirección y energía</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              El director creativo actúa como director de orquesta: guía postura, mirada y energía para que cada gesto cuente la historia.
+            </p>
+            <blockquote class="p-gutter-md rounded-lg border-l-4 border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <p class="font-display text-title-md text-light-on-surface dark:text-dark-on-surface">“Deja de tomar fotos al azar. Crea con propósito.”</p>
+            </blockquote>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 03: Los tres pilares de la exposición (Láminas 8, 9 y 10) -->
+      <section id="bloque-exposicion" aria-labelledby="heading-exposicion" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-exposicion" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            03 · Los tres pilares de la exposición
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 8 – 10</span>
+        </div>
+
+        <!-- Lámina 8: Diagrama interactivo del Triángulo de Exposición -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col items-center gap-gutter-md p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <svg viewBox="0 0 360 270" class="w-full max-w-sm" role="img" aria-label="Triángulo de exposición: Diafragma, Velocidad e ISO">
+              <polygon points="180,38 55,222 305,222" fill="rgba(168,85,247,0.08)" stroke="#a855f7" stroke-width="3" stroke-linejoin="round" />
+              <text x="180" y="152" text-anchor="middle" fill="currentColor" font-family="Bitter, serif" font-size="14" font-weight="700">TRIÁNGULO DE</text>
+              <text x="180" y="172" text-anchor="middle" fill="#a855f7" font-family="Bitter, serif" font-size="14" font-weight="700">EXPOSICIÓN</text>
+              <text x="180" y="192" text-anchor="middle" fill="currentColor" opacity="0.78" font-family="Alata, sans-serif" font-size="11">La ventana a la luz</text>
+              <!-- Vértices -->
+              <rect x="115" y="10" width="130" height="44" rx="10" fill="#7c3aed" />
+              <text x="180" y="30" text-anchor="middle" fill="#ffffff" font-family="Alata, sans-serif" font-size="11" font-weight="700">DIAFRAGMA</text>
+              <text x="180" y="45" text-anchor="middle" fill="#f3e8ff" font-family="Alata, sans-serif" font-size="10">cuánta luz</text>
+
+              <rect x="12" y="210" width="134" height="46" rx="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.5" />
+              <text x="79" y="230" text-anchor="middle" fill="#ffffff" font-family="Alata, sans-serif" font-size="11" font-weight="700">VELOCIDAD</text>
+              <text x="79" y="245" text-anchor="middle" fill="#cbd5e1" font-family="Alata, sans-serif" font-size="10">cuánto tiempo</text>
+
+              <rect x="214" y="210" width="134" height="46" rx="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.5" />
+              <text x="281" y="230" text-anchor="middle" fill="#ffffff" font-family="Alata, sans-serif" font-size="11" font-weight="700">ISO</text>
+              <text x="281" y="245" text-anchor="middle" fill="#cbd5e1" font-family="Alata, sans-serif" font-size="10">cuánta amplificación</text>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Fundamentos técnicos</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Explora cada pilar</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Diafragma, velocidad e ISO forman el triángulo de exposición: la ventana a la luz. Selecciona un pilar para ver su efecto en la toma:
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Selector del triángulo de exposición">
+              <button type="button" class="expo-pillar-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-pillar="diafragma" aria-pressed="true">Diafragma</button>
+              <button type="button" class="expo-pillar-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-pillar="velocidad" aria-pressed="false">Velocidad</button>
+              <button type="button" class="expo-pillar-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-pillar="iso" aria-pressed="false">ISO</button>
+            </div>
+            <div id="expoDetailBox" class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <span id="expoDetailTag" class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">DIAFRAGMA · CUÁNTA LUZ</span>
+              <h4 id="expoDetailTitle" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Apertura y profundidad de campo</h4>
+              <p id="expoDetailText" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">El tamaño de la ventana controla el bokeh (desenfoque suave del fondo en retratos) o el enfoque total de la escena.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lámina 9: Diafragma vs Velocidad -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg">
+          <article class="kinetos-card rounded-xl border overflow-hidden flex flex-col">
+            <div class="aspect-[4/4] overflow-hidden">
+              <img src="media/13-diafragma.jpg" alt="Ejemplo práctico de Diafragma y control de bokeh"
+                class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Diafragma</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Bokeh o enfoque total</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">El tamaño de la ventana controla el bokeh o el enfoque total.</p>
+            </div>
+          </article>
+
+          <article class="kinetos-card rounded-xl border overflow-hidden flex flex-col">
+            <div class="aspect-[4/4] overflow-hidden">
+              <img src="media/14-velocidad.jpg" alt="Ejemplo práctico de Velocidad de obturación congelando cabello en movimiento"
+                class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+            </div>
+            <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Velocidad</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Congela o difumina</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">El tiempo de apertura congela o difumina el movimiento.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lámina 10: ISO -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Sensibilidad del sensor</span>
+            <h3 class="font-display text-display-md text-light-on-surface dark:text-dark-on-surface">ISO</h3>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              ISO amplifica la luz, pero un valor alto genera ruido o grano en la imagen.
+            </p>
+            <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase font-semibold">Más ISO</span>
+              <span class="flex-1 h-1 rounded-full bg-gradient-to-r from-purple-400 via-purple-500 to-fuchsia-500" aria-hidden="true"></span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">arrow_forward</span>
+              <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface uppercase font-semibold">Más ruido</span>
+            </div>
+          </div>
+          <figure class="lg:col-span-6 overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/4]">
+            <img src="media/15-iso.jpg" alt="Retrato de gala con iluminación controlada manteniendo bajo ruido ISO"
+              class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </section>
+
+      <!-- BLOQUE 04: El ojo del fotógrafo y Retoque Digital (Láminas 11 y 12) -->
+      <section id="bloque-composicion" aria-labelledby="heading-composicion" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-composicion" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            04 · El ojo del fotógrafo y retoque digital
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 11 – 12</span>
+        </div>
+
+        <!-- Lámina 11 -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3] sm:aspect-[3/4]">
+              <img src="media/16-composicion-tercios.jpg" alt="Regla de los tercios al atardecer con composición equilibrada"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3] sm:aspect-[3/4]">
+              <img src="media/17-composicion-lineas.jpg" alt="Líneas guía y enmarcado natural en mercado"
+                class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Estética visual</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">El ojo del fotógrafo</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-baseline gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-title-md text-light-primary dark:text-dark-primary">01</span>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Regla de los tercios</span>
+              </li>
+              <li class="flex items-baseline gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-title-md text-light-primary dark:text-dark-primary">02</span>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Líneas guía y enmarcado natural</span>
+              </li>
+              <li class="flex items-baseline gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-title-md text-light-primary dark:text-dark-primary">03</span>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Luz dura vs. luz suave</span>
+              </li>
+            </ul>
+            <p class="font-display text-body-lg italic text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              “La técnica sin estética no basta; la composición es el alma de la imagen.”
+            </p>
+          </div>
+        </article>
+
+        <!-- Lámina 12: Retoque Digital (Interactivo Antes vs Después) -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Posproducción</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Retoque digital</h3>
+            </div>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Vista comparativa de retoque digital">
+              <button type="button" class="retouch-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-colors" data-retouch="dual" aria-pressed="true">Comparativa</button>
+              <button type="button" class="retouch-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-colors" data-retouch="antes" aria-pressed="false">Solo Antes</button>
+              <button type="button" class="retouch-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-colors" data-retouch="despues" aria-pressed="false">Solo Después</button>
+            </div>
+          </div>
+
+          <div id="retouchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <figure id="retouchAntesCard" class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[4/4] overflow-hidden">
+                <img src="media/18-retoque-antes.jpg" alt="Fotografía original antes del retoque digital"
+                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">Antes</figcaption>
+            </figure>
+
+            <figure id="retouchDespuesCard" class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[4/4] overflow-hidden">
+                <img src="media/11-luz-suave-retocada.jpg" alt="Fotografía final después del retoque digital con atmósfera cálida y limpieza visual"
+                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-primary-container/30 dark:bg-dark-primary-container/50 text-light-primary dark:text-dark-primary font-semibold">Después</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 05: Experiencia con Marcas, Visibilidad y Cierre (Láminas 13 y 14) -->
+      <section id="bloque-marcas" aria-labelledby="heading-marcas" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-marcas" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            05 · Experiencia con marcas y cierre
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 13 – 14</span>
+        </div>
+
+        <!-- Lámina 13: Experiencia con marcas y visibilidad -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Trayectoria comercial</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Experiencia con marcas</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="w-full max-w-[200px] aspect-square rounded-lg bg-white p-3 flex items-center justify-center overflow-hidden shadow-sm">
+                <img src="media/marca-mundo-total.png" alt="Logo Mundo Total" class="w-full h-full object-contain" loading="lazy" decoding="async">
+              </div>
+              <span class="font-body text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface tracking-wide">Mundo Total</span>
+            </div>
+
+            <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="w-full max-w-[200px] aspect-square rounded-lg bg-white p-3 flex items-center justify-center overflow-hidden shadow-sm">
+                <img src="media/marca-baby-finger.png" alt="Logo Baby Finger" class="w-full h-full object-contain" loading="lazy" decoding="async">
+              </div>
+              <span class="font-body text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface tracking-wide">Baby Finger</span>
+            </div>
+
+            <div class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="w-full max-w-[200px] aspect-square rounded-lg bg-white p-3 flex items-center justify-center overflow-hidden shadow-sm">
+                <img src="media/marca-living-cosmetics.png" alt="Logo Living Dermocosmética Científica" class="w-full h-full object-contain" loading="lazy" decoding="async">
+              </div>
+              <span class="font-body text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface tracking-wide">Living Cosmetics</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md sm:p-gutter-lg rounded-xl bg-light-primary-container/20 dark:bg-dark-primary-container/35 border border-light-primary/30 dark:border-dark-primary/40 flex flex-col items-center gap-gutter-sm text-center">
+            <h4 class="font-display text-headline-sm text-light-on-surface dark:text-dark-on-surface">Visibilidad de trabajo</h4>
+            <ul class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <li class="px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md uppercase">Vallas publicitarias</li>
+              <li class="px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md uppercase">Videos estratégicos</li>
+              <li class="px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md uppercase">Proyectos en concurso de belleza</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Lámina 14: Cierre -->
+        <article class="kinetos-card rounded-xl border overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md text-center lg:text-left items-center lg:items-start">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Cierre del taller</span>
+            <h3 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface">¿Preguntas?</h3>
+            <p class="font-body text-headline-sm text-light-primary dark:text-dark-primary">Tu duda también es parte de la historia</p>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Capacitación de fotografía de la 2da Edición de KINETOS, dirigida por <strong class="text-light-on-surface dark:text-dark-on-surface">Andri Crespo</strong> para el proyecto INNOVART · UNITEC.
+            </p>
+            <a href="../section/capacitaciones.html"
+              class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full mt-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span class="font-body text-label-lg">Volver a capacitaciones</span>
+            </a>
+          </div>
+          <figure class="lg:col-span-6 aspect-[4/4] lg:aspect-auto lg:min-h-[380px] overflow-hidden">
+            <img src="media/19-cierre-preguntas.jpg" alt="Fotografía de cierre con enmarcado arquitectónico natural"
+              class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
+        </span>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+          Fotografía · Andri Crespo
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="kinetos-bottom-nav md:hidden" aria-label="Navegación móvil">
+    <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
+      <span class="kinetos-bottom-label">Ediciones</span>
+    </a>
+    <a href="../section/entrevistas.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
+      <span class="kinetos-bottom-label">Entrevistas</span>
+    </a>
+    <a href="../section/capacitaciones.html" class="kinetos-bottom-item is-active" aria-current="page">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span></span>
+      <span class="kinetos-bottom-label">Capacitaciones</span>
+    </a>
+    <a href="../../edicion1/section/entrevista.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span></span>
+      <span class="kinetos-bottom-label">1ra Edición</span>
+    </a>
+    <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
+      <span class="kinetos-bottom-label">INNOVART</span>
+    </a>
+  </nav>
+
+  <script src="../../js/kinetos-shell.js?v=1" defer></script>
+  <script>
+    (function () {
+      const pillars = {
+        diafragma: {
+          tag: 'DIAFRAGMA · CUÁNTA LUZ',
+          title: 'Apertura y profundidad de campo',
+          text: 'El tamaño de la ventana controla el bokeh (desenfoque suave del fondo en retratos) o el enfoque total de la escena.'
+        },
+        velocidad: {
+          tag: 'VELOCIDAD · CUÁNTO TIEMPO',
+          title: 'Control del movimiento',
+          text: 'El tiempo de apertura congela gestos rápidos o difumina suavemente el movimiento para añadir dinamismo.'
+        },
+        iso: {
+          tag: 'ISO · CUÁNTA AMPLIFICACIÓN',
+          title: 'Sensibilidad y textura digital',
+          text: 'ISO amplifica la luz capturada por el sensor, pero un valor demasiado alto genera ruido o grano en la imagen.'
+        }
+      };
+
+      const pillarBtns = document.querySelectorAll('.expo-pillar-btn');
+      const tagEl = document.getElementById('expoDetailTag');
+      const titleEl = document.getElementById('expoDetailTitle');
+      const textEl = document.getElementById('expoDetailText');
+
+      pillarBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = pillars[btn.getAttribute('data-pillar')];
+          if (!item) return;
+          pillarBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          if (tagEl) tagEl.textContent = item.tag;
+          if (titleEl) titleEl.textContent = item.title;
+          if (textEl) textEl.textContent = item.text;
+        });
+      });
+
+      const retouchBtns = document.querySelectorAll('.retouch-tab');
+      const retouchGrid = document.getElementById('retouchGrid');
+      const antesCard = document.getElementById('retouchAntesCard');
+      const despuesCard = document.getElementById('retouchDespuesCard');
+
+      retouchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-retouch');
+          retouchBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          if (!retouchGrid || !antesCard || !despuesCard) return;
+          if (mode === 'antes') {
+            antesCard.classList.remove('hidden');
+            despuesCard.classList.add('hidden');
+            retouchGrid.classList.remove('md:grid-cols-2');
+          } else if (mode === 'despues') {
+            antesCard.classList.add('hidden');
+            despuesCard.classList.remove('hidden');
+            retouchGrid.classList.remove('md:grid-cols-2');
+          } else {
+            antesCard.classList.remove('hidden');
+            despuesCard.classList.remove('hidden');
+            retouchGrid.classList.add('md:grid-cols-2');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
