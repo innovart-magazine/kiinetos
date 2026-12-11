@@ -508,22 +508,22 @@
 
       <div id="colgateVideosGrid" class="videos-grid is-hidden">
         <div class="video-card">
-          <video src="media/VID_20261123_091204.mp4" controls playsinline preload="metadata"></video>
+          <video data-src="media/VID_20261123_091204.mp4" controls playsinline preload="none"></video>
           <div class="video-card-cap"><strong>01 · Seguridad en piso de planta</strong> — Demostración operativa en pasillos demarcados.</div>
         </div>
 
         <div class="video-card">
-          <video src="media/VID_20261123_094539.mp4" controls playsinline preload="metadata"></video>
+          <video data-src="media/VID_20261123_094539.mp4" controls playsinline preload="none"></video>
           <div class="video-card-cap"><strong>02 · Automatización y paletizado</strong> — Operación en la línea de Cuidado Bucal.</div>
         </div>
 
         <div class="video-card">
-          <video src="media/VID_20261123_094609.mp4" controls playsinline preload="metadata"></video>
+          <video data-src="media/VID_20261123_094609.mp4" controls playsinline preload="none"></video>
           <div class="video-card-cap"><strong>03 · Proceso continuo</strong> — Movimiento sincronizado en final de línea.</div>
         </div>
 
         <div class="video-card">
-          <video src="media/VID_20261123_094621.mp4" controls playsinline preload="metadata"></video>
+          <video data-src="media/VID_20261123_094621.mp4" controls playsinline preload="none"></video>
           <div class="video-card-cap"><strong>04 · Estándares de planta</strong> — Precisión industrial en Colgate-Palmolive Valencia.</div>
         </div>
       </div>
@@ -601,7 +601,15 @@
           vidGrid.classList.toggle("is-hidden", !willOpen);
           vidBtn.setAttribute("aria-expanded", String(willOpen));
           vidBtn.textContent = willOpen ? "Ocultar videos de planta" : "Ver videos del recorrido en planta (4)";
-          if (!willOpen) {
+          if (willOpen) {
+            vidGrid.querySelectorAll("video").forEach(function (v) {
+              if (!v.src && v.dataset.src) {
+                v.src = v.dataset.src;
+                v.preload = "metadata";
+                v.load();
+              }
+            });
+          } else {
             vidGrid.querySelectorAll("video").forEach(function (v) { v.pause(); });
           }
         });
@@ -656,6 +664,8 @@
       });
     });
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="../../js/kinetos-motion.js?v=1" defer></script>
 </body>
 
 </html>
