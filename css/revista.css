@@ -154,6 +154,29 @@ svg {
   pointer-events: none;
 }
 
+html.light-mode .splash,
+body.light-mode .splash {
+  background: #fcfaff;
+}
+
+html.light-mode .splash h1,
+body.light-mode .splash h1 {
+  color: #0f172a;
+}
+
+html.light-mode .splash h1 span,
+body.light-mode .splash h1 span {
+  background: linear-gradient(135deg, #7c3aed, #0284c7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light-mode .splash p,
+body.light-mode .splash p {
+  color: #5b21b6;
+}
+
 /* ========== NAVBAR ========== */
 .navbar {
   position: fixed;

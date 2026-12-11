@@ -14,16 +14,50 @@ document.addEventListener("DOMContentLoaded", function () {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Splash Screen
+  // Splash Screen (al cargar y al pulsar KINETOS / logo INNOVART en el header)
   const splash = document.getElementById("splash");
-  if (splash) {
-    setTimeout(function () {
+  let splashFadeTimer = null;
+  let splashHideTimer = null;
+
+  function playSplash(replay) {
+    if (!splash) return;
+    if (splashFadeTimer) clearTimeout(splashFadeTimer);
+    if (splashHideTimer) clearTimeout(splashHideTimer);
+
+    splash.classList.remove("hide");
+    splash.style.display = "flex";
+
+    if (replay) {
+      const animatedEls = splash.querySelectorAll("h1, p");
+      animatedEls.forEach(function (el) {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+      });
+    }
+
+    splashFadeTimer = setTimeout(function () {
       splash.classList.add("hide");
-      setTimeout(function () {
+      splashHideTimer = setTimeout(function () {
         splash.style.display = "none";
       }, 800);
     }, 1150);
   }
+
+  if (splash) {
+    playSplash(false);
+  }
+
+  document.querySelectorAll(".navbar-center-brand, .navbar-brand").forEach(function (trigger) {
+    trigger.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (splash) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        playSplash(true);
+      }
+    });
+  });
 
   // Toggle Dark / Light Mode sincronizado en <html> y <body>
   const themeBtn = document.getElementById("themeToggle");
