@@ -291,23 +291,23 @@
 
         <!-- Lámina 6 -->
         <article class="kinetos-card rounded-xl border overflow-hidden">
-          <div class="grid grid-cols-1 md:grid-cols-2">
-            <figure class="flex flex-col border-b md:border-b-0 md:border-r border-light-outline-variant dark:border-dark-outline-variant">
-              <div class="aspect-[4/3] overflow-hidden">
+          <div class="p-gutter-md sm:p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[3/4] overflow-hidden">
                 <img src="media/10-luz-dura.jpg" alt="Fotografía con luz dura para generar drama y contraste marcado"
                   class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
               </div>
-              <figcaption class="p-gutter-md flex items-center justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <figcaption class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
                 <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase tracking-wider">Luz dura · Drama</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sombras definidas y fuerza visual</span>
               </figcaption>
             </figure>
-            <figure class="flex flex-col">
-              <div class="aspect-[4/3] overflow-hidden">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[3/4] overflow-hidden">
                 <img src="media/11-luz-suave-retocada.jpg" alt="Fotografía con luz suave para transmitir calma y delicadeza"
-                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
               </div>
-              <figcaption class="p-gutter-md flex items-center justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <figcaption class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
                 <span class="font-body text-label-lg text-light-primary dark:text-dark-primary uppercase tracking-wider">Luz suave · Calma</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Transiciones sutiles y armonía</span>
               </figcaption>
@@ -497,19 +497,19 @@
 
           <div id="retouchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
             <figure id="retouchAntesCard" class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
-              <div class="aspect-[4/4] overflow-hidden">
+              <div class="aspect-[3/4] overflow-hidden">
                 <img src="media/18-retoque-antes.jpg" alt="Fotografía original antes del retoque digital"
-                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
               </div>
-              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">Antes</figcaption>
+              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border-t border-light-outline-variant dark:border-dark-outline-variant">Antes</figcaption>
             </figure>
 
             <figure id="retouchDespuesCard" class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
-              <div class="aspect-[4/4] overflow-hidden">
+              <div class="aspect-[3/4] overflow-hidden">
                 <img src="media/11-luz-suave-retocada.jpg" alt="Fotografía final después del retoque digital con atmósfera cálida y limpieza visual"
-                  class="w-full h-full object-cover object-top" loading="lazy" decoding="async">
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
               </div>
-              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-primary-container/30 dark:bg-dark-primary-container/50 text-light-primary dark:text-dark-primary font-semibold">Después</figcaption>
+              <figcaption class="p-gutter-sm text-center font-body text-label-lg uppercase tracking-widest bg-light-primary-container/30 dark:bg-dark-primary-container/50 text-light-primary dark:text-dark-primary font-semibold border-t border-light-outline-variant dark:border-dark-outline-variant">Después</figcaption>
             </figure>
           </div>
         </article>
@@ -676,14 +676,17 @@
             antesCard.classList.remove('hidden');
             despuesCard.classList.add('hidden');
             retouchGrid.classList.remove('md:grid-cols-2');
+            retouchGrid.classList.add('max-w-lg', 'mx-auto', 'w-full');
           } else if (mode === 'despues') {
             antesCard.classList.add('hidden');
             despuesCard.classList.remove('hidden');
             retouchGrid.classList.remove('md:grid-cols-2');
+            retouchGrid.classList.add('max-w-lg', 'mx-auto', 'w-full');
           } else {
             antesCard.classList.remove('hidden');
             despuesCard.classList.remove('hidden');
             retouchGrid.classList.add('md:grid-cols-2');
+            retouchGrid.classList.remove('max-w-lg', 'mx-auto', 'w-full');
           }
         });
       });
