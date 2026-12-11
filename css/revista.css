@@ -195,36 +195,20 @@ svg {
   border-radius: 8px;
 }
 
-.navbar-brand-badge {
-  width: 34px;
-  height: 34px;
+.navbar-brand-logo {
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: #6d28d9;
-  color: #f3e8ff;
-  border: 1px solid rgba(192, 132, 252, 0.35);
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.38);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  object-fit: cover;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.32);
   flex-shrink: 0;
 }
 
-.navbar-brand-badge .material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  font-size: 19px;
-  line-height: 1;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-html.light-mode .navbar-brand-badge,
-body.light-mode .navbar-brand-badge {
-  background: #7c3aed;
-  color: #ffffff;
-  border-color: #6d28d9;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+html.light-mode .navbar-brand-logo,
+body.light-mode .navbar-brand-logo {
+  border-color: rgba(124, 58, 237, 0.28);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
 }
 
 .navbar-brand-wordmark {
@@ -1703,9 +1687,9 @@ body.light-mode .site-footer span {
     transform: none;
   }
 
-  .navbar-brand-badge {
-    width: 32px;
-    height: 32px;
+  .navbar-brand-logo {
+    width: 34px;
+    height: 34px;
     border-radius: 8px;
   }
 
