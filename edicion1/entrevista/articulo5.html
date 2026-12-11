@@ -16,6 +16,142 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GALERÍA EDITORIAL DE FOTOGRAFÍAS (FREDDY SUTRUN) ===== */
+    .freddy-gallery-section {
+      margin-top: 8px;
+    }
+
+    .freddy-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .freddy-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .freddy-gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .freddy-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--sp-rule);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--sp-surface);
+      cursor: pointer;
+      transition: transform 220ms var(--ease-out), border-color 200ms ease, box-shadow 220ms ease;
+    }
+
+    .freddy-tile img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+      transition: transform 320ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .freddy-tile:hover {
+        border-color: var(--sp-accent);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      }
+
+      .freddy-tile:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    .freddy-tile:active {
+      transform: scale(0.98);
+    }
+
+    /* Lightbox */
+    .freddy-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 2, 14, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), visibility 0ms linear 200ms;
+    }
+
+    .freddy-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease-out), visibility 0ms linear 0ms;
+    }
+
+    .freddy-lightbox img {
+      max-width: min(92vw, 1080px);
+      max-height: 86dvh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .freddy-lb-btn {
+      position: fixed;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 8, 28, 0.8);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .freddy-lb-btn:active {
+      transform: scale(0.94);
+    }
+
+    .freddy-lb-close {
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+    }
+
+    .freddy-lb-prev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .freddy-lb-next {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  </style>
 </head>
 
 <body>
@@ -121,7 +257,53 @@
       </aside>
     </section>
 
+    <hr class="spread-divider">
+
+    <!-- GALERÍA DE FOTOGRAFÍAS (FREDDY SUTRUN EN ALEMANIA) -->
+    <section class="freddy-gallery-section" aria-label="Galería fotográfica de Freddy Sutrun">
+      <span class="spread-kicker">Postales desde Alemania · Archivo Fotográfico</span>
+      <h2 class="spread-subhead">Galería de <span class="highlight">Freddy Sutrun</span></h2>
+
+      <div class="freddy-gallery-grid">
+        <button type="button" class="freddy-tile js-freddy-photo"
+          data-src="freddy/image copy.webp" data-alt="Freddy Sutrun frente a la Universidad Humboldt en Berlín"
+          aria-label="Ampliar fotografía 1">
+          <img src="freddy/image copy.webp" alt="Freddy Sutrun frente a la Universidad Humboldt en Berlín"
+            style="object-position: center 58%;" loading="lazy" decoding="async">
+        </button>
+
+        <button type="button" class="freddy-tile js-freddy-photo"
+          data-src="freddy/image copy 2.webp" data-alt="Freddy Sutrun frente a la Catedral de Berlín"
+          aria-label="Ampliar fotografía 2">
+          <img src="freddy/image copy 2.webp" alt="Freddy Sutrun frente a la Catedral de Berlín"
+            style="object-position: center 64%;" loading="lazy" decoding="async">
+        </button>
+
+        <button type="button" class="freddy-tile js-freddy-photo"
+          data-src="freddy/image.webp" data-alt="Freddy Sutrun en la Iglesia Memorial Kaiser Wilhelm, Berlín"
+          aria-label="Ampliar fotografía 3">
+          <img src="freddy/image.webp" alt="Freddy Sutrun en la Iglesia Memorial Kaiser Wilhelm, Berlín"
+            style="object-position: center 78%;" loading="lazy" decoding="async">
+        </button>
+
+        <button type="button" class="freddy-tile js-freddy-photo"
+          data-src="freddy/image copy 3.webp" data-alt="Retrato de Freddy Sutrun en Alemania"
+          aria-label="Ampliar fotografía 4">
+          <img src="freddy/image copy 3.webp" alt="Retrato de Freddy Sutrun en Alemania"
+            style="object-position: center 55%;" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Lightbox para ampliar fotografías -->
+  <div class="freddy-lightbox" id="freddyLightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" aria-hidden="true">
+    <button type="button" class="freddy-lb-btn freddy-lb-close" id="freddyLbClose" aria-label="Cerrar">&#10005;</button>
+    <button type="button" class="freddy-lb-btn freddy-lb-prev" id="freddyLbPrev" aria-label="Anterior">&#8249;</button>
+    <img src="" alt="" id="freddyLbImg" decoding="async">
+    <button type="button" class="freddy-lb-btn freddy-lb-next" id="freddyLbNext" aria-label="Siguiente">&#8250;</button>
+  </div>
 
   <footer class="global-footer">
     Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
@@ -152,6 +334,54 @@
           updateThemeUI(next);
         });
       }
+
+      // Lightbox de galería fotográfica
+      var triggers = Array.prototype.slice.call(document.querySelectorAll(".js-freddy-photo"));
+      var lb = document.getElementById("freddyLightbox");
+      var lbImg = document.getElementById("freddyLbImg");
+      var lbClose = document.getElementById("freddyLbClose");
+      var lbPrev = document.getElementById("freddyLbPrev");
+      var lbNext = document.getElementById("freddyLbNext");
+      var idx = 0;
+
+      function showPhoto(i) {
+        if (!triggers.length || !lbImg) return;
+        idx = (i + triggers.length) % triggers.length;
+        lbImg.src = triggers[idx].getAttribute("data-src");
+        lbImg.alt = triggers[idx].getAttribute("data-alt") || "";
+      }
+
+      function openLb(i) {
+        showPhoto(i);
+        lb.classList.add("is-open");
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLb() {
+        if (!lb || !lb.classList.contains("is-open")) return;
+        lb.classList.remove("is-open");
+        lb.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      triggers.forEach(function (btn, i) {
+        btn.addEventListener("click", function () { openLb(i); });
+      });
+      if (lbClose) lbClose.addEventListener("click", closeLb);
+      if (lbPrev) lbPrev.addEventListener("click", function () { showPhoto(idx - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { showPhoto(idx + 1); });
+      if (lb) {
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb) closeLb();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (!lb || !lb.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") showPhoto(idx - 1);
+        if (e.key === "ArrowRight") showPhoto(idx + 1);
+      });
     });
   </script>
 </body>

@@ -17,7 +17,9 @@
   <link rel="stylesheet" href="../edicion2-polish.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --ed2-bg: var(--bg-color);
@@ -561,6 +563,71 @@
       font-size: 0.86rem;
       line-height: 1.65;
       color: var(--ed2-muted);
+      text-align: center;
+    }
+
+    /* ===== GALERÍA DESPLEGABLE ESTILO PINTEREST (ACADEMIA MATICES) ===== */
+    .music-gallery-section {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .music-gallery-section .gallery-wrapper {
+      margin-top: 0;
+    }
+
+    .music-gallery-section .gallery-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--ed2-border);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(168, 85, 247, 0.16));
+      color: var(--ed2-heading);
+      font-family: "Raleway", "Inter", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), background 200ms ease, border-color 200ms ease;
+    }
+
+    .music-gallery-section .gallery-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    html.light-mode .music-gallery-section .gallery-toggle-btn,
+    body.light-mode .music-gallery-section .gallery-toggle-btn {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    .music-gallery-section .pinterest-container {
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .music-gallery-section .pinterest-container.hidden {
+      display: none;
+    }
+
+    .music-gallery-section .pin-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .music-gallery-section .pin-card img,
+    .music-gallery-section .pin-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      background: #0f0a1a;
     }
 
     .cai-footer-note strong {
@@ -568,6 +635,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .h-acc-item,
       .h-acc-panel,
       .h-acc-trigger,
@@ -628,10 +696,14 @@
 
   <main class="interview-shell">
     <header class="interview-intro">
-      <h1>Música y Desarrollo Cognitivo: <span class="highlight">cómo la experiencia musical transforma la mente humana</span></h1>
+      <h1>Música y Desarrollo Cognitivo: <span class="highlight">cómo la experiencia musical transforma la mente
+          humana</span></h1>
 
       <p class="interview-intro-text">
-        La relación entre la música y el desarrollo cognitivo se sitúa en la intersección entre la neurociencia, la psicología del desarrollo, la educación y la cultura. Lejos de tratarse de un simple entretenimiento, la experiencia musical activa redes cerebrales complejas, exige coordinación motora y sensorial, y promueve procesos de memoria, regulación emocional y sincronización social.
+        La relación entre la música y el desarrollo cognitivo se sitúa en la intersección entre la neurociencia, la
+        psicología del desarrollo, la educación y la cultura. Lejos de tratarse de un simple entretenimiento, la
+        experiencia musical activa redes cerebrales complejas, exige coordinación motora y sensorial, y promueve
+        procesos de memoria, regulación emocional y sincronización social.
       </p>
 
       <div class="interviewee-strip">
@@ -678,14 +750,20 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  La emoción y la cognición suelen separarse en los modelos clásicos, pero la música las entrelaza: ¿cómo modifica el <span class="highlight">estado emocional</span> la capacidad de razonar, recordar o aprender?
+                  La emoción y la cognición suelen separarse en los modelos clásicos, pero la música las entrelaza:
+                  ¿cómo modifica el <span class="highlight">estado emocional</span> la capacidad de razonar, recordar o
+                  aprender?
                 </h2>
                 <p class="h-acc-answer">
-                  La música es una disciplina que amerita mucha demanda cognitiva. Adicional a esto, el manejo de las emociones es importante para poder enfrentarse a un estudio, un concierto, un recital o cualquier actividad que requiera altos niveles de concentración; por ello, un estado emocional estable logra que la música se pueda volver menos rigurosa y hasta más llevadera para aquel que la ejecuta.
+                  La música es una disciplina que amerita mucha demanda cognitiva. Adicional a esto, el manejo de las
+                  emociones es importante para poder enfrentarse a un estudio, un concierto, un recital o cualquier
+                  actividad que requiera altos niveles de concentración; por ello, un estado emocional estable logra que
+                  la música se pueda volver menos rigurosa y hasta más llevadera para aquel que la ejecuta.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;Un estado emocional estable logra que una disciplina de alta demanda cognitiva se vuelva más llevadera para quien la ejecuta.&rdquo;</blockquote>
+                <blockquote>&ldquo;Un estado emocional estable logra que una disciplina de alta demanda cognitiva se
+                  vuelva más llevadera para quien la ejecuta.&rdquo;</blockquote>
                 <cite>01 &middot; Emoción y Cognición</cite>
               </div>
             </div>
@@ -708,14 +786,18 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  Si tuvieras que resumir en una idea central cómo la música moldea la mente humana, ¿cuál sería y qué <span class="highlight">pregunta sigue sin respuesta</span>?
+                  Si tuvieras que resumir en una idea central cómo la música moldea la mente humana, ¿cuál sería y qué
+                  <span class="highlight">pregunta sigue sin respuesta</span>?
                 </h2>
                 <p class="h-acc-answer">
-                  La palabra sería transformadora. La música es un arte que transforma vidas, filosofías de pensamiento, siglos culturales y épocas; la música ha logrado que la mente humana evolucione considerablemente.
+                  La palabra sería transformadora. La música es un arte que transforma vidas, filosofías de pensamiento,
+                  siglos culturales y épocas; la música ha logrado que la mente humana evolucione considerablemente.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;La verdadera pregunta sin respuesta es: la música, como ente transformador, ¿es capaz de cambiar toda la estructura cultural, humana y filosófica de un individuo con solo escucharla?&rdquo;</blockquote>
+                <blockquote>&ldquo;La verdadera pregunta sin respuesta es: la música, como ente transformador, ¿es capaz
+                  de cambiar toda la estructura cultural, humana y filosófica de un individuo con solo
+                  escucharla?&rdquo;</blockquote>
                 <cite>02 &middot; Poder Transformador</cite>
               </div>
             </div>
@@ -738,14 +820,20 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  ¿Cómo puede integrarse la práctica musical en entornos educativos para desarrollar <span class="highlight">pensamiento abstracto, resolución de problemas y disciplina</span> sin reducirla a un mero adorno curricular?
+                  ¿Cómo puede integrarse la práctica musical en entornos educativos para desarrollar <span
+                    class="highlight">pensamiento abstracto, resolución de problemas y disciplina</span> sin reducirla a
+                  un mero adorno curricular?
                 </h2>
                 <p class="h-acc-answer">
-                  La práctica musical, para lograr alto impacto, debe ser constante. Estudiar música requiere altos niveles de concentración y la constancia es una cualidad que permite y desarrolla habilidades que el individuo no acostumbra hacer; por ello, a través de la constancia se logra desarrollar disciplina, mejor motricidad y mayor capacidad de enfoque.
+                  La práctica musical, para lograr alto impacto, debe ser constante. Estudiar música requiere altos
+                  niveles de concentración y la constancia es una cualidad que permite y desarrolla habilidades que el
+                  individuo no acostumbra hacer; por ello, a través de la constancia se logra desarrollar disciplina,
+                  mejor motricidad y mayor capacidad de enfoque.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;La constancia es la cualidad que desarrolla habilidades que el individuo no acostumbra practicar: disciplina, concentración y motricidad.&rdquo;</blockquote>
+                <blockquote>&ldquo;La constancia es la cualidad que desarrolla habilidades que el individuo no
+                  acostumbra practicar: disciplina, concentración y motricidad.&rdquo;</blockquote>
                 <cite>03 &middot; Educación y Disciplina</cite>
               </div>
             </div>
@@ -768,14 +856,18 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  En la primera infancia, ¿qué papel cumple la música en la <span class="highlight">adquisición del lenguaje, la discriminación auditiva y el vínculo afectivo</span>?
+                  En la primera infancia, ¿qué papel cumple la música en la <span class="highlight">adquisición del
+                    lenguaje, la discriminación auditiva y el vínculo afectivo</span>?
                 </h2>
                 <p class="h-acc-answer">
-                  La disciplina como herramienta para la primera infancia siempre es bien sabido que es ideal para los más pequeños debido a los resultados que logra. Cognitivamente hablando, permite que un niño a temprana edad pueda relacionarse socialmente mientras suben sus niveles motrices y cognitivos.
+                  La disciplina como herramienta para la primera infancia siempre es bien sabido que es ideal para los
+                  más pequeños debido a los resultados que logra. Cognitivamente hablando, permite que un niño a
+                  temprana edad pueda relacionarse socialmente mientras suben sus niveles motrices y cognitivos.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;Desde edades tempranas, la música fortalece la socialización mientras impulsa los niveles motrices y cognitivos del niño.&rdquo;</blockquote>
+                <blockquote>&ldquo;Desde edades tempranas, la música fortalece la socialización mientras impulsa los
+                  niveles motrices y cognitivos del niño.&rdquo;</blockquote>
                 <cite>04 &middot; Primera Infancia</cite>
               </div>
             </div>
@@ -798,14 +890,19 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  Durante la adolescencia —una etapa de intensa reorganización cerebral—, ¿cómo influye la música en la <span class="highlight">regulación emocional y en la toma de decisiones</span>?
+                  Durante la adolescencia —una etapa de intensa reorganización cerebral—, ¿cómo influye la música en la
+                  <span class="highlight">regulación emocional y en la toma de decisiones</span>?
                 </h2>
                 <p class="h-acc-answer">
-                  Un adolescente es un rebelde sin causa, y cuando atraviesa un desorden emocional, la música permite conectar a tierra todos sus procesos emocionales: logra bajar niveles de ansiedad y principios depresivos, le ayuda a ser una persona más social y a alcanzar procesos de madurez más tempranos que permiten tomar decisiones sabias.
+                  Un adolescente es un rebelde sin causa, y cuando atraviesa un desorden emocional, la música permite
+                  conectar a tierra todos sus procesos emocionales: logra bajar niveles de ansiedad y principios
+                  depresivos, le ayuda a ser una persona más social y a alcanzar procesos de madurez más tempranos que
+                  permiten tomar decisiones sabias.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;La música permite conectar a tierra los procesos emocionales del adolescente, bajar la ansiedad y alcanzar una madurez temprana para tomar decisiones sabias.&rdquo;</blockquote>
+                <blockquote>&ldquo;La música permite conectar a tierra los procesos emocionales del adolescente, bajar
+                  la ansiedad y alcanzar una madurez temprana para tomar decisiones sabias.&rdquo;</blockquote>
                 <cite>05 &middot; Adolescencia</cite>
               </div>
             </div>
@@ -828,14 +925,21 @@
             <div class="h-acc-body">
               <div>
                 <h2 class="h-acc-question">
-                  En adultos mayores, ¿qué evidencia respalda el uso de la música para sostener la <span class="highlight">memoria autobiográfica, la reserva cognitiva o la rehabilitación</span> tras un deterioro neurológico?
+                  En adultos mayores, ¿qué evidencia respalda el uso de la música para sostener la <span
+                    class="highlight">memoria autobiográfica, la reserva cognitiva o la rehabilitación</span> tras un
+                  deterioro neurológico?
                 </h2>
                 <p class="h-acc-answer">
-                  La música está diseñada para todo tipo de edad. Es importante comprender que un adulto mayor ha madurado en muchos aspectos, tanto físicos como mentales; si bien es una realidad que puede tener ciertas dificultades y estar en desventaja ante personas más jóvenes, la música no se cierra a adaptarse a cualquier escenario. En el adulto mayor logra cosas muy significativas: ayuda a trabajar la memoria, a recuperar una motricidad fina y a mantener una mente siempre activa.
+                  La música está diseñada para todo tipo de edad. Es importante comprender que un adulto mayor ha
+                  madurado en muchos aspectos, tanto físicos como mentales; si bien es una realidad que puede tener
+                  ciertas dificultades y estar en desventaja ante personas más jóvenes, la música no se cierra a
+                  adaptarse a cualquier escenario. En el adulto mayor logra cosas muy significativas: ayuda a trabajar
+                  la memoria, a recuperar una motricidad fina y a mantener una mente siempre activa.
                 </p>
               </div>
               <div class="h-acc-visual-block">
-                <blockquote>&ldquo;La música no se cierra a adaptarse a ningún escenario: ayuda a trabajar la memoria, recuperar la motricidad fina y mantener una mente siempre activa.&rdquo;</blockquote>
+                <blockquote>&ldquo;La música no se cierra a adaptarse a ningún escenario: ayuda a trabajar la memoria,
+                  recuperar la motricidad fina y mantener una mente siempre activa.&rdquo;</blockquote>
                 <cite>06 &middot; Lic. Erick Marín &middot; Academia de Música Matices</cite>
               </div>
             </div>
@@ -845,8 +949,57 @@
 
     </section>
 
+    <!-- GALERÍA PINTEREST DESPLEGABLE (ACADEMIA DE MÚSICA MATICES) -->
+    <section class="music-gallery-section" aria-label="Galería multimedia Academia de Música Matices">
+      <div class="gallery-wrapper">
+        <button type="button" id="toggleGalleryMusic" class="gallery-toggle-btn" aria-expanded="false"
+          aria-controls="galleryContainerMusic">
+          Ver Galería · Academia Matices
+        </button>
+
+        <div id="galleryContainerMusic" class="pinterest-container hidden">
+          <div class="pinterest-grid">
+            <div class="pin-card">
+              <span class="pin-badge">Academia Matices</span>
+              <img src="media/academy_music/IMG_20261210_150754.webp"
+                alt="Espacio de formación en Academia de Música Matices" loading="lazy" decoding="async">
+            </div>
+
+            <div class="pin-card">
+              <span class="pin-badge">Video · Práctica</span>
+              <video src="media/academy_music/ensayo1.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            </div>
+
+            <div class="pin-card">
+              <span class="pin-badge">Entrevista</span>
+              <img src="media/academy_music/IMG_20261210_150814.webp"
+                alt="Momento de la visita a Academia de Música Matices" loading="lazy" decoding="async">
+            </div>
+
+            <div class="pin-card">
+              <span class="pin-badge">Video · Ensayo</span>
+              <video src="media/academy_music/ensayo2.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            </div>
+
+            <div class="pin-card">
+              <span class="pin-badge">Instrumentos</span>
+              <img src="media/academy_music/IMG_20261210_150951.webp"
+                alt="Instrumentos y aula de Academia de Música Matices" loading="lazy" decoding="async">
+            </div>
+
+            <div class="pin-card">
+              <span class="pin-badge">Video · Música</span>
+              <video src="media/academy_music/ensayo3.mp4" autoplay loop muted playsinline preload="metadata"></video>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="cai-footer-note">
-      <strong>Academia de Música Matices</strong> &middot; Entrevista realizada para la 2da Edición de KINETOS &middot; INNOVART &middot; UNITEC.
+      <strong>Academia de Música Matices</strong> &middot; Entrevista realizada para la 2da Edición de KINETOS &middot;
+      INNOVART &middot; UNITEC.
     </div>
 
     <nav class="ed2-next-nav" aria-label="Continuar leyendo">
@@ -863,6 +1016,12 @@
   <footer class="global-footer">
     Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
   </footer>
+
+  <!-- Lightbox para ampliar fotografías de la galería -->
+  <div id="mediaLightboxMusic" class="media-lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen">
+    <button type="button" id="closeLightboxMusic" class="lightbox-close-btn" aria-label="Cerrar imagen">&times;</button>
+    <div class="lightbox-content"></div>
+  </div>
 
   <script>
     // Sincronización de tema (Dark por defecto / Light si está guardado)
@@ -963,6 +1122,95 @@
         if (e.key === "ArrowRight") setActiveSlide(activeIndex + 1);
         if (e.key === "ArrowLeft") setActiveSlide(activeIndex - 1);
       });
+
+      // ===== GALERÍA PINTEREST DESPLEGABLE (ACADEMIA MATICES) =====
+      const galleryBtn = document.getElementById("toggleGalleryMusic");
+      const galleryContainer = document.getElementById("galleryContainerMusic");
+      const musicLightbox = document.getElementById("mediaLightboxMusic");
+      const musicLightboxContent = musicLightbox ? musicLightbox.querySelector(".lightbox-content") : null;
+      const closeMusicLightboxBtn = document.getElementById("closeLightboxMusic");
+
+      if (galleryBtn && galleryContainer) {
+        const galleryVideos = Array.from(galleryContainer.querySelectorAll(".pin-card video"));
+
+        galleryBtn.addEventListener("click", function () {
+          const willOpen = galleryContainer.classList.contains("hidden");
+          galleryContainer.classList.toggle("hidden", !willOpen);
+          galleryBtn.setAttribute("aria-expanded", String(willOpen));
+          galleryBtn.textContent = willOpen ? "Cerrar Galería" : "Ver Galería · Academia Matices";
+
+          galleryVideos.forEach(function (video) {
+            if (willOpen) {
+              video.muted = true;
+              const ind = video.closest(".pin-card").querySelector(".video-sound-indicator");
+              if (ind) ind.textContent = "🔇";
+              video.play().catch(function () { });
+            } else {
+              video.pause();
+              video.muted = true;
+            }
+          });
+        });
+
+        // Interacción de sonido inline estilo Pinterest/TikTok en videos
+        galleryVideos.forEach(function (video) {
+          const card = video.closest(".pin-card");
+          const indicator = document.createElement("div");
+          indicator.className = "video-sound-indicator";
+          indicator.textContent = "🔇";
+          card.appendChild(indicator);
+
+          video.addEventListener("click", function () {
+            if (video.muted) {
+              galleryVideos.forEach(function (other) {
+                if (other !== video) {
+                  other.muted = true;
+                  const otherInd = other.closest(".pin-card").querySelector(".video-sound-indicator");
+                  if (otherInd) otherInd.textContent = "🔇";
+                }
+              });
+              video.muted = false;
+              indicator.textContent = "🔊";
+            } else {
+              video.muted = true;
+              indicator.textContent = "🔇";
+            }
+          });
+        });
+
+        // Lightbox para fotografías de la galería
+        function closeMusicLightbox() {
+          if (!musicLightbox || !musicLightbox.classList.contains("active")) return;
+          musicLightbox.classList.remove("active");
+          document.body.style.overflow = "";
+          if (musicLightboxContent) musicLightboxContent.innerHTML = "";
+        }
+
+        galleryContainer.querySelectorAll(".pin-card img").forEach(function (img) {
+          img.addEventListener("click", function () {
+            if (!musicLightbox || !musicLightboxContent) return;
+            musicLightboxContent.innerHTML = "";
+            const fullImg = document.createElement("img");
+            fullImg.src = img.src;
+            fullImg.alt = img.alt || "";
+            musicLightboxContent.appendChild(fullImg);
+            musicLightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        if (closeMusicLightboxBtn) {
+          closeMusicLightboxBtn.addEventListener("click", closeMusicLightbox);
+        }
+        if (musicLightbox) {
+          musicLightbox.addEventListener("click", function (e) {
+            if (e.target === musicLightbox) closeMusicLightbox();
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeMusicLightbox();
+        });
+      }
     });
   </script>
 </body>
