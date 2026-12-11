@@ -2,17 +2,17 @@
 <html lang="es">
 
 <head>
-    <script>
-        if (localStorage.getItem("kinetos-theme") === "light") {
-            document.documentElement.classList.add("light-mode");
-        }
-    </script>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KINETOS</title>
-  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <title>Econ. Malila Silva · La Mejor Versión del Líder | KINETOS</title>
   <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
-  <link rel="stylesheet" href="estilo.css?v=9">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../../css/editorial-spread.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
@@ -20,82 +20,58 @@
     .behavior-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 12px;
     }
 
     @media (min-width: 769px) {
       .behavior-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
     .behavior-card {
-      background: rgba(168, 85, 247, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.3);
+      background: var(--sp-card-bg);
+      border: 1px solid var(--sp-card-border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      transition: background 0.2s ease;
-    }
-
-    .behavior-card:hover {
-      background: rgba(168, 85, 247, 0.15);
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .behavior-num {
-      font-size: 1.1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
       font-weight: 800;
-      color: #a855f7;
-      line-height: 1;
+      color: var(--sp-accent);
+      line-height: 1.2;
       flex-shrink: 0;
-      min-width: 26px;
+      min-width: 24px;
     }
 
     .behavior-card p {
       margin: 0 !important;
-      font-size: 0.82rem !important;
-      line-height: 1.5 !important;
-      color: rgba(228, 214, 255, 0.9);
+      font-size: 0.86rem !important;
+      line-height: 1.55 !important;
+      color: var(--sp-text);
     }
 
-    body.light-mode .behavior-card {
-      background: rgba(124, 58, 237, 0.06);
-      border-color: rgba(124, 58, 237, 0.3);
-    }
-
-    body.light-mode .behavior-card:hover {
-      background: rgba(124, 58, 237, 0.12);
-    }
-
-    body.light-mode .behavior-card p {
-      color: #222 !important;
-    }
-
-    /* ===== PREMISE CHECKLIST ===== */
     .premise-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 11px;
     }
 
     .premise-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      background: rgba(168, 85, 247, 0.07);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      background: var(--sp-card-bg);
+      border: 1px solid var(--sp-card-border);
       border-radius: 12px;
-      padding: 12px 16px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .premise-item:hover {
-      background: rgba(168, 85, 247, 0.14);
-      border-color: rgba(168, 85, 247, 0.5);
+      padding: 13px 16px;
     }
 
     .premise-check {
@@ -107,7 +83,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .premise-check::after {
@@ -120,42 +96,21 @@
 
     .premise-item p {
       margin: 0 !important;
-      font-size: 0.88rem !important;
-      line-height: 1.55 !important;
-      color: rgba(228, 214, 255, 0.92);
-    }
-
-    body.light-mode .premise-item {
-      background: rgba(124, 58, 237, 0.05);
-      border-color: rgba(124, 58, 237, 0.25);
-    }
-
-    body.light-mode .premise-item:hover {
-      background: rgba(124, 58, 237, 0.1);
-      border-color: rgba(124, 58, 237, 0.45);
-    }
-
-    body.light-mode .premise-item p {
-      color: #222 !important;
-    }
-
-    .closing-text {
-      margin-top: 24px !important;
-      margin-bottom: 14px !important;
-      line-height: 1.9 !important;
-      padding-top: 4px;
+      font-size: 0.9rem !important;
+      line-height: 1.58 !important;
+      color: var(--sp-text);
     }
   </style>
 </head>
 
 <body>
-    
+
   <nav class="global-navbar">
     <div class="nav-brand">
       <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
       <div class="nav-brand-text">
         <span class="nav-brand-title">INNOV<span>ART</span></span>
-      <span class="nav-brand-sub">UNITEC</span>
+        <span class="nav-brand-sub">UNITEC</span>
       </div>
     </div>
     <a href="../section/entrevista.html" class="nav-center-link">KINETOS</a>
@@ -184,183 +139,154 @@
     </div>
   </nav>
 
-  <div class="article-view">
-    <div class="article-header">
-      <a href="../section/entrevista.html" class="back-btn">Volver a entrevistas</a>
-      <span class="article-title"> Econ Malila Silva · La Mejor Versión del Líder</span>
-      <span class="page-indicator" id="pageIndicator">Página 1 / 3</span>
-    </div>
-
-    <div class="pages-container">
-      <!-- Página 1 -->
-      <div class="page">
-        <div class="page-number">Página 1 de 3</div>
-        <div class="page-content">
-          <h2>¿Eres la mejor versión para tú <span class="highlight">equipo de trabajo?</span></h2>
-          <p class="byline">Del tal palo, tal astilla. De tal Líder, tal equipo...</p>
-
-          <p>Ser la mejor versión, como líder, para un equipo de trabajo, es el mayor ideal de cualquiera.
-            Lograrlo, usualmente no es casualidad, amerita conocimientos, constancia, determinación y mucha paciencia.
-            Es un trabajo de 365 días, sin descansar, con disciplina y dedicación.
-            Basado en principios, acciones y protocolos.</p>
-
-          <p>Para ser una mejor versión, hay un principio clave, como líder:
-            Querer hacerlo y con la gente que tengo.
-            Si no hay deseo, te puedes convertir en la peor versión de tu equipo,
-            generando complicadas consecuencias organizacionales.
-            Esto lo comento a propósito, ya que observo un fenómeno de poca querencia de
-            un líder con su equipo de trabajo (su propia gente), en muchas empresas venezolanas.
-            El objetivo de este artículo es darte algunas sugerencias al respecto.</p>
-
-          <p>Cuando he tenido en mis programas Supervisores, jefes y Gerentes de empresas,
-            desarrollando habilidades de liderazgo o mejorando prácticas para trabajo en equipo,
-            les pregunto qué opinan de su gente, de sus trabajadores, qué es lo que más les molesta de ellos,
-            cuáles son los comportamientos que más les desagradan.
-            A continuación, les comparto algunas de las respuestas recibidas:</p>
-
-          <div class="behavior-grid">
-            <div class="behavior-card">
-              <span class="behavior-num">01</span>
-              <p>Falta de compromiso, con apatías, bajo interés por lo mejor, conformismo, flojera.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">02</span>
-              <p>Impuntualidades, inconsistencias de esfuerzos, acompañadas de irresponsabilidades y ausentismos.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">03</span>
-              <p>Esperar que otros hagan las cosas, dejando que se compliquen, volviendo urgente lo importante.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">04</span>
-              <p>No le ponen el 100%, dando larga a sus obligaciones. No buscan la solución a las cosas. Son antinada
-                para todo.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">05</span>
-              <p>Quejaderas por todo, con inconformidades por cosas simples.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">06</span>
-              <p>Falta de deseo de superación, por ser mejor en la vida.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">07</span>
-              <p>Falta de compañerismo, les cuesta colaborar y cooperar por el beneficio de todos. Se burlan del que le
-                da la mano a otro.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">08</span>
-              <p>Se molestan cuando les pides dar un esfuerzo extra, cuando hay que trabajar más duro.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">09</span>
-              <p>Desconfianza, con mentiras, en donde nadie dice nada, todo se acumula, complicando las relaciones de
-                trabajo. Generando agendas ocultas y chismes.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">10</span>
-              <p>Poco amor por el trabajo, desperdician las oportunidades que la empresa les brinda, para ellos y su
-                propia familia.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">11</span>
-              <p>Poner con exagerada utilización las frases <em>“se me olvidó”</em>, <em>“no puedo”</em>, <em>“lo hago
-                  mañana”</em>.</p>
-            </div>
-            <div class="behavior-card">
-              <span class="behavior-num">12</span>
-              <p>Hiperextra sensibilidad, para tomar todo a mal. Predisposición a creer que el enemigo es el jefe y la
-                empresa.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Página 2 -->
-      <div class="page">
-        <div class="page-number">Página 2 de 3</div>
-        <div class="page-content">
-
-          <p>Puedo seguir enumerando muchas más, pero lo que deseo reflexionar sobre lo poco que coloqué, es que lo que
-            pasa, puede ser por los trabajadores, pero <strong>¿Qué tanto tiene que ver el líder en eso que pasa?
-            </strong></p>
-
-          <div class="quote">"Indistintamente del equipo que tengas y, de la situación que te toque vivir, es
-            responsabilidad del Líder tener la mejor versión del equipo. Es al líder a quien le toca pulir a cada
-            miembro del equipo y convertirlos en una mejor versión."</div>
-
-          <p>Partiendo de la premisa anterior, pregúntate: ¿Soy la mejor versión para mi equipo de trabajo?</p>
-          <p>La respuesta se debe mantener en el tiempo, no es cuestión de solo sí o no.</p>
-
-        </div>
-      </div>
-
-      <div class="page">
-        <div class="page-number">Página 3 de 3</div>
-        <div class="page-content">
-          <h2>¿Qué haces tú para que tu equipo <span class="highlight">sea mejor?</span></h2>
-
-          <p>Lee las siguientes premisas y luego reflexiona en tu interior:</p>
-
-          <div class="premise-list">
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>Tu manera de tratar de modelar respeto y humildad, así como la forma de pedir las cosas, y saberte
-                controlar en los momentos de presión, es la mejor versión de ti con ellos.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>El saludo de todas las mañanas es con la mejor disposición y cortesía, y con el mismo empeño a cada
-                miembro de tu equipo.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>¿Estás presente? Cada miembro cuenta con tu apoyo y colaboración, en cualquier momento y
-                circunstancia. Te interesas por el bien de todos, explorando más allá de lo básico, las necesidades
-                de cada miembro del equipo. No se te pasa valorar cualquier progreso o esfuerzo de tu gente,
-                hasta reconocer lo obvio.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>Eres la mejor versión de dar instrucciones, siempre cerca de ellos y en el mismo lugar de las
-                circunstancias. Tu equipo no necesita de tu presencia constante porque confias plenamente en ellos.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>¿Enseñas? Tienes un plan que se pueda auditar y ser modelo para otros líderes. La frecuencia con lo que
-                haces, es un ejemplo de tu mejor versión. Enseñando generas momentos positivos e inolvidables, y
-                los haces mejores para la vida.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>Eres el más rápido y primero en resolver las quejas y necesidades de tu gente, logrando admiración
-                y respeto por ello. Mantienes al equipo tan unido, que conoces detalles más allá de lo mero
-                laboral. Compartes más allá de la frontera de la empresa con tu equipo.</p>
-            </div>
-            <div class="premise-item">
-              <span class="premise-check"></span>
-              <p>Si todo lo anterior te califica, entonces tu tasa de cumplimiento ante promesas se aproxima al
-                <strong>100 por ciento</strong>.
-              </p>
-            </div>
-          </div>
-          <div class="quote">Te aseguro que, mejorando el modelaje de estas premisas, ese equipo—<em>tu equipo</em>—elevará la calidad de su gente, aumentará los índices de productividad y te convertirá de jefe a un ser querido. El entorno influye, pero es el líder quien asegura la mejor versión de hacerlo, para bien o para mal, tarde o temprano.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="nav-pages">
-      <button id="prevPage" disabled>‹</button>
-      <button id="nextPage">›</button>
-    </div>
+  <div class="article-header">
+    <a href="../section/entrevista.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Econ. Malila Silva · La Mejor Versión del Líder</span>
+    <span class="page-indicator">Edición 01</span>
   </div>
 
-  <script src="../../js/articulo.js" defer></script>
+  <main class="spread-main">
+
+    <div class="spread-masthead">
+      <span><strong>EDICIÓN 01</strong> · REFLEXIÓN ORGANIZACIONAL</span>
+      <span>INNOVART · UNITEC · 2026</span>
+    </div>
+
+    <h1 class="spread-headline">
+      ¿Eres la mejor versión para tu <span class="highlight">equipo de trabajo?</span>
+    </h1>
+    <p class="spread-deck">
+      <em>Del tal palo, tal astilla. De tal Líder, tal equipo...</em> — Un artículo reflexivo de la <strong>Econ. Malila Silva</strong> sobre la responsabilidad real de pulir y potenciar a cada persona del equipo.
+    </p>
+    <div class="spread-rule-double" aria-hidden="true"></div>
+
+    <!-- PLIEGO 1: 2 COLUMNAS ESTILO REVISTA -->
+    <section class="spread-grid" aria-label="Planteamiento principal">
+      <div class="spread-col">
+        <p class="spread-p is-lead">
+          Ser la mejor versión, como líder, para un equipo de trabajo, es el mayor ideal de cualquiera. Lograrlo, usualmente no es casualidad, amerita conocimientos, constancia, determinación y mucha paciencia. Es un trabajo de 365 días, sin descansar, con disciplina y dedicación. Basado en principios, acciones y protocolos.
+        </p>
+
+        <p class="spread-p">
+          Para ser una mejor versión, hay un principio clave, como líder: querer hacerlo y con la gente que tengo. Si no hay deseo, te puedes convertir en la peor versión de tu equipo, generando complicadas consecuencias organizacionales. Esto lo comento a propósito, ya que observo un fenómeno de poca querencia de un líder con su equipo de trabajo (su propia gente), en muchas empresas venezolanas. El objetivo de este artículo es darte algunas sugerencias al respecto.
+        </p>
+
+        <p class="spread-p">
+          Cuando he tenido en mis programas Supervisores, jefes y Gerentes de empresas, desarrollando habilidades de liderazgo o mejorando prácticas para trabajo en equipo, les pregunto qué opinan de su gente, de sus trabajadores, qué es lo que más les molesta de ellos, cuáles son los comportamientos que más les desagradan. A continuación, les comparto algunas de las respuestas recibidas:
+        </p>
+      </div>
+
+      <aside class="spread-col">
+        <figure class="spread-photo">
+          <img src="../../img/Malila.webp" alt="Econ. Malila Silva" style="object-position: center 20%;" loading="eager" decoding="async">
+          <figcaption>
+            <strong>Econ. Malila Silva</strong> — Liderazgo y cultura de equipos.
+          </figcaption>
+        </figure>
+
+        <div class="spread-accent-box">
+          <h3>La pregunta clave</h3>
+          <p>
+            Puedo seguir enumerando muchas más, pero lo que deseo reflexionar sobre lo poco que coloqué es que lo que pasa puede ser por los trabajadores, pero <strong>¿Qué tanto tiene que ver el líder en eso que pasa?</strong>
+          </p>
+          <p>
+            &ldquo;Indistintamente del equipo que tengas y de la situación que te toque vivir, es responsabilidad del Líder tener la mejor versión del equipo. Es al líder a quien le toca pulir a cada miembro del equipo y convertirlos en una mejor versión.&rdquo;
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="spread-divider">
+
+    <!-- BLOQUE COMPLETO: LOS 12 COMPORTAMIENTOS EN GRILLA DE 3 COLUMNAS -->
+    <section aria-label="12 comportamientos reportados por líderes">
+      <span class="spread-kicker">Diagnóstico en planta y oficina</span>
+      <h2 class="spread-subhead">12 comportamientos que más <span class="highlight">desagradan a los líderes</span></h2>
+
+      <div class="behavior-grid">
+        <div class="behavior-card"><span class="behavior-num">01</span><p>Falta de compromiso, con apatías, bajo interés por lo mejor, conformismo, flojera.</p></div>
+        <div class="behavior-card"><span class="behavior-num">02</span><p>Impuntualidades, inconsistencias de esfuerzos, acompañadas de irresponsabilidades y ausentismos.</p></div>
+        <div class="behavior-card"><span class="behavior-num">03</span><p>Esperar que otros hagan las cosas, dejando que se compliquen, volviendo urgente lo importante.</p></div>
+        <div class="behavior-card"><span class="behavior-num">04</span><p>No le ponen el 100%, dando larga a sus obligaciones. No buscan la solución a las cosas. Son antinada para todo.</p></div>
+        <div class="behavior-card"><span class="behavior-num">05</span><p>Quejaderas por todo, con inconformidades por cosas simples.</p></div>
+        <div class="behavior-card"><span class="behavior-num">06</span><p>Falta de deseo de superación, por ser mejor en la vida.</p></div>
+        <div class="behavior-card"><span class="behavior-num">07</span><p>Falta de compañerismo, les cuesta colaborar y cooperar por el beneficio de todos. Se burlan del que le da la mano a otro.</p></div>
+        <div class="behavior-card"><span class="behavior-num">08</span><p>Se molestan cuando les pides dar un esfuerzo extra, cuando hay que trabajar más duro.</p></div>
+        <div class="behavior-card"><span class="behavior-num">09</span><p>Desconfianza, con mentiras, en donde nadie dice nada, todo se acumula, complicando las relaciones de trabajo. Generando agendas ocultas y chismes.</p></div>
+        <div class="behavior-card"><span class="behavior-num">10</span><p>Poco amor por el trabajo, desperdician las oportunidades que la empresa les brinda, para ellos y su propia familia.</p></div>
+        <div class="behavior-card"><span class="behavior-num">11</span><p>Poner con exagerada utilización las frases <em>&ldquo;se me olvidó&rdquo;</em>, <em>&ldquo;no puedo&rdquo;</em>, <em>&ldquo;lo hago mañana&rdquo;</em>.</p></div>
+        <div class="behavior-card"><span class="behavior-num">12</span><p>Hiperextra sensibilidad, para tomar todo a mal. Predisposición a creer que el enemigo es el jefe y la empresa.</p></div>
+      </div>
+    </section>
+
+    <hr class="spread-divider">
+
+    <!-- PLIEGO 2: PREMISAS DE AUTOEVALUACIÓN + CIERRE EN BLOQUE MORADO -->
+    <section class="spread-grid" aria-label="Premisas de reflexión">
+      <div class="spread-col">
+        <span class="spread-kicker">Autoevaluación del Líder</span>
+        <h2 class="spread-subhead">¿Qué haces tú para que tu equipo <span class="highlight">sea mejor?</span></h2>
+        <p class="spread-p">
+          Partiendo de la premisa anterior, pregúntate: ¿Soy la mejor versión para mi equipo de trabajo? La respuesta se debe mantener en el tiempo, no es cuestión de solo sí o no. Lee las siguientes premisas y luego reflexiona en tu interior:
+        </p>
+
+        <div class="premise-list">
+          <div class="premise-item"><span class="premise-check"></span><p>Tu manera de tratar de modelar respeto y humildad, así como la forma de pedir las cosas, y saberte controlar en los momentos de presión, es la mejor versión de ti con ellos.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>El saludo de todas las mañanas es con la mejor disposición y cortesía, y con el mismo empeño a cada miembro de tu equipo.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>¿Estás presente? Cada miembro cuenta con tu apoyo y colaboración, en cualquier momento y circunstancia. Te interesas por el bien de todos, explorando más allá de lo básico, las necesidades de cada miembro del equipo. No se te pasa valorar cualquier progreso o esfuerzo de tu gente, hasta reconocer lo obvio.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>Eres la mejor versión de dar instrucciones, siempre cerca de ellos y en el mismo lugar de las circunstancias. Tu equipo no necesita de tu presencia constante porque confías plenamente en ellos.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>¿Enseñas? Tienes un plan que se pueda auditar y ser modelo para otros líderes. La frecuencia con lo que haces es un ejemplo de tu mejor versión. Enseñando generas momentos positivos e inolvidables, y los haces mejores para la vida.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>Eres el más rápido y primero en resolver las quejas y necesidades de tu gente, logrando admiración y respeto por ello. Mantienes al equipo tan unido, que conoces detalles más allá de lo mero laboral. Compartes más allá de la frontera de la empresa con tu equipo.</p></div>
+          <div class="premise-item"><span class="premise-check"></span><p>Si todo lo anterior te califica, entonces tu tasa de cumplimiento ante promesas se aproxima al <strong>100 por ciento</strong>.</p></div>
+        </div>
+      </div>
+
+      <aside class="spread-col">
+        <div class="spread-accent-box">
+          <h3>Conclusión Editorial</h3>
+          <p>
+            Te aseguro que, mejorando el modelaje de estas premisas, ese equipo —<em>tu equipo</em>— elevará la calidad de su gente, aumentará los índices de productividad y te convertirá de jefe a un ser querido.
+          </p>
+          <p>
+            El entorno influye, pero es el líder quien asegura la mejor versión de hacerlo, para bien o para mal, tarde o temprano.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+  </main>
 
   <footer class="global-footer">
     Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>

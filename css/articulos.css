@@ -199,8 +199,8 @@ body {
   text-align: justify;
 }
 
-/* Drop cap: primera letra del primer párrafo real de cada página */
-.page-content p:not(.byline):first-of-type::first-letter {
+/* Drop cap: solo en el primer párrafo directo de cada página (no dentro de recuadros/tarjetas) */
+.page-content > p:not(.byline):first-of-type::first-letter {
   float: left;
   font-size: 3rem;
   font-weight: 800;
@@ -383,8 +383,8 @@ html.light-mode body .page-content .byline {
   color: #4b4b4b;
 }
 
-body.light-mode .page-content p:not(.byline):first-of-type::first-letter,
-html.light-mode body .page-content p:not(.byline):first-of-type::first-letter {
+body.light-mode .page-content > p:not(.byline):first-of-type::first-letter,
+html.light-mode body .page-content > p:not(.byline):first-of-type::first-letter {
   color: #7c3aed;
 }
 
@@ -715,7 +715,7 @@ html.light-mode body .lista-beneficios li strong {
 
 /* Drop cap: desactivar en pantallas muy pequeñas (<360px) para evitar artefactos */
 @media (max-width: 360px) {
-  .page-content p:not(.byline):first-of-type::first-letter {
+  .page-content > p:not(.byline):first-of-type::first-letter {
     float: none;
     font-size: inherit;
     font-weight: inherit;

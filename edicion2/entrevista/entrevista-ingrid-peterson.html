@@ -14,196 +14,11 @@
   <title>Lcda. Ingrid Peterson · Neurodivergencia en el Presente | KINETOS</title>
   <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
   <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../../css/editorial-spread.css?v=1">
   <link rel="stylesheet" href="../edicion2-polish.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ed2-purple: var(--accent-purple);
-      --ed2-purple-deep: #8e24aa;
-      --ed2-rule: var(--border-color);
-      --ed2-muted: var(--muted-color);
-      --ed2-heading: var(--heading-color);
-      --ed2-portrait-bg: var(--card-bg);
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    html.light-mode,
-    body.light-mode {
-      --ed2-purple: var(--accent-purple);
-      --ed2-purple-deep: #6d28d9;
-      --ed2-rule: var(--border-color);
-      --ed2-muted: var(--muted-color);
-      --ed2-heading: var(--heading-color);
-      --ed2-portrait-bg: var(--card-bg);
-    }
-
-    ::selection {
-      background: rgba(168, 85, 247, 0.32);
-      color: var(--ed2-heading);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--ed2-purple);
-      outline-offset: 3px;
-    }
-
-    /* Títulos blanco + morado (identidad Kinetos Ed. 1 y Ed. 2) */
-    .page-content h2 {
-      font-family: "Inter", "Raleway", sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    .page-content h2 .highlight {
-      color: var(--ed2-purple);
-    }
-
-    /* Subtítulos / preguntas con juego blanco + morado */
-    .page-content h3.interview-question {
-      font-family: "Inter", "Raleway", sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ed2-heading);
-      border-left: 3px solid var(--ed2-purple);
-      padding-left: 0.95rem;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-      line-height: 1.35;
-      text-wrap: balance;
-    }
-
-    .page-content h3.interview-question .highlight,
-    .page-content h3.interview-question .question-num {
-      color: var(--ed2-purple);
-    }
-
-    .page-content h3.interview-question .question-num {
-      font-variant-numeric: tabular-nums;
-      font-weight: 900;
-      margin-right: 4px;
-    }
-
-    /* Bajada introductoria sin drop-cap (usa .byline) */
-    .page-content p.byline {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--ed2-muted);
-      text-align: left;
-      margin-bottom: 1.4rem;
-    }
-
-    /* Drop cap morado grande en la primera letra del primer párrafo real de cada página */
-    .page-content p:not(.byline):first-of-type::first-letter {
-      float: left;
-      font-size: 3.1rem;
-      font-weight: 800;
-      line-height: 0.82;
-      margin-right: 0.14em;
-      margin-top: 0.08em;
-      color: var(--ed2-purple);
-      font-family: "Inter", "Raleway", sans-serif;
-      text-transform: uppercase;
-    }
-
-    /* Banda limpia de perfil de la entrevistada (sin <p> para no interferir con el drop-cap) */
-    .interviewee-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-      padding: 16px 0;
-      margin: 0 0 1.8rem;
-      border-top: 1px solid var(--ed2-rule);
-      border-bottom: 1px solid var(--ed2-rule);
-    }
-
-    .interviewee-portrait {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ed2-portrait-bg);
-      border: 1px solid var(--ed2-rule);
-      color: var(--ed2-purple);
-      font-family: "Inter", "Raleway", sans-serif;
-      font-weight: 900;
-      font-size: 1.35rem;
-      overflow: hidden;
-    }
-
-    .interviewee-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .interviewee-meta {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .interviewee-name {
-      font-family: "Inter", "Raleway", sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ed2-heading);
-      margin-bottom: 4px;
-    }
-
-    .interviewee-name span {
-      color: var(--ed2-purple);
-    }
-
-    .interviewee-role {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: var(--ed2-muted);
-    }
-
-    .cai-footer-note {
-      margin-top: 2rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--ed2-rule);
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: var(--ed2-muted);
-    }
-
-    .cai-footer-note strong {
-      color: var(--ed2-heading);
-    }
-
-    .nav-pages button,
-    .article-header .back-btn {
-      transition: transform 140ms var(--ease-out), background-color 180ms ease;
-    }
-
-    .nav-pages button:active:not(:disabled),
-    .article-header .back-btn:active {
-      transform: scale(0.96);
-    }
-
-    @media (max-width: 600px) {
-      .page-content p:not(.byline):first-of-type::first-letter {
-        float: left;
-        font-size: 2.5rem;
-        line-height: 0.85;
-        margin-right: 0.12em;
-        margin-top: 0.06em;
-        color: var(--ed2-purple);
-        font-weight: 800;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -242,146 +57,202 @@
     </div>
   </nav>
 
-  <div class="article-view">
-    <div class="article-header">
-      <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
-      <span class="article-title">Lcda. Ingrid Peterson · Neurodivergencia en el Presente</span>
-      <span class="page-indicator" id="pageIndicator">Página 1 / 4</span>
-    </div>
-
-    <div class="pages-container">
-
-      <!-- Página 1 -->
-      <div class="page">
-        <div class="page-number">Página 1 de 4 · Edición 02</div>
-        <div class="page-content">
-          <h2>La neurodivergencia en el presente: <span class="highlight">cómo se vive, se nombra, se adapta y se transforma hoy</span></h2>
-
-          <p class="byline">
-            Una conversación sobre el cambio de paradigma hacia la neuroafirmación, los apoyos reales sin paternalismo y el impacto de la sobreestimulación en los entornos educativos, laborales, digitales y sociales.
-          </p>
-
-          <div class="interviewee-strip">
-            <div class="interviewee-portrait" aria-label="Retrato de la Lcda. Ingrid Peterson">
-              <!-- Cuando tengas la foto, reemplaza las iniciales por:
-              <img src="../media/ingrid-peterson.webp" alt="Lcda. Ingrid Peterson" loading="lazy" decoding="async">
-              -->
-              IP
-            </div>
-            <div class="interviewee-meta">
-              <div class="interviewee-name">Lcda. <span>Ingrid Peterson</span></div>
-              <div class="interviewee-role">
-                Licenciada en Educación Especial (mención Dificultades de Aprendizaje), Psicopedagoga, Fundadora y Directora del Centro de Atención Integral San Rafael (Guacara).
-              </div>
-            </div>
-          </div>
-
-          <h3 class="interview-question">
-            <span class="question-num">01.</span> Si pudieras rediseñar desde cero un aula, una oficina o un proyecto pensando en la <span class="highlight">neurodiversidad neurológica</span> desde el inicio, ¿cuál sería el primer cambio que harías?
-          </h3>
-
-          <p>Siempre digo <em>&ldquo;cuando sea ministro de educación&rdquo;</em> lo primero que haría sería reformular el pensum de estudios a nivel de docentes y profesionales a nivel superior. Aún tengo noción de que se están dando los primeros pasos, y sería interesante no solo en futuros profesionales de la educación, sino en todas las carreras —tengan o no relación—, colocando material relacionado con la neurodivergencia y el manejo de estrategias en clase para que se logre la inclusión en todos los ámbitos.</p>
-
-          <p>Asimismo, rescataría e implementaría en los Centros de Educación Inicial (CEI) <strong>aulas de transición</strong>, las cuales se encargarían de aceptar a nuestros niños de alto riesgo o con signos de alerta, para apoyar en conductas básicas —o los bien llamados repertorios básicos— y posteriormente ser insertados según corresponda al sistema educativo, contando dentro de cada CEI con un equipo de orientación que tenga psicólogo infantil y psicopedagogo.</p>
-
-          <p>Por último, y no menos importante, me gustaría llevar a cabo un programa social donde se eduque a todas las personas civiles y militares para la identificación, manejo y trato a las personas neurodivergentes.</p>
-        </div>
-      </div>
-
-      <!-- Página 2 -->
-      <div class="page">
-        <div class="page-number">Página 2 de 4 · Edición 02</div>
-        <div class="page-content">
-          <h2>Conocimiento, Empatía y <span class="highlight">Cambio de Paradigma</span></h2>
-
-          <h3 class="interview-question">
-            <span class="question-num">02.</span> ¿Cómo equilibramos el acompañamiento y los apoyos necesarios sin caer en el <span class="highlight">paternalismo ni en exigir un rendimiento uniforme</span>?
-          </h3>
-
-          <p>Desde mi experiencia, el equilibrio se lograría primero uniendo dos elementos importantes: <strong>conocimiento más empatía</strong>. Al tener los profesionales encargados de la educación el conocimiento sobre las personas neurodivergentes, los diferentes diagnósticos y el manejo de estos, se lograría ampliar la óptica para brindarles mayores y mejores oportunidades sin colocar como excusa su condición.</p>
-
-          <p>Todo lo contrario: se trata de resaltar sus fortalezas sin crear ese vínculo paternalista o de sobreprotección para obtener el rendimiento académico deseado, y así debería ser para cada estudiante neurodivergente o neurodiverso.</p>
-
-          <div class="quote">&ldquo;El equilibrio se logra uniendo conocimiento más empatía: resaltar sus fortalezas sin usar su condición como excusa ni caer en la sobreprotección.&rdquo;</div>
-
-          <h3 class="interview-question">
-            <span class="question-num">03.</span> ¿Qué ha cambiado en la manera en que hoy se nombra y se comprende la <span class="highlight">neurodivergencia</span> en comparación con hace unos años?
-          </h3>
-
-          <p>Hoy en día estamos viviendo un cambio de paradigma profundo y hemos pasado de ver la neurodiversidad como un conjunto de déficit o trastornos médicos a entender que existe una <strong>variación natural del cerebro humano</strong>.</p>
-
-          <p>Anteriormente —se podría decir una década atrás— el enfoque era exclusivamente clínico, basado en normalizar su conducta para encajar en un único modelo con etiquetas y prejuicios. En la actualidad cambió el enfoque neurotípico y pasó hacia un <strong>modelo social de la discapacidad y la neuroafirmación</strong>, tomando la batuta y alzando la voz las mismas personas neurodivergentes para ser aceptadas tal y como son, dando a conocer que hay diversidad en el cerebro humano.</p>
-        </div>
-      </div>
-
-      <!-- Página 3 -->
-      <div class="page">
-        <div class="page-number">Página 3 de 4 · Edición 02</div>
-        <div class="page-content">
-          <h2>Aciertos y Límites del <span class="highlight">Discurso Actual</span></h2>
-
-          <h3 class="interview-question">
-            <span class="question-num">04.</span> ¿Dónde sientes que el discurso actual sobre la neurodivergencia <span class="highlight">acierta y dónde se queda corto</span> o se simplifica demasiado?
-          </h3>
-
-          <p>En realidad, se acierta en la neurodivergencia al explicar que existen cerebros humanos diferentes, lo cual promueve una mayor aceptación. Al reducir el enfoque a algo neurológico en lugar de mostrarlo como enfermedad o defecto, se gana terreno en comprender la atención de estos cerebros diferentes sin sentir vergüenza, impulsando <strong>adaptaciones reales</strong> para estar en cualquier espacio —sea escuela, universidad o empresa— y llevando a cabo una sociedad más humanista, donde se palpa más como un derecho y no como un favor.</p>
-
-          <p>Por otro lado, el discurso se queda corto en la creación de las necesidades de apoyo, siendo en muchos casos exclusivo de las personas neurodivergentes con autonomía verbal y buen desenvolvimiento social, quedando de lado quienes tienen discapacidades intelectuales profundas, autismo no verbal o condiciones que requieren cuidados permanentes.</p>
-
-          <p>Asimismo, debemos dejar de romantizar o colocarlos bajo un estigma que maximiza sus potencialidades, lo que en muchos casos hace que aumenten las expectativas de otros, generando en ellos estrés o agotamiento por la autoexigencia.</p>
-
-          <div class="quote">&ldquo;Al comprender que existen cerebros humanos diferentes, impulsamos adaptaciones reales en la escuela, la universidad y la empresa como un derecho y no como un favor.&rdquo;</div>
-        </div>
-      </div>
-
-      <!-- Página 4 -->
-      <div class="page">
-        <div class="page-number">Página 4 de 4 · Edición 02</div>
-        <div class="page-content">
-          <h2>El Impacto de la <span class="highlight">Sobreestimulación</span></h2>
-
-          <h3 class="interview-question">
-            <span class="question-num">05.</span> ¿Cómo impacta la sobreestimulación constante del mundo actual en la <span class="highlight">regulación emocional, el descanso y la concentración</span>?
-          </h3>
-
-          <p>Todo en exceso es malo, y la sobreestimulación no es la excepción, ya que mantiene en alerta continua el sistema nervioso. En el mundo actual vivimos con constante estímulo; si bien se sabe que la tecnología es importante, también debemos tomar en cuenta a qué edad y en qué momento de la vida de un niño debemos permitir, por ejemplo, el manejo del teléfono o tablets, así sean programas educativos.</p>
-
-          <p>Este es un tema que me apasiona, sobre todo cuando va dirigido a padres y representantes, ya que la sobreestimulación afecta directamente la <strong>estabilidad emocional, la calidad del sueño y el enfoque de la atención</strong>. Por esta razón vemos desde la infancia temprana niños que no saben jugar, que se frustran con facilidad y que comienzan a tener problemas con el sueño; los neurotransmisores se ven afectados y tenemos como resultado niños impacientes, a quienes se les dificulta socializar, inseguros y con bajo rendimiento académico, generando ansiedad e irritabilidad.</p>
-
-          <p>Es un tema para poner sobre la mesa y, desde mi experiencia, brindar información oportuna con las ventajas y desventajas de la sobreestimulación, así como estrategias para reemplazar e implementar un mejor manejo de esta.</p>
-
-          <div class="quote">&ldquo;Quiero agradecer a la profesora y a su equipo de trabajo por la oportunidad de esta entrevista, quedando a la orden para cualquier otro tema sobre la neurodivergencia.&rdquo; &mdash; Lcda. Ingrid Peterson</div>
-
-          <div class="cai-footer-note">
-            <strong>Centro de Atención Integral San Rafael</strong> &middot; Guacara, Edo. Carabobo<br>
-            Instagram: <strong>@cent.atención_sanrafael</strong>
-          </div>
-
-          <nav class="ed2-next-nav" aria-label="Continuar leyendo">
-            <div class="ed2-next-meta">
-              <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
-              <span class="ed2-next-title">Lic. Erick Marín · Música y Desarrollo Cognitivo</span>
-            </div>
-            <a href="entrevista-erick-marin.html" class="ed2-next-link">
-              Siguiente artículo <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </nav>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="nav-pages">
-      <button id="prevPage" disabled aria-label="Página anterior">‹</button>
-      <button id="nextPage" aria-label="Página siguiente">›</button>
-    </div>
+  <div class="article-header">
+    <a href="../section/entrevistas.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Lcda. Ingrid Peterson · Neurodivergencia en el Presente</span>
+    <span class="page-indicator">Edición 02</span>
   </div>
 
-  <script src="../../js/articulo.js" defer></script>
+  <main class="spread-main">
+
+    <!-- MASTHEAD + TITULAR -->
+    <div class="spread-masthead">
+      <span><strong>EDICIÓN 02</strong> · ENTREVISTA ESPECIAL</span>
+      <span>INNOVART · UNITEC · 2026</span>
+    </div>
+
+    <h1 class="spread-headline">
+      La neurodivergencia en el presente: <span class="highlight">cómo se vive, se nombra, se adapta y se transforma hoy</span>
+    </h1>
+    <p class="spread-deck">
+      Una conversación con la <strong>Lcda. Ingrid Peterson</strong> sobre el cambio de paradigma hacia la neuroafirmación, los apoyos reales sin paternalismo y el impacto de la sobreestimulación en los entornos educativos, laborales, digitales y sociales.
+    </p>
+    <div class="spread-rule-double" aria-hidden="true"></div>
+
+    <!-- PLIEGO 1: 2 COLUMNAS ESTILO REVISTA (TEXTO + RETRATO + BLOQUE ACENTO MORADO) -->
+    <section class="spread-grid" aria-label="Primera parte de la entrevista">
+      <div class="spread-col">
+        <h2 class="spread-question">
+          <span class="q-num">01.</span> Si pudieras rediseñar desde cero un aula, una oficina o un proyecto pensando en la <span class="highlight">neurodiversidad neurológica</span> desde el inicio, ¿cuál sería el primer cambio que harías?
+        </h2>
+
+        <p class="spread-p is-lead">
+          Siempre digo <em>&ldquo;cuando sea ministro de educación&rdquo;</em> lo primero que haría sería reformular el pensum de estudios a nivel de docentes y profesionales a nivel superior. Aún tengo noción de que se están dando los primeros pasos, y sería interesante no solo en futuros profesionales de la educación, sino en todas las carreras —tengan o no relación—, colocando material relacionado con la neurodivergencia y el manejo de estrategias en clase para que se logre la inclusión en todos los ámbitos.
+        </p>
+
+        <p class="spread-p">
+          Asimismo, rescataría e implementaría en los Centros de Educación Inicial (CEI) <strong>aulas de transición</strong>, las cuales se encargarían de aceptar a nuestros niños de alto riesgo o con signos de alerta, para apoyar en conductas básicas —o los bien llamados repertorios básicos— y posteriormente ser insertados según corresponda al sistema educativo, contando dentro de cada CEI con un equipo de orientación que tenga psicólogo infantil y psicopedagogo.
+        </p>
+
+        <p class="spread-p">
+          Por último, y no menos importante, me gustaría llevar a cabo un programa social donde se eduque a todas las personas civiles y militares para la identificación, manejo y trato a las personas neurodivergentes.
+        </p>
+
+        <h2 class="spread-question">
+          <span class="q-num">02.</span> ¿Cómo equilibramos el acompañamiento y los apoyos necesarios sin caer en el <span class="highlight">paternalismo ni en exigir un rendimiento uniforme</span>?
+        </h2>
+
+        <p class="spread-p">
+          Desde mi experiencia, el equilibrio se lograría primero uniendo dos elementos importantes: <strong>conocimiento más empatía</strong>. Al tener los profesionales encargados de la educación el conocimiento sobre las personas neurodivergentes, los diferentes diagnósticos y el manejo de estos, se lograría ampliar la óptica para brindarles mayores y mejores oportunidades sin colocar como excusa su condición.
+        </p>
+
+        <p class="spread-p">
+          Todo lo contrario: se trata de resaltar sus fortalezas sin crear ese vínculo paternalista o de sobreprotección para obtener el rendimiento académico deseado, y así debería ser para cada estudiante neurodivergente o neurodiverso.
+        </p>
+
+        <blockquote class="spread-lead-quote">
+          &ldquo;El equilibrio se logra uniendo conocimiento más empatía: resaltar sus fortalezas sin usar su condición como excusa ni caer en la sobreprotección.&rdquo;
+        </blockquote>
+      </div>
+
+      <aside class="spread-col">
+        <figure class="spread-photo is-wide">
+          <img src="../media/ingrid-peterson-equipo.webp"
+            alt="Lcda. Ingrid Peterson junto al equipo del Centro de Atención Integral San Rafael"
+            style="aspect-ratio: 4 / 3; object-position: center 22%;"
+            loading="eager" decoding="async">
+          <figcaption>
+            <strong>Lcda. Ingrid Peterson</strong> junto al equipo del <strong>Centro de Atención Integral San Rafael</strong> (Guacara) — Licenciada en Educación Especial (mención Dificultades de Aprendizaje), Psicopedagoga, Fundadora y Directora.
+          </figcaption>
+        </figure>
+
+        <div class="spread-accent-box">
+          <h3>03 · Cambio de Paradigma</h3>
+          <p><strong>¿Qué ha cambiado en la manera en que hoy se nombra y se comprende la neurodivergencia?</strong></p>
+          <p>
+            Hoy en día estamos viviendo un cambio de paradigma profundo y hemos pasado de ver la neurodiversidad como un conjunto de déficit o trastornos médicos a entender que existe una <strong>variación natural del cerebro humano</strong>.
+          </p>
+          <p>
+            Anteriormente —se podría decir una década atrás— el enfoque era exclusivamente clínico, basado en normalizar su conducta para encajar en un único modelo con etiquetas y prejuicios. En la actualidad cambió el enfoque neurotípico y pasó hacia un <strong>modelo social de la discapacidad y la neuroafirmación</strong>, tomando la batuta y alzando la voz las mismas personas neurodivergentes para ser aceptadas tal y como son, dando a conocer que hay diversidad en el cerebro humano.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <hr class="spread-divider">
+
+    <!-- PLIEGO 2: 2 COLUMNAS ESTILO PERIÓDICO (ACIERTOS/LÍMITES + SOBREESTIMULACIÓN) -->
+    <section class="spread-grid is-newspaper" aria-label="Segunda parte de la entrevista">
+      <div class="spread-col">
+        <span class="spread-kicker">Análisis · Discurso Actual</span>
+        <h2 class="spread-subhead">Aciertos y límites del <span class="highlight">discurso actual</span></h2>
+
+        <h3 class="spread-question">
+          <span class="q-num">04.</span> ¿Dónde sientes que el discurso actual sobre la neurodivergencia <span class="highlight">acierta y dónde se queda corto</span> o se simplifica demasiado?
+        </h3>
+
+        <p class="spread-p">
+          En realidad, se acierta en la neurodivergencia al explicar que existen cerebros humanos diferentes, lo cual promueve una mayor aceptación. Al reducir el enfoque a algo neurológico en lugar de mostrarlo como enfermedad o defecto, se gana terreno en comprender la atención de estos cerebros diferentes sin sentir vergüenza, impulsando <strong>adaptaciones reales</strong> para estar en cualquier espacio —sea escuela, universidad o empresa— y llevando a cabo una sociedad más humanista, donde se palpa más como un derecho y no como un favor.
+        </p>
+
+        <p class="spread-p">
+          Por otro lado, el discurso se queda corto en la creación de las necesidades de apoyo, siendo en muchos casos exclusivo de las personas neurodivergentes con autonomía verbal y buen desenvolvimiento social, quedando de lado quienes tienen discapacidades intelectuales profundas, autismo no verbal o condiciones que requieren cuidados permanentes.
+        </p>
+
+        <p class="spread-p">
+          Asimismo, debemos dejar de romantizar o colocarlos bajo un estigma que maximiza sus potencialidades, lo que en muchos casos hace que aumenten las expectativas de otros, generando en ellos estrés o agotamiento por la autoexigencia.
+        </p>
+
+        <blockquote class="spread-lead-quote">
+          &ldquo;Al comprender que existen cerebros humanos diferentes, impulsamos adaptaciones reales en la escuela, la universidad y la empresa como un derecho y no como un favor.&rdquo;
+        </blockquote>
+      </div>
+
+      <div class="spread-col spread-col-right">
+        <span class="spread-kicker">Infancia y Entorno Digital</span>
+        <h2 class="spread-subhead">El impacto de la <span class="highlight">sobreestimulación</span></h2>
+
+        <h3 class="spread-question">
+          <span class="q-num">05.</span> ¿Cómo impacta la sobreestimulación constante del mundo actual en la <span class="highlight">regulación emocional, el descanso y la concentración</span>?
+        </h3>
+
+        <p class="spread-p">
+          Todo en exceso es malo, y la sobreestimulación no es la excepción, ya que mantiene en alerta continua el sistema nervioso. En el mundo actual vivimos con constante estímulo; si bien se sabe que la tecnología es importante, también debemos tomar en cuenta a qué edad y en qué momento de la vida de un niño debemos permitir, por ejemplo, el manejo del teléfono o tablets, así sean programas educativos.
+        </p>
+
+        <div class="spread-subcols">
+          <p>
+            Este es un tema que me apasiona, sobre todo cuando va dirigido a padres y representantes, ya que la sobreestimulación afecta directamente la <strong>estabilidad emocional, la calidad del sueño y el enfoque de la atención</strong>. Por esta razón vemos desde la infancia temprana niños que no saben jugar, que se frustran con facilidad y que comienzan a tener problemas con el sueño.
+          </p>
+          <p>
+            Los neurotransmisores se ven afectados y tenemos como resultado niños impacientes, a quienes se les dificulta socializar, inseguros y con bajo rendimiento académico, generando ansiedad e irritabilidad. Es un tema para poner sobre la mesa y brindar información oportuna con estrategias para un mejor manejo.
+          </p>
+        </div>
+
+        <blockquote class="spread-lead-quote">
+          &ldquo;Quiero agradecer a la profesora y a su equipo de trabajo por la oportunidad de esta entrevista, quedando a la orden para cualquier otro tema sobre la neurodivergencia.&rdquo;
+        </blockquote>
+
+        <figure class="spread-photo">
+          <img src="../media/cai-san-rafael-especialidades.webp"
+            alt="Directorio de especialidades del Centro de Atención Integral San Rafael"
+            style="aspect-ratio: 5 / 4; object-fit: cover; object-position: center;"
+            loading="lazy" decoding="async">
+          <figcaption>
+            <strong>Especialidades del Centro de Atención Integral San Rafael</strong> — Equipo multidisciplinario en psicopedagogía, psicología clínica, pediatría, neuropediatría, psiquiatría y fisioterapia.
+          </figcaption>
+        </figure>
+
+        <div class="spread-footer-note">
+          <strong>Centro de Atención Integral San Rafael</strong> &middot; Guacara, Edo. Carabobo<br>
+          Instagram: <strong>@cent.atencion_sanrafael</strong> &middot; Teléfono: <strong>0412-669.06.05</strong>
+        </div>
+      </div>
+    </section>
+
+    <nav class="ed2-next-nav" aria-label="Continuar leyendo">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
+        <span class="ed2-next-title">Lic. Erick Marín · Música y Desarrollo Cognitivo</span>
+      </div>
+      <a href="entrevista-erick-marin.html" class="ed2-next-link">
+        Siguiente artículo <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+  </main>
 
   <footer class="global-footer">
     Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
