@@ -138,51 +138,6 @@ html.dark .kinetos-pill-btn:hover {
     inset 0 0 16px rgba(168, 85, 247, 0.16);
 }
 
-/* Botón de regreso tipo burbuja redondeada (Volver a ediciones / Portada) */
-.kinetos-back-pill {
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
-  border-radius: 9999px;
-  background: #f5f0ff;
-  border: 1px solid rgba(124, 58, 237, 0.32);
-  color: #5b21b6;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
-  transition:
-    transform 160ms ease-out,
-    border-color 200ms ease-out,
-    background-color 200ms ease-out,
-    box-shadow 200ms ease-out !important;
-}
-
-.kinetos-back-pill:hover {
-  background: #ede5ff;
-  border-color: rgba(124, 58, 237, 0.6);
-  transform: translateX(-2px);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.22);
-}
-
-html.dark .kinetos-back-pill {
-  background: rgba(14, 8, 34, 0.88);
-  border-color: rgba(168, 85, 247, 0.45);
-  color: #e9d5ff;
-  box-shadow:
-    0 4px 18px rgba(168, 85, 247, 0.16),
-    inset 0 0 12px rgba(168, 85, 247, 0.08);
-}
-
-html.dark .kinetos-back-pill:hover {
-  background: rgba(24, 13, 54, 0.96);
-  border-color: rgba(192, 132, 252, 0.8);
-  box-shadow:
-    0 6px 24px rgba(168, 85, 247, 0.28),
-    inset 0 0 16px rgba(168, 85, 247, 0.14);
-}
-
-.kinetos-back-pill:active {
-  transform: scale(0.97);
-}
-
 /* Barra de navegación inferior móvil con íconos (solo < 768px) */
 .kinetos-bottom-nav {
   position: fixed;
@@ -297,13 +252,11 @@ html.dark .kinetos-bottom-item.is-active .kinetos-bottom-icon {
   body,
   .kinetos-card,
   .kinetos-pill-btn,
-  .kinetos-back-pill,
   .kinetos-bottom-icon {
     transition: none !important;
   }
 
-  .kinetos-card-hover:hover,
-  .kinetos-back-pill:hover {
+  .kinetos-card-hover:hover {
     transform: none !important;
   }
 }
