@@ -1,0 +1,155 @@
+/* ==========================================================================
+   KINETOS — Paleta Violeta & Efecto Glow Editorial (Modo Oscuro / Modo Claro)
+   Conserva la identidad viva de la revista sobre la nueva arquitectura limpia
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  opacity: 0;
+  background-color: #fcfaff;
+  background-image: radial-gradient(ellipse 80% 45% at 50% -8%, rgba(124, 58, 237, 0.08), transparent 65%);
+  background-attachment: fixed;
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1), background-color 220ms ease-out, color 220ms ease-out;
+}
+
+html.dark body {
+  background-color: #08020f;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(124, 58, 237, 0.18), transparent 65%),
+    radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.08), transparent 45%);
+}
+
+body.is-ready {
+  opacity: 1;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Header & Footer con borde violeta sutil */
+.kinetos-header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom-color: rgba(124, 58, 237, 0.22) !important;
+}
+
+html.dark .kinetos-header {
+  background: rgba(8, 2, 15, 0.9) !important;
+  border-bottom-color: rgba(168, 85, 247, 0.28) !important;
+}
+
+.kinetos-footer {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-top-color: rgba(124, 58, 237, 0.22) !important;
+}
+
+html.dark .kinetos-footer {
+  background: rgba(8, 2, 15, 0.92) !important;
+  border-top-color: rgba(168, 85, 247, 0.28) !important;
+}
+
+/* Tarjetas con el borde y resplandor morado característico de KINETOS */
+.kinetos-card {
+  background: #f5f0ff !important;
+  border-color: rgba(124, 58, 237, 0.28) !important;
+  box-shadow:
+    0 12px 32px rgba(124, 58, 237, 0.09),
+    inset 0 0 18px rgba(124, 58, 237, 0.04);
+  transition:
+    transform 240ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms ease-out,
+    box-shadow 240ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 200ms ease-out !important;
+}
+
+html.dark .kinetos-card {
+  background: rgba(14, 8, 34, 0.92) !important;
+  border-color: rgba(168, 85, 247, 0.35) !important;
+  box-shadow:
+    0 16px 48px rgba(168, 85, 247, 0.16),
+    inset 0 0 24px rgba(168, 85, 247, 0.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kinetos-card-hover:hover {
+    transform: translateY(-4px);
+    background: #ede5ff !important;
+    border-color: rgba(124, 58, 237, 0.55) !important;
+    box-shadow:
+      0 20px 44px rgba(124, 58, 237, 0.18),
+      inset 0 0 22px rgba(124, 58, 237, 0.07);
+  }
+
+  html.dark .kinetos-card-hover:hover {
+    background: rgba(20, 11, 46, 0.96) !important;
+    border-color: rgba(192, 132, 252, 0.65) !important;
+    box-shadow:
+      0 24px 64px rgba(168, 85, 247, 0.28),
+      inset 0 0 32px rgba(168, 85, 247, 0.14);
+  }
+}
+
+/* Botón/Pill de acción morado con brillo sutil (estilo "LEER ENTREVISTA") */
+.kinetos-pill-btn {
+  background: #7c3aed !important;
+  border: 1px solid #6d28d9 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.28);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 220ms ease-out,
+    border-color 220ms ease-out,
+    background 220ms ease-out !important;
+}
+
+.kinetos-pill-btn:hover {
+  background: #6d28d9 !important;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.38);
+}
+
+html.dark .kinetos-pill-btn {
+  background: linear-gradient(135deg, rgba(111, 66, 193, 0.34), rgba(88, 28, 135, 0.46)) !important;
+  border: 1px solid rgba(168, 85, 247, 0.55) !important;
+  color: #f3e8ff !important;
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.22),
+    inset 0 0 12px rgba(168, 85, 247, 0.1);
+}
+
+html.dark .kinetos-pill-btn:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.42), rgba(109, 40, 217, 0.58)) !important;
+  border-color: rgba(192, 132, 252, 0.85) !important;
+  box-shadow:
+    0 6px 28px rgba(168, 85, 247, 0.36),
+    inset 0 0 16px rgba(168, 85, 247, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .kinetos-card,
+  .kinetos-pill-btn {
+    transition: none !important;
+  }
+
+  .kinetos-card-hover:hover {
+    transform: none !important;
+  }
+}

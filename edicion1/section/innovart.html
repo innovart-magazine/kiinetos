@@ -1,361 +1,299 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 
 <head>
-    <script>
-        if (localStorage.getItem("kinetos-theme") === "light") {
-            document.documentElement.classList.add("light-mode");
-        }
-    </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Kinetos - Journey de Innovart. Conoce nuestra línea de investigación, misión, visión y líneas estratégicas.">
-    <title>KINETOS</title>
-    <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
-
-    <!-- Archivo de estilos global y específico -->
-    <link rel="stylesheet" href="../../css/articulos.css?v=9">
-    <link rel="stylesheet" href="../../css/innovart.css?v=9">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    (function () {
+      const isLight = localStorage.getItem("kinetos-theme") === "light";
+      document.documentElement.classList.toggle("dark", !isLight);
+      document.documentElement.classList.toggle("light-mode", isLight);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Kinetos — Proyecto Institucional INNOVART de la UNITEC. Línea de investigación, misión, visión y líneas estratégicas.">
+  <title>Sobre INNOVART — KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="apple-touch-icon" href="../../img/favicon-innovart.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../js/kinetos-tailwind-config.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
 </head>
 
-<body>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Header -->
+    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="../../index.html"
+          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
+          aria-label="Ir a la portada de KINETOS">
+          <img src="../../img/logo.jpg" alt="Logo INNOVART"
+            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+          </span>
+        </a>
 
-    <!-- Navbar global heredado -->
-    <nav class="global-navbar">
-        <div class="nav-brand">
-            <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
-            <div class="nav-brand-text">
-                <span class="nav-brand-title">INNOV<span>ART</span></span>
-                <span class="nav-brand-sub">UNITEC</span>
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../../ediciones.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Ediciones</a>
+          <a href="entrevista.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Entrevistas</a>
+          <a href="capacitaciones.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Capacitaciones</a>
+          <a href="visitas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Visitas</a>
+          <span
+            class="font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
+            aria-current="page"
+            data-design-text-token="label-lg">INNOVART</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
+            aria-label="Cambiar entre modo oscuro y modo claro"
+            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación móvil" class="flex md:hidden items-center justify-center gap-gutter-md px-gutter-md py-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
+        <a href="../../ediciones.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">Ediciones</a>
+        <a href="entrevista.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">Entrevistas</a>
+        <a href="capacitaciones.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">Capacitaciones</a>
+        <a href="visitas.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">Visitas</a>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary whitespace-nowrap py-gutter-xs" aria-current="page">INNOVART</span>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+      <!-- Page Header & Tab Switcher -->
+      <section class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm max-w-3xl">
+          <a href="../../ediciones.html"
+            class="js-transition-link inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change ease-state-change w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+            data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Volver a ediciones</span>
+          </a>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase pt-gutter-xs" data-design-text-token="label-sm">PROYECTO INSTITUCIONAL · UNITEC</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">¿Qué es INNOVART?</h1>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Línea de investigación dedicada al desarrollo del capital humano en las organizaciones, impulsando la revista digital KINETOS.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Vistas de INNOVART">
+          <button type="button" role="tab" aria-selected="true" data-tab="institucional"
+            class="innovart-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-light-primary dark:border-dark-primary/40 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">account_balance</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Institucional</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="estrategia"
+            class="innovart-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">tune</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Estrategia y Trabajo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 1: Institucional -->
+      <div id="tab-institucional" class="flex flex-col gap-gutter-xl md:gap-section">
+        <!-- Hero Card -->
+        <article class="kinetos-card grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border">
+          <div class="lg:col-span-6 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+            <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm uppercase w-fit" data-design-text-token="label-sm">Línea de investigación</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Desarrollo del Capital Humano
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Desarrollamos el estudio integral de las variables que intervienen en la gestión del talento dentro de las organizaciones, analizando su impacto en la eficacia y competitividad: selección, formación, desarrollo personal, seguridad y prevención de riesgos laborales.
+            </p>
+          </div>
+          <div class="lg:col-span-6 aspect-video lg:aspect-auto lg:min-h-[340px] bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../img/innovart.webp" alt="Equipo INNOVART de la UNITEC colaborando"
+              class="w-full h-full object-cover object-center" loading="eager" decoding="async">
+          </div>
+        </article>
+
+        <!-- Misión y Visión -->
+        <section aria-label="Misión y Visión" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg">
+          <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-xl border flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">target</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Misión</h3>
             </div>
-        </div>
-        <a href="../section/entrevista.html" class="nav-center-link">KINETOS</a>
-        <div class="nav-actions">
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
-                <span id="themeIcon">
-                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" style="display:none;">
-                        <circle cx="12" cy="12" r="5" />
-                        <line x1="12" y1="1" x2="12" y2="3" />
-                        <line x1="12" y1="21" x2="12" y2="23" />
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                        <line x1="1" y1="12" x2="3" y2="12" />
-                        <line x1="21" y1="12" x2="23" y2="12" />
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-                    </svg>
-                </span>
-                <span class="theme-label" id="themeLabel">Oscuro</span>
-            </button>
-        </div>
-    </nav>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Transformar la gestión del talento humano mediante innovación, creatividad y compromiso.
+            </p>
+          </article>
 
-    <div class="journey-container">
+          <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-xl border flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Visión</h3>
+            </div>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Convertirnos en el equipo de proyecto referencia en innovación y desarrollo de capital humano.
+            </p>
+          </article>
+        </section>
 
-        <!-- Tabs de Navegación -->
-        <div class="tabs-container animate-on-scroll">
-            <button class="tab-btn active" data-target="tab-institucional">
-                <i data-lucide="landmark"></i> Institucional
-            </button>
-            <button class="tab-btn" data-target="tab-estrategia">
-                <i data-lucide="settings"></i> Estrategia & Trabajo
-            </button>
-        </div>
+        <!-- Objetivo General y Específicos -->
+        <section aria-labelledby="objetivos-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div class="kinetos-card p-gutter-lg rounded-xl border flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Objetivo General</span>
+            <h2 id="objetivos-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">
+              Generar conocimientos sobre las variables que se interrelacionan en la gestión del capital humano en organizaciones públicas y privadas.
+            </h2>
+          </div>
 
-        <!-- TAB 1: Institucional -->
-        <div id="tab-institucional" class="tab-content active">
-            <!-- Fase 1: El Origen -->
-            <section class="glass-card hero-layout animate-on-scroll staggered">
-                <div class="hero-text">
-                    <h1 class="glitch-title">¿QUÉ ES INNOVART?</h1>
-                    <div class="badge badge-neon-purple">Línea de Investigación</div>
-                    <h2 class="subtitle subtitle-neon-purple"><i data-lucide="minus"></i> DESARROLLO CAPITAL HUMANO</h2>
-                    <p class="description">Es la línea de investigación que desarrolla el estudio de los aspectos de la
-                        gestión del capital humano en las organizaciones, estudiando las variables implicadas es este
-                        contexto y, su papel en la eficacia y competitividad de las organizaciones, la selección, la
-                        formación, el desarrollo personal, la seguridad, la prevención de riesgos laborales y todas las
-                        actividades vinculadas a las gestión de recursos humanos
-                    </p>
-                </div>
-                <div class="hero-image">
-                    <img src="../../img/innovart.webp" alt="Equipo Innovart colaborando" class="hero-img-real"
-                        loading="lazy" decoding="async">
-                </div>
-            </section>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg">
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums">01</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Auditoría de Sistemas</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Desarrollar planes de auditoría, análisis y evaluación de los sistemas de capital humano.
+              </p>
+            </article>
 
-            <!-- Fase 2: Propósito (Misión y Visión) -->
-            <section class="glass-card mission-vision-layout animate-on-scroll staggered">
-                <!-- Misión -->
-                <div class="mv-card">
-                    <i data-lucide="target" class="watermark-icon"></i>
-                    <div class="mv-header">
-                        <i data-lucide="target" class="icon-neon-purple"></i>
-                        <h2>MISIÓN</h2>
-                    </div>
-                    <p>Transformar la gestión del talento humano mediante innovación, creatividad y compromiso.</p>
-                </div>
-                <!-- Visión -->
-                <div class="mv-card">
-                    <i data-lucide="eye" class="watermark-icon"></i>
-                    <div class="mv-header">
-                        <i data-lucide="eye" class="icon-neon-blue"></i>
-                        <h2>VISIÓN</h2>
-                    </div>
-                    <p>Es convertire en el equipo de proyecto referencia en innovación y desarrollo de capital humano
-                    </p>
-                </div>
-            </section>
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums">02</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Programas de Selección</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Desarrollar metodologías para selección y evaluación del capital humano en las organizaciones.
+              </p>
+            </article>
 
-            <!-- Objetivos (General + 4 Específicos) -->
-            <section class="glass-card objectives-layout animate-on-scroll staggered">
-                <div class="objective-general bg-gradient-purple">
-                    <div class="obj-header">
-                        <i data-lucide="leaf" class="icon-neon-purple"></i>
-                        <h3 class="text-neon-purple">OBJETIVO GENERAL</h3>
-                    </div>
-                    <p>Generar conocimientos sobre las variables que interrelacionan en la gestión del capital
-                        humano en las organizaciones tanto públicas como privadas.</p>
-                </div>
-                <div class="objectives-grid high-perf-grid">
-                    <div class="obj-card high-perf-card interactive-card">
-                        <div class="obj-bg-num">01</div>
-                        <i data-lucide="bar-chart-2" class="obj-card-icon icon-neon-purple"></i>
-                        <h4>Auditoría de Sistemas</h4>
-                        <p>Desarrollar planes de auditoría, análisis y evaluación de los sistemas capital humano.</p>
-                    </div>
-                    <div class="obj-card high-perf-card interactive-card">
-                        <div class="obj-bg-num">02</div>
-                        <i data-lucide="search" class="obj-card-icon icon-neon-blue"></i>
-                        <h4>Programas de Selección</h4>
-                        <p>Desarrollar metodologías para selección y evaluación del capital humano en las
-                            organizaciones.</p>
-                    </div>
-                    <div class="obj-card high-perf-card interactive-card">
-                        <div class="obj-bg-num">03</div>
-                        <i data-lucide="graduation-cap" class="obj-card-icon icon-neon-cyan"></i>
-                        <h4>Desarrollo y Formación</h4>
-                        <p>Proponer programas integrales de formación para el desarrollo personal.</p>
-                    </div>
-                    <div class="obj-card high-perf-card interactive-card">
-                        <div class="obj-bg-num">04</div>
-                        <i data-lucide="shield" class="obj-card-icon icon-neon-purple"></i>
-                        <h4>Seguridad y Prevención</h4>
-                        <p>Diseñar planes de seguridad y prevención de riesgos para las organizaciones.</p>
-                    </div>
-                </div>
-            </section>
-        </div>
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums">03</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Desarrollo y Formación</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Proponer programas integrales de formación para el desarrollo personal y profesional.
+              </p>
+            </article>
 
-        <!-- TAB 2: Estrategia & Trabajo -->
-        <div id="tab-estrategia" class="tab-content">
-            <!-- Fase 3: Flujo de Trabajo -->
-            <section class="glass-card animate-on-scroll staggered">
-                <div class="section-header">
-                    <i data-lucide="git-merge" class="icon-neon-purple"></i>
-                    <h2 class="section-title">NUESTRAS LÍNEAS DE TRABAJO</h2>
-                </div>
-                <div class="flow-container">
-                    <div class="flow-step interactive-card">
-                        <p>Comportamiento<br>organizacional</p>
-                    </div>
-                    <div class="flow-arrow">→</div>
-                    <div class="flow-step interactive-card">
-                        <p>Seguridad y<br>prevención de riesgos</p>
-                    </div>
-                    <div class="flow-arrow">→</div>
-                    <div class="flow-step interactive-card">
-                        <p>Programa de<br>formación</p>
-                    </div>
-                    <div class="flow-arrow">→</div>
-                    <div class="flow-step interactive-card">
-                        <p>Eficiencia, desarrollo organizacional y <br>calidad de vida laboral
-                        </p>
-                    </div>
-                    <div class="flow-arrow">→</div>
-                    <div class="flow-step interactive-card">
-                        <p>Cultura<br>organizacional</p>
-                    </div>
-                </div>
-            </section>
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-lg border flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums">04</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Seguridad y Prevención</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Diseñar planes de seguridad y prevención de riesgos para entornos organizacionales.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
 
-            <!-- Fase 4: Estrategia UNITEC -->
-            <section class="glass-card animate-on-scroll staggered">
-                <h2 class="section-title" style="text-align:center; margin-bottom: 24px;">LÍNEAS ESTRATÉGICAS</h2>
-                <div class="strategy-columns">
-                    <div class="strategy-card interactive-card">
-                        <i data-lucide="brain-circuit" class="icon-neon-purple"></i>
-                        <h3>DESARROLLO DE HABILIDADES HUMANAS</h3>
-                        <i data-lucide="chevron-down" class="expand-icon"></i>
-                        <div class="expandable-content">
-                            <p>Enfoque en potenciar el liderazgo, la comunicación asertiva y el pensamiento crítico.</p>
-                        </div>
-                    </div>
-                    <div class="strategy-card interactive-card">
-                        <i data-lucide="hard-hat" class="icon-neon-blue"></i>
-                        <h3>BRIGADA UNITEC</h3>
-                        <ul>
-                            <li>Evaluación de riesgos</li>
-                            <li>Seguridad ocupacional</li>
-                            <li>Salud ocupacional</li>
-                        </ul>
-                    </div>
-                    <div class="strategy-card interactive-card">
-                        <i data-lucide="rocket" class="icon-neon-cyan"></i>
-                        <h3>POTENCIAL UNITEC</h3>
-                        <ul>
-                            <li>Cultura y Valores</li>
-                            <li>Sentido de pertenencia</li>
-                            <li>Salud ocupacional</li>
-                            <li>Filosofía del cambio</li>
-                            <li>Gerencia de calidad</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </div>
+      <!-- TAB 2: Estrategia y Trabajo -->
+      <div id="tab-estrategia" class="hidden flex flex-col gap-gutter-xl md:gap-section">
+        <!-- Líneas de Trabajo -->
+        <section aria-labelledby="lineas-trabajo-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+            <h2 id="lineas-trabajo-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Nuestras líneas de trabajo</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 ejes</span>
+          </div>
 
-    </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+            <div class="kinetos-card p-gutter-md rounded-lg border flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">01</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Comportamiento organizacional</p>
+            </div>
+            <div class="kinetos-card p-gutter-md rounded-lg border flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">02</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Seguridad y prevención de riesgos</p>
+            </div>
+            <div class="kinetos-card p-gutter-md rounded-lg border flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">03</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Programa de formación</p>
+            </div>
+            <div class="kinetos-card p-gutter-md rounded-lg border flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">04</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Eficiencia, desarrollo y calidad de vida laboral</p>
+            </div>
+            <div class="kinetos-card p-gutter-md rounded-lg border flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">05</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Cultura organizacional</p>
+            </div>
+          </div>
+        </section>
 
-    <script>
-        // Inicializar Lucide Icons
-        lucide.createIcons();
+        <!-- Líneas Estratégicas -->
+        <section aria-labelledby="estrategicas-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+            <h2 id="estrategicas-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Líneas estratégicas</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 programas</span>
+          </div>
 
-        /* --- 1. Lógica de Pestañas (Tabs) --- */
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg">
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-xl border flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">psychology</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Desarrollo de Habilidades Humanas</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Enfoque en potenciar el liderazgo consciente, la comunicación asertiva y el pensamiento crítico.
+              </p>
+            </article>
 
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Remover active de todos los botones y contenidos
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabContents.forEach(c => {
-                    c.classList.remove('active');
-                    c.style.animation = 'none'; // reset animation
-                });
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-xl border flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">health_and_safety</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Brigada UNITEC</h3>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>· Evaluación de riesgos</li>
+                <li>· Seguridad ocupacional</li>
+                <li>· Salud ocupacional</li>
+              </ul>
+            </article>
 
-                // Activar el seleccionado
-                btn.classList.add('active');
-                const target = document.getElementById(btn.getAttribute('data-target'));
-                target.classList.add('active');
+            <article class="kinetos-card kinetos-card-hover p-gutter-lg rounded-xl border flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">rocket_launch</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Potencial UNITEC</h3>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <li>· Cultura, valores y pertenencia</li>
+                <li>· Salud ocupacional</li>
+                <li>· Filosofía del cambio</li>
+                <li>· Gerencia de calidad</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
 
-                // Re-trigger fade-in on tab switch
-                setTimeout(() => {
-                    target.style.animation = 'fadeInUp 0.6s ease-out forwards';
-                    // Trigger observer manually for staggered items inside the tab
-                    const items = target.querySelectorAll('.staggered');
-                    items.forEach((item, index) => {
-                        item.style.animationDelay = `${index * 0.1}s`;
-                        item.classList.add('is-visible');
-                    });
-                }, 10);
-            });
-        });
+    <!-- Footer -->
+    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
+        </span>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+          Innovación en movimiento
+        </span>
+      </div>
+    </footer>
+  </div>
 
-        /* --- 2. Tarjetas Desplegables (Accordion) --- */
-        const interactiveCards = document.querySelectorAll('.interactive-card:has(.expandable-content)');
-        interactiveCards.forEach(card => {
-            card.addEventListener('click', () => {
-                card.classList.toggle('expanded');
-                const content = card.querySelector('.expandable-content');
-                if (card.classList.contains('expanded')) {
-                    content.style.maxHeight = content.scrollHeight + 'px';
-                    content.style.opacity = '1';
-                } else {
-                    content.style.maxHeight = '0';
-                    content.style.opacity = '0';
-                }
-            });
-        });
-
-        /* --- 3. Animaciones de Entrada (Scroll Observer) --- */
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    // Opcional: Descomentar la siguiente línea si quieres que se animen solo una vez
-                    // observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.animate-on-scroll').forEach((el, index) => {
-            if (el.classList.contains('staggered')) {
-                // Añadir delay escalonado basado en su posición
-                el.style.transitionDelay = `${index * 0.1}s`;
-            }
-            observer.observe(el);
-        });
-
-        /* --- 4. Lógica de cambio de tema (Existente) --- */
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeLabel = document.getElementById('themeLabel');
-        const iconMoon = document.getElementById('iconMoon');
-        const iconSun = document.getElementById('iconSun');
-
-        function updateThemeUI(isLight) {
-            if (isLight) {
-                iconMoon.style.display = 'none';
-                iconSun.style.display = 'block';
-                themeLabel.textContent = 'Claro';
-            } else {
-                iconMoon.style.display = 'block';
-                iconSun.style.display = 'none';
-                themeLabel.textContent = 'Oscuro';
-            }
-        }
-
-        const currentTheme = localStorage.getItem('kinetos-theme');
-        if (currentTheme === 'light') {
-            updateThemeUI(true);
-        }
-
-        themeToggle.addEventListener('click', () => {
-            const isLight = document.documentElement.classList.toggle('light-mode');
-            if (isLight) {
-                localStorage.setItem('kinetos-theme', 'light');
-            } else {
-                localStorage.setItem('kinetos-theme', 'dark');
-            }
-            updateThemeUI(isLight);
-        });
-
-        /* --- 5. Animación de Salida de Página --- */
-        document.querySelectorAll('a.nav-center-link').forEach(link => {
-            link.addEventListener('click', function (e) {
-                // Solo si el link lleva a otra página local (ej. entrevista.html)
-                if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#')) {
-                    e.preventDefault();
-                    const targetUrl = this.href;
-                    document.body.classList.add('page-exit');
-                    setTimeout(() => {
-                        window.location.href = targetUrl;
-                    }, 350); // duración ligeramente menor a la animación CSS para que sea fluida
-                }
-            });
-        });
-    </script>
+  <script src="../../js/kinetos-shell.js?v=1" defer></script>
 </body>
 
 </html>

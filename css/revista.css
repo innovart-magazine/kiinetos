@@ -11,7 +11,7 @@
 }
 
 :root {
-  /* Variables globales estándar (Dark Mode exacto de la 1ra Edición) */
+  /* Variables globales estándar (Paleta KINETOS viva) */
   --bg-color: #08020f;
   --card-bg: rgba(14, 8, 34, 0.92);
   --border-color: rgba(168, 85, 247, 0.35);
@@ -22,21 +22,21 @@
   --surface: rgba(14, 8, 34, 0.92);
   --text: var(--text-color);
   --text-muted: #c4b5fd;
-  --text-soft: #94a3b8;
+  --text-soft: #cbd5e1;
   --border: var(--border-color);
   --nav-bg: rgba(8, 2, 15, 0.92);
   --footer-bg: rgba(8, 2, 15, 0.92);
 
   /* Motion tokens (Emil Kowalski design engineering) */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Acento editorial estricto (Morado #a78bfa en oscuro / #7c3aed en claro) */
-  --editorial-accent: #a78bfa;
-  --editorial-line: rgba(167, 139, 250, 0.25);
+  /* Acento editorial estricto */
+  --editorial-accent: #c084fc;
+  --editorial-line: rgba(168, 85, 247, 0.3);
 
   /* Acentos Neón */
-  --neon-purple: #a78bfa;
+  --neon-purple: #c084fc;
   --neon-purple-deep: #7c3aed;
   --neon-blue: #38bdf8;
   --neon-blue-deep: #0284c7;
@@ -54,7 +54,7 @@
 
 html.light-mode,
 body.light-mode {
-  --bg-color: #ffffff;
+  --bg-color: #fcfaff;
   --card-bg: #f5f0ff;
   --border-color: rgba(124, 58, 237, 0.28);
   --text-color: #0f172a;
@@ -84,7 +84,7 @@ body {
   width: 100%;
   max-width: 100%;
   min-height: 100%;
-  font-family: "Raleway", "Inter", sans-serif;
+  font-family: "Alata", sans-serif;
   background: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -114,8 +114,9 @@ svg {
 }
 
 .splash h1 {
+  font-family: "Bitter", serif;
   font-size: clamp(44px, 12vw, 92px);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 6px;
   color: #ffffff;
   animation: pulseIn 0.9s ease both;
@@ -294,32 +295,31 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 32px;
-  border-radius: 999px;
+  padding: 13px 28px;
+  border-radius: 9999px;
   border: 1px solid rgba(168, 85, 247, 0.55);
-  background: linear-gradient(135deg, rgba(111, 66, 193, 0.22), rgba(79, 70, 229, 0.35));
+  background: linear-gradient(135deg, rgba(111, 66, 193, 0.32), rgba(88, 28, 135, 0.44));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #e9d5ff;
-  font-family: "Raleway", sans-serif;
+  color: #f3e8ff;
+  font-family: "Alata", sans-serif;
   font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-decoration: none;
   box-shadow:
-    0 0 24px rgba(168, 85, 247, 0.18),
-    inset 0 0 12px rgba(168, 85, 247, 0.08);
-  transition: background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    0 0 24px rgba(168, 85, 247, 0.22),
+    inset 0 0 12px rgba(168, 85, 247, 0.1);
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .btn-ediciones:hover {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(109, 40, 217, 0.5));
-  border-color: rgba(192, 132, 252, 0.8);
-  transform: translateY(-3px);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.42), rgba(109, 40, 217, 0.58));
+  border-color: rgba(192, 132, 252, 0.85);
+  transform: translateY(-2px);
   box-shadow:
-    0 8px 32px rgba(168, 85, 247, 0.35),
-    inset 0 0 16px rgba(168, 85, 247, 0.12);
+    0 8px 32px rgba(168, 85, 247, 0.38),
+    inset 0 0 16px rgba(168, 85, 247, 0.15);
 }
 
 .btn-ediciones svg {
@@ -333,17 +333,17 @@ svg {
 
 html.light-mode .btn-ediciones,
 body.light-mode .btn-ediciones {
-  background: #7c3aed;
-  border-color: #7c3aed;
-  color: #ffffff;
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+  background: #6D42C7;
+  border-color: #5524AE;
+  color: #E1D1FF;
+  box-shadow: 0 4px 16px rgba(85, 36, 174, 0.24);
 }
 
 html.light-mode .btn-ediciones:hover,
 body.light-mode .btn-ediciones:hover {
-  background: #6d28d9;
-  border-color: #6d28d9;
-  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.4);
+  background: #5524AE;
+  border-color: #5524AE;
+  box-shadow: 0 8px 24px rgba(85, 36, 174, 0.32);
 }
 
 .btn-ediciones:active {
@@ -487,21 +487,21 @@ body.light-mode .btn-ediciones:hover {
 }
 
 .mag-title {
-  font-family: "Raleway", "Inter", sans-serif;
+  font-family: "Bitter", serif;
   font-size: clamp(3.8rem, 11vw, 8.5rem);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.9;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+  color: #E7E0EC;
+  text-shadow: 0 10px 36px rgba(15, 13, 21, 0.7);
   margin: 0;
 }
 
 html.light-mode .mag-title,
 body.light-mode .mag-title {
-  color: #0f172a;
-  text-shadow: 0 6px 28px rgba(255, 255, 255, 0.85);
+  color: #1D1A22;
+  text-shadow: 0 6px 28px rgba(254, 247, 255, 0.9);
 }
 
 .mag-accent-bar {
@@ -513,17 +513,17 @@ body.light-mode .mag-title {
 }
 
 .mag-signature {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: clamp(0.7rem, 1.6vw, 0.82rem);
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-soft);
 }
 
 html.light-mode .mag-signature,
 body.light-mode .mag-signature {
-  color: #334155;
+  color: #4A4453;
 }
 
 .mag-masthead-cta {
@@ -572,31 +572,31 @@ body.light-mode .mag-signature {
 }
 
 .mag-pillar h2 {
-  font-family: "Raleway", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
+  font-family: "Bitter", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: var(--text-color);
   margin-bottom: 6px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0em;
 }
 
 .mag-pillar h2 span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--editorial-accent);
   margin-right: 6px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mag-pillar p {
-  font-family: "Inter", "Raleway", sans-serif;
-  font-size: 0.87rem;
-  line-height: 1.55;
+  font-family: "Alata", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--text-soft);
 }
 
 html.light-mode .mag-pillar p,
 body.light-mode .mag-pillar p {
-  color: #334155;
+  color: #4A4453;
 }
 
 /* ========== SELECTOR DE EDICIONES (FOLDER UI 3D) ========== */

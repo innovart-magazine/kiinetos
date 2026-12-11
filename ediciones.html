@@ -1,309 +1,296 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 
 <head>
   <script>
-    if (localStorage.getItem("kinetos-theme") === "light") {
-      document.documentElement.classList.add("light-mode");
-    }
+    (function () {
+      const isLight = localStorage.getItem("kinetos-theme") === "light";
+      document.documentElement.classList.toggle("dark", !isLight);
+      document.documentElement.classList.toggle("light-mode", isLight);
+    })();
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Selector de Ediciones de Kinetos - Revista Digital de INNOVART · UNITEC. Explora la 1era y 2da Edición.">
-  <title>Ediciones · KINETOS — INNOVART UNITEC</title>
+    content="Catálogo de Ediciones de KINETOS — Revista Digital del proyecto INNOVART · UNITEC. Desarrollo Humano, Innovación Aplicada y Cultura Organizacional.">
+  <title>Catálogo de Ediciones — KINETOS</title>
   <link rel="icon" type="image/jpeg" href="img/favicon-innovart.jpg">
   <link rel="apple-touch-icon" href="img/favicon-innovart.jpg">
   <meta property="og:image" content="img/favicon-innovart.jpg">
-  <link rel="preload" as="image" href="edicion1/visitas/img/image%20copy%206.webp">
-  <link rel="stylesheet" href="css/revista.css?v=21">
+  <link rel="preload" as="image" href="edicion2/media/eco-unitec/eco-unitec-playa.webp">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="js/kinetos-tailwind-config.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
     rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/kinetos-theme.css?v=1">
 </head>
 
-<body>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Sticky Header -->
+    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="index.html"
+          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
+          aria-label="Volver a la portada de KINETOS">
+          <img src="img/logo.jpg" alt="Logo INNOVART"
+            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+          </span>
+        </a>
 
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="navbar-spacer"></div>
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <span
+            class="font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
+            aria-current="page"
+            data-design-text-token="label-lg">Ediciones</span>
+        </nav>
 
-    <div class="navbar-center-logo">
-      <img src="img/sk8vl.webp" alt="Identidad Kinetos" class="navbar-logo">
-    </div>
-
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-      <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-      <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-        <circle cx="12" cy="12" r="5" />
-        <line x1="12" y1="1" x2="12" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="23" />
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-        <line x1="1" y1="12" x2="3" y2="12" />
-        <line x1="21" y1="12" x2="23" y2="12" />
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-      </svg>
-      <span class="theme-label" id="themeLabel">Oscuro</span>
-    </button>
-  </nav>
-
-  <!-- SELECTOR DE EDICIONES -->
-  <main class="lobby-main">
-
-    <div class="editions-topbar">
-      <a href="index.html" class="back-lobby-link js-transition-link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12" />
-          <polyline points="12 19 5 12 12 5" />
-        </svg>
-        Volver a la Portada
-      </a>
-    </div>
-
-    <section class="editions-section" aria-labelledby="editionsHeading">
-      <header class="section-header">
-        <p class="section-kicker">Archivador Editorial &middot; KINETOS</p>
-        <h1 class="section-title" id="editionsHeading">Selecciona una Edición</h1>
-        <p class="section-desc">
-          Explora nuestras carpetas digitales interactivas para desplegar las secciones, artículos y recursos de cada entrega.
-        </p>
-      </header>
-
-      <div class="folders-grid">
-
-        <!-- CARPETA 01: EDICIÓN 01 -->
-        <div
-          class="folder-3d folder-ed1"
-          id="folder-ed1"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-controls="panel-edicion1"
-          data-target="panel-edicion1">
-
-          <!-- Capa 1: Base sólida con pestaña superior izquierda -->
-          <div class="folder-3d-back" aria-hidden="true"></div>
-
-          <!-- Capa 2: 3 mini-hojas blancas/claras escalonadas -->
-          <div class="folder-3d-sheets" aria-hidden="true">
-            <div class="folder-3d-sheet sheet-1">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="folder-3d-sheet sheet-2">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="folder-3d-sheet sheet-3">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <!-- Capa 3: Tapa frontal esmerilada con corte de folder real -->
-          <div class="folder-3d-front-wrap">
-            <div class="folder-3d-front">
-              <div class="folder-3d-top">
-                <span class="folder-3d-num">01</span>
-                <span class="folder-3d-badge">Publicada</span>
-              </div>
-              <div class="folder-3d-meta">
-                <span class="folder-3d-title">1ra Edición</span>
-                <svg class="folder-3d-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
-            </div>
-          </div>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
+            aria-label="Cambiar entre modo oscuro y modo claro"
+            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
+          </button>
         </div>
-
-        <!-- CARPETA 02: EDICIÓN 02 -->
-        <div
-          class="folder-3d folder-ed2"
-          id="folder-ed2"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-controls="panel-edicion2"
-          data-target="panel-edicion2">
-
-          <!-- Capa 1: Base sólida con pestaña superior izquierda -->
-          <div class="folder-3d-back" aria-hidden="true"></div>
-
-          <!-- Capa 2: 3 mini-hojas blancas/claras escalonadas -->
-          <div class="folder-3d-sheets" aria-hidden="true">
-            <div class="folder-3d-sheet sheet-1">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="folder-3d-sheet sheet-2">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="folder-3d-sheet sheet-3">
-              <span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <!-- Capa 3: Tapa frontal esmerilada con corte de folder real -->
-          <div class="folder-3d-front-wrap">
-            <div class="folder-3d-front">
-              <div class="folder-3d-top">
-                <span class="folder-3d-num">02</span>
-                <span class="folder-3d-badge">Nueva</span>
-              </div>
-              <div class="folder-3d-meta">
-                <span class="folder-3d-title">2da Edición</span>
-                <svg class="folder-3d-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+    </header>
 
-      <!-- PANELES DESPLEGABLES DINÁMICOS -->
-      <div class="edition-panels-stage">
-
-        <!-- SUMARIO EDITORIAL — EDICIÓN 01 -->
-        <div class="edition-panel edition-summary panel-ed1" id="panel-edicion1" role="region" aria-label="Sumario de la Edición 01" aria-hidden="true">
-          <div class="edition-panel-inner">
-            <div class="summary-topbar">
-            <div class="summary-heading">
-              <span class="summary-kicker">SUMARIO &middot; EDICIÓN 01</span>
-              <span class="summary-date">Junio 2026 &middot; UNITEC</span>
-            </div>
-            <button type="button" class="summary-close-btn" data-close-panel>
-              Cerrar índice <span aria-hidden="true">&#10005;</span>
-            </button>
-          </div>
-
-          <div class="summary-grid">
-            <!-- Columna Izquierda: Crónica Principal Protagonista -->
-            <a href="edicion1/visitas/polar.html" class="summary-feature js-transition-link">
-              <div class="summary-feature-media">
-                <img
-                  src="edicion1/visitas/img/image copy 6.webp"
-                  alt="Visita industrial a Alimentos Polar Turmero"
-                  loading="eager"
-                  decoding="async">
-              </div>
-              <div class="summary-feature-body">
-                <span class="summary-feature-label">Crónica Principal</span>
-                <h4>Alimentos Polar Turmero: Al corazón de la manufactura nacional</h4>
-                <p>Recorrido técnico por las líneas de producción, estándares de seguridad industrial y cultura operativa en planta.</p>
-              </div>
+    <!-- Main Content -->
+    <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+      <!-- Page Title -->
+      <section class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm max-w-3xl">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="index.html"
+              class="js-transition-link inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm"
+              data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+              <span>Portada</span>
             </a>
-
-            <!-- Columna Derecha: Índice Editorial Limpio -->
-            <nav class="summary-index" aria-label="Secciones de la Edición 01">
-              <a href="edicion1/section/entrevista.html" class="summary-row js-transition-link">
-                <span class="summary-num">01</span>
-                <div class="summary-row-content">
-                  <h5>Entrevistas</h5>
-                  <p>Conversaciones sobre liderazgo situacional y gestión de talento.</p>
-                </div>
-              </a>
-
-              <a href="edicion1/section/capacitaciones.html" class="summary-row js-transition-link">
-                <span class="summary-num">02</span>
-                <div class="summary-row-content">
-                  <h5>Capacitaciones</h5>
-                  <p>Talleres prácticos de Inyectología y Primeros Auxilios.</p>
-                </div>
-              </a>
-
-              <a href="edicion1/section/innovart.html" class="summary-row js-transition-link">
-                <span class="summary-num">03</span>
-                <div class="summary-row-content">
-                  <h5>Sobre INNOVART</h5>
-                  <p>El equipo universitario, líneas de trabajo y propósito de Kinetos.</p>
-                </div>
-              </a>
-            </nav>
+            <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">REVISTA DIGITAL · INNOVACIÓN EN MOVIMIENTO</span>
           </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Catálogo de ediciones</h1>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Publicaciones del proyecto INNOVART de la UNITEC que conectan el talento universitario con los retos reales de la industria y la sociedad.
+          </p>
+        </div>
+      </section>
+
+      <!-- Featured Current Edition: Edición 02 -->
+      <section aria-labelledby="edicion-actual-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+          class="kinetos-card edition-card group grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden border">
+          <a href="edicion2/section/entrevistas.html"
+            class="js-transition-link lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+            aria-label="Abrir la 2da Edición de KINETOS">
+            <img src="edicion2/media/eco-unitec/eco-unitec-playa.webp"
+              alt="Estudiantes y voluntarios de EcoUNITEC durante la jornada del Día Mundial de las Playas en la 2da Edición de KINETOS"
+              class="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.02]"
+              loading="eager" decoding="async">
+          </a>
+
+          <div class="lg:col-span-5 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md md:gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">Edición 02 · Diciembre 2026</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">Edición actual</span>
+              </div>
+              <h2 id="edicion-actual-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+                Talento, sostenibilidad e ingeniería con propósito
+              </h2>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                En nuestra segunda entrega reunimos ocho conversaciones y reportajes sobre neurodivergencia, desarrollo sostenible, diseño industrial seguro y liderazgo humano.
+              </p>
+
+              <ul class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+                <li>
+                  <a href="edicion2/entrevista/entrevista-ingrid-peterson.html"
+                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">La neurodivergencia en el presente</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Entrevista</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="edicion2/articulos/ecounitec.html"
+                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">EcoUNITEC: Más allá de la bolsa de basura</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Divulgación</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="edicion2/entrevista/entrevista-carlos-sarmiento.html"
+                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="body-md">Cero accidentes por diseño · Carlos Sarmiento</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0" data-design-text-token="label-sm">Video</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">8 publicaciones · 2da Edición</span>
+              <!-- COMPONENT: button-with-icon -->
+              <a href="edicion2/section/entrevistas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon"
+                class="kinetos-pill-btn js-transition-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Leer edición actual</span>
+              </a>
+            </footer>
           </div>
+        </article>
+      </section>
+
+      <!-- Archive Grid: Edición 01 -->
+      <section aria-labelledby="archivo-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
+          <h2 id="archivo-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Edición anterior · 1ra Edición</h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 secciones · Junio 2026</span>
         </div>
 
-        <!-- SUMARIO EDITORIAL — EDICIÓN 02 -->
-        <div class="edition-panel edition-summary panel-ed2" id="panel-edicion2" role="region" aria-label="Sumario de la Edición 02" aria-hidden="true">
-          <div class="edition-panel-inner">
-            <div class="summary-topbar">
-            <div class="summary-heading">
-              <span class="summary-kicker">SUMARIO &middot; EDICIÓN 02</span>
-              <span class="summary-date">Diciembre 2026 &middot; UNITEC</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
+          <!-- Card 01: Visitas Industriales (Polar) -->
+          <a href="edicion1/visitas/polar.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+            class="kinetos-card kinetos-card-hover edition-card archive-card js-transition-link h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex flex-row md:flex-col items-start md:items-stretch gap-gutter-md">
+              <div class="w-20 h-24 md:w-full md:h-auto md:aspect-[4/3] shrink-0 overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="edicion1/visitas/img/image copy 6.webp"
+                  alt="Estudiantes de la UNITEC junto al equipo de Alimentos Polar en Planta Turmero"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm min-w-0">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">Edición 01 · Junio 2026 · Cultura Organizacional</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Alimentos Polar Turmero: manufactura y cultura</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty hidden md:block" data-design-text-token="body-md">
+                  Crónica de campo con 22 estudiantes de UNITEC sobre inocuidad, seguridad industrial y excelencia operativa en planta.
+                </p>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant md:hidden" data-design-text-token="label-sm">Lo más destacado · Visitas</span>
+              </div>
             </div>
-            <button type="button" class="summary-close-btn" data-close-panel>
-              Cerrar índice <span aria-hidden="true">&#10005;</span>
-            </button>
-          </div>
+            <div class="hidden md:flex pt-gutter-sm items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Lo más destacado · Visitas</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+                Explorar
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
 
-          <div class="summary-grid">
-            <!-- Columna Izquierda: Entrevista Inaugural Destacada -->
-            <a href="edicion2/entrevista/entrevista-ingrid-peterson.html" class="summary-feature js-transition-link">
-              <div class="summary-feature-media summary-feature-placeholder">
-                <!-- Reemplaza este bloque por <img src="edicion2/media/ingrid-peterson.webp" alt="Lcda. Ingrid Peterson"> cuando tengas la foto -->
-                <div class="summary-placeholder-inner">
-                  <span class="summary-placeholder-badge">Entrevista Inaugural · Ed. 02</span>
-                  <strong>Lcda. Ingrid Peterson</strong>
-                  <span>CAI San Rafael · Guacara</span>
-                </div>
+          <!-- Card 02: Entrevistas 1ra Edición -->
+          <a href="edicion1/section/entrevista.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+            class="kinetos-card kinetos-card-hover edition-card archive-card js-transition-link h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex flex-row md:flex-col items-start md:items-stretch gap-gutter-md">
+              <div class="w-20 h-24 md:w-full md:h-auto md:aspect-[4/3] shrink-0 overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="img/Malila.webp"
+                  alt="Econ. Malila Silva, entrevistada de la 1ra Edición de KINETOS"
+                  class="w-full h-full object-cover object-[center_18%]" loading="lazy" decoding="async">
               </div>
-              <div class="summary-feature-body">
-                <span class="summary-feature-label">Entrevista Destacada</span>
-                <h4>La neurodivergencia en el presente: vivir, nombrar y adaptar</h4>
-                <p>Conversación con la Lcda. Ingrid Peterson sobre educación especial, neuroafirmación, apoyos reales y sobreestimulación en el mundo actual.</p>
+              <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm min-w-0">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">Edición 01 · Junio 2026 · Desarrollo Humano</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Liderazgo situacional y autonomía del talento</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty hidden md:block" data-design-text-token="body-md">
+                  Cinco conversaciones sobre gestión humana, arte de delegar, sello INNOVART y resiliencia profesional sin fronteras.
+                </p>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant md:hidden" data-design-text-token="label-sm">5 entrevistas · Desarrollo Humano</span>
               </div>
-            </a>
+            </div>
+            <div class="hidden md:flex pt-gutter-sm items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 entrevistas</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+                Explorar
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
 
-            <!-- Columna Derecha: Índice Editorial Ed. 02 -->
-            <nav class="summary-index" aria-label="Secciones de la Edición 02">
-              <a href="edicion2/section/entrevistas.html" class="summary-row js-transition-link">
-                <span class="summary-num">01</span>
-                <div class="summary-row-content">
-                  <h5>Entrevistas</h5>
-                  <p>La neurodivergencia hoy desde los entornos educativos, laborales, digitales y sociales.</p>
-                </div>
-              </a>
-
-              <div class="summary-row summary-row-soon">
-                <span class="summary-num">02</span>
-                <div class="summary-row-content">
-                  <h5>Equipos</h5>
-                  <p>Próximamente · Perfiles y proyectos de la nueva cohorte editorial.</p>
-                </div>
+          <!-- Card 03: Capacitaciones Técnicas -->
+          <a href="edicion1/section/capacitaciones.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+            class="kinetos-card kinetos-card-hover edition-card archive-card js-transition-link h-full flex flex-col justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex flex-row md:flex-col items-start md:items-stretch gap-gutter-md">
+              <div class="w-20 h-24 md:w-full md:h-auto md:aspect-[4/3] shrink-0 overflow-hidden rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <img src="edicion1/visitas/img/image copy 7.webp"
+                  alt="Jornada de formación y capacitación técnica con estudiantes universitarios"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
               </div>
-
-              <div class="summary-row summary-row-soon">
-                <span class="summary-num">03</span>
-                <div class="summary-row-content">
-                  <h5>Media &amp; Galería</h5>
-                  <p>Próximamente · Fotografías, infografías y recursos audiovisuales.</p>
-                </div>
+              <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm min-w-0">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums" data-design-text-token="label-sm">Edición 01 · Junio 2026 · Innovación Aplicada</span>
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Capacitaciones prácticas en formación aplicada</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty hidden md:block" data-design-text-token="body-md">
+                  Talleres técnicos de Primeros Auxilios, RCP e Inyectología segura orientados a la preparación práctica.
+                </p>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant md:hidden" data-design-text-token="label-sm">2 talleres · Capacitaciones</span>
               </div>
-            </nav>
-          </div>
-          </div>
+            </div>
+            <div class="hidden md:flex pt-gutter-sm items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 capacitaciones</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary" data-design-text-token="label-lg">
+                Explorar
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
         </div>
+      </section>
 
+      <!-- Institutional Dossier Strip: Sobre INNOVART -->
+      <section aria-labelledby="innovart-heading">
+        <a href="edicion1/section/innovart.html"
+          class="kinetos-card kinetos-card-hover edition-card js-transition-link flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="img/innovart.webp" alt="Equipo de investigación INNOVART de la UNITEC"
+              class="w-16 h-16 md:w-20 md:h-20 rounded-md object-cover object-center shrink-0 border border-light-outline-variant dark:border-dark-outline-variant"
+              loading="lazy" decoding="async">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Proyecto Institucional · UNITEC</span>
+              <h2 id="innovart-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Sobre INNOVART: línea de investigación y propósito editorial</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Conoce la misión, visión y estrategia del equipo universitario detrás de la revista digital KINETOS.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary dark:text-dark-primary shrink-0 self-end sm:self-center" data-design-text-token="label-lg">
+            Conocer equipo
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
+        </span>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+          Innovación en movimiento
+        </span>
       </div>
-    </section>
+    </footer>
+  </div>
 
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    Desarrollado por <span>&nbsp;Innovart&nbsp;</span> &mdash; <span>&nbsp;Kinetos <span
-        id="currentYear">2026</span></span>
-  </footer>
-
-  <script src="js/revista.js?v=21" defer></script>
+  <script src="js/kinetos-shell.js?v=1" defer></script>
 </body>
 
 </html>
