@@ -184,6 +184,112 @@ html.dark .kinetos-back-pill:hover {
   transform: scale(0.97);
 }
 
+/* Barra de navegación inferior móvil con íconos (solo < 768px) */
+.kinetos-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(124, 58, 237, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 -8px 24px rgba(124, 58, 237, 0.08);
+}
+
+.kinetos-bottom-nav.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+html.dark .kinetos-bottom-nav {
+  background: rgba(8, 2, 15, 0.94);
+  border-top-color: rgba(168, 85, 247, 0.34);
+  box-shadow: 0 -10px 30px rgba(8, 2, 15, 0.78);
+}
+
+.kinetos-bottom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 2px;
+  text-decoration: none;
+  color: #64748b;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark .kinetos-bottom-item {
+  color: #94a3b8;
+}
+
+.kinetos-bottom-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 28px;
+  border-radius: 10px;
+  transition: transform 150ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.kinetos-bottom-item:active .kinetos-bottom-icon {
+  transform: scale(0.93);
+}
+
+.kinetos-bottom-item.is-active {
+  color: #5b21b6;
+}
+
+html.dark .kinetos-bottom-item.is-active {
+  color: #f3e8ff;
+}
+
+.kinetos-bottom-item.is-active .kinetos-bottom-icon {
+  background: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+html.dark .kinetos-bottom-item.is-active .kinetos-bottom-icon {
+  background: #7c3aed;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.45);
+}
+
+.kinetos-bottom-label {
+  font-size: 10px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kinetos-bottom-item.is-active .kinetos-bottom-label {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .kinetos-bottom-nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.has-bottom-nav {
+    padding-bottom: 72px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -192,7 +298,8 @@ html.dark .kinetos-back-pill:hover {
   body,
   .kinetos-card,
   .kinetos-pill-btn,
-  .kinetos-back-pill {
+  .kinetos-back-pill,
+  .kinetos-bottom-icon {
     transition: none !important;
   }
 

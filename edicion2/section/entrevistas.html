@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
 </head>
 
-<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
   <div class="min-h-screen flex flex-col justify-between">
     <!-- Header -->
     <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
@@ -70,13 +70,6 @@
           </button>
         </div>
       </div>
-
-      <nav aria-label="Navegación móvil" class="flex md:hidden items-center justify-center gap-gutter-lg px-gutter-md py-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant overflow-x-auto">
-        <a href="../../ediciones.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">Ediciones</a>
-        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary whitespace-nowrap py-gutter-xs" aria-current="page">Entrevistas</span>
-        <a href="../../edicion1/section/entrevista.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">1ra Edición</a>
-        <a href="../../edicion1/section/innovart.html" class="js-transition-link font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap py-gutter-xs">INNOVART</a>
-      </nav>
     </header>
 
     <!-- Main Content -->
@@ -353,6 +346,25 @@
       </div>
     </footer>
   </div>
+
+  <nav class="kinetos-bottom-nav cols-4 md:hidden" aria-label="Navegación móvil">
+    <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
+      <span class="kinetos-bottom-label">Ediciones</span>
+    </a>
+    <a href="entrevistas.html" class="kinetos-bottom-item is-active" aria-current="page">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
+      <span class="kinetos-bottom-label">Entrevistas</span>
+    </a>
+    <a href="../../edicion1/section/entrevista.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span></span>
+      <span class="kinetos-bottom-label">1ra Edición</span>
+    </a>
+    <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
+      <span class="kinetos-bottom-label">INNOVART</span>
+    </a>
+  </nav>
 
   <script src="../../js/kinetos-shell.js?v=1" defer></script>
 </body>
