@@ -2,29 +2,30 @@
 <html lang="es">
 
 <head>
-    <script>
-        if (localStorage.getItem("kinetos-theme") === "light") {
-            document.documentElement.classList.add("light-mode");
-        }
-    </script>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KINETOS</title>
+  <title>Freddy Sutrun · El Talento Venezolano | KINETOS</title>
   <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
   <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../../css/editorial-spread.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Raleway:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    
+
   <nav class="global-navbar">
     <div class="nav-brand">
       <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
       <div class="nav-brand-text">
         <span class="nav-brand-title">INNOV<span>ART</span></span>
-      <span class="nav-brand-sub">UNITEC</span>
+        <span class="nav-brand-sub">UNITEC</span>
       </div>
     </div>
     <a href="../section/entrevista.html" class="nav-center-link">KINETOS</a>
@@ -53,67 +54,106 @@
     </div>
   </nav>
 
-  <div class="article-view">
-    <div class="article-header">
-      <a href="../section/entrevista.html" class="back-btn">Volver a entrevistas</a>
-      <span class="article-title">Freddy Sutrun · El Talento Venezolano: Resiliencia más allá de las Fronteras</span>
-      <span class="page-indicator" id="pageIndicator">Página 1 / 2</span>
-    </div>
-
-    <div class="pages-container">
-      <!-- Página 1 -->
-      <div class="page">
-        <div class="page-number">Página 1 de 2</div>
-        <div class="page-content">
-          <h2>Fortaleza del Profesional<span class="highlight"> Venezolano</span></h2>
-          <p class="byline">Testimonio · Julio 2026</p>
-
-          <p>El profesional venezolano ha demostrado, más allá de cualquier frontera, que su mayor fortaleza no reside
-            únicamente en su formación académica, sino en su capacidad de levantarse, adaptarse y avanzar incluso en los
-            escenarios más desafiantes. En países como Alemania, su presencia no pasa desapercibida: aporta talento,
-            compromiso y una actitud que transforma los entornos laborales.</p>
-
-          <p>Desde la mirada internacional, el venezolano es sinónimo de resiliencia, de esfuerzo constante y de una
-            profunda vocación por hacer las cosas bien. Su capacidad para integrarse, aprender y aportar valor en
-            contextos exigentes lo convierte en un perfil altamente apreciado. Allí donde otros ven dificultades, el venezolano
-            identifica oportunidades, construyendo soluciones con creatividad y determinación.
-          </p>
-
-          <div class="quote">“El venezolano no llega a adaptarse: llega a transformar.”</div>
-
-        </div>
-      </div>
-
-      <!-- Página 2 -->
-      <div class="page">
-        <div class="page-number">Página 2 de 2</div>
-        <div class="page-content">
-          <h2>Impacto Global: <span class="highlight">Excelencia que Deja Huella</span></h2>
-
-          <p>En una cultura como la alemana, donde se priorizan la disciplina, la excelencia y la eficiencia, el
-            talento venezolano encuentra un espacio para crecer y destacar. No solo se adapta, sino que deja huella,
-            enriqueciendo los equipos de trabajo con su energía, su visión y su espíritu de superación.</p>
-
-          <p>Hoy, el venezolano en el exterior representa mucho más que un profesional: es un ejemplo de
-            perseverancia, de evolución y de esperanza. Su historia es prueba de que el talento, cuando se une con la
-            voluntad y el coraje, puede abrirse paso en cualquier lugar del mundo.</p>
-
-          <div class="quote">“El talento no tiene patria. Pero el coraje venezolano sí tiene nombre propio.”</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="nav-pages">
-      <button id="prevPage" disabled>&#8249;</button>
-      <button id="nextPage">&#8250;</button>
-    </div>
+  <div class="article-header">
+    <a href="../section/entrevista.html" class="back-btn">Volver a entrevistas</a>
+    <span class="article-title">Freddy Sutrun · El Talento Venezolano</span>
+    <span class="page-indicator">Edición 01</span>
   </div>
 
-  <script src="../../js/articulo.js" defer></script>
+  <main class="spread-main">
+
+    <div class="spread-masthead">
+      <span><strong>EDICIÓN 01</strong> · TESTIMONIO INTERNACIONAL</span>
+      <span>JULIO 2026 · INNOVART · UNITEC</span>
+    </div>
+
+    <h1 class="spread-headline">
+      El Talento Venezolano: <span class="highlight">Resiliencia más allá de las Fronteras</span>
+    </h1>
+    <p class="spread-deck">
+      Una mirada a la fortaleza, ética de trabajo y capacidad de transformación del profesional venezolano en entornos internacionales de alta exigencia como Alemania.
+    </p>
+    <div class="spread-rule-double" aria-hidden="true"></div>
+
+    <!-- PLIEGO ESTILO PERIÓDICO (2 COLUMNAS + SUB-COLUMNAS) -->
+    <section class="spread-grid is-newspaper" aria-label="Testimonio de Freddy Sutrun">
+      <div class="spread-col">
+        <blockquote class="spread-lead-quote">
+          &ldquo;El venezolano no llega a adaptarse: llega a transformar.&rdquo;
+        </blockquote>
+
+        <span class="spread-kicker">Fortaleza del Profesional Venezolano</span>
+
+        <p class="spread-p is-lead">
+          El profesional venezolano ha demostrado, más allá de cualquier frontera, que su mayor fortaleza no reside únicamente en su formación académica, sino en su capacidad de levantarse, adaptarse y avanzar incluso en los escenarios más desafiantes. En países como Alemania, su presencia no pasa desapercibida: aporta talento, compromiso y una actitud que transforma los entornos laborales.
+        </p>
+
+        <p class="spread-p">
+          Desde la mirada internacional, el venezolano es sinónimo de resiliencia, de esfuerzo constante y de una profunda vocación por hacer las cosas bien. Su capacidad para integrarse, aprender y aportar valor en contextos exigentes lo convierte en un perfil altamente apreciado. Allí donde otros ven dificultades, el venezolano identifica oportunidades, construyendo soluciones con creatividad y determinación.
+        </p>
+
+        <div class="spread-accent-box">
+          <h3>Huella Internacional</h3>
+          <p>
+            <em>&ldquo;El talento no tiene patria. Pero el coraje venezolano sí tiene nombre propio.&rdquo;</em>
+          </p>
+        </div>
+      </div>
+
+      <aside class="spread-col spread-col-right">
+        <figure class="spread-photo">
+          <img src="../../img/sutrun.webp" alt="Freddy Sutrun" style="object-position: center 75%;" loading="eager" decoding="async">
+          <figcaption>
+            <strong>Freddy Sutrun</strong> — Experiencia profesional venezolana en el exterior.
+          </figcaption>
+        </figure>
+
+        <h2 class="spread-subhead">Impacto global: <span class="highlight">excelencia que deja huella</span></h2>
+
+        <div class="spread-subcols">
+          <p>
+            En una cultura como la alemana, donde se priorizan la disciplina, la excelencia y la eficiencia, el talento venezolano encuentra un espacio para crecer y destacar. No solo se adapta, sino que deja huella, enriqueciendo los equipos de trabajo con su energía, su visión y su espíritu de superación.
+          </p>
+          <p>
+            Hoy, el venezolano en el exterior representa mucho más que un profesional: es un ejemplo de perseverancia, de evolución y de esperanza. Su historia es prueba de que el talento, cuando se une con la voluntad y el coraje, puede abrirse paso en cualquier lugar del mundo.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+  </main>
 
   <footer class="global-footer">
     Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+      updateThemeUI(document.documentElement.classList.contains("light-mode"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          localStorage.setItem("kinetos-theme", next ? "light" : "dark");
+          updateThemeUI(next);
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
