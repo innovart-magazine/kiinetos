@@ -121,132 +121,71 @@
           </a>
 
           <div
-            class="lg:col-span-5 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md md:gap-gutter-lg">
-            <header class="flex flex-col gap-gutter-sm">
-              <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span
-                  class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm uppercase tabular-nums"
-                  data-design-text-token="label-sm">Edición 02 · Diciembre 2026</span>
-                <span
-                  class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase"
-                  data-design-text-token="label-sm">Edición actual</span>
-              </div>
+            class="lg:col-span-5 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase tabular-nums"
+                data-design-text-token="label-sm">Edición 02 · Diciembre 2026</span>
               <h2 id="edicion-actual-heading"
-                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
-                data-design-text-token="headline-lg">
-                Talento, sostenibilidad e ingeniería con propósito
-              </h2>
-            </header>
-
-            <div class="flex flex-col gap-gutter-md">
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance"
+                data-design-text-token="headline-md">Talento, sostenibilidad e ingeniería con propósito</h2>
               <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
                 data-design-text-token="body-md">
-                En nuestra segunda entrega reunimos ocho conversaciones y reportajes sobre neurodivergencia, desarrollo
-                sostenible, diseño industrial seguro y liderazgo humano.
+                Historias reales de personas, aulas y plantas que están transformando su entorno.
               </p>
+            </div>
 
-              <ul
+            <div class="flex flex-col gap-gutter-md">
+              <blockquote class="hidden md:block border-l-2 border-light-primary dark:border-dark-primary pl-gutter-md py-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"
+                  data-design-text-token="body-md">
+                  “Ideas que nacen en el aula y se ponen a prueba en el mundo real.”
+                </p>
+              </blockquote>
+
+              <ul aria-label="Secciones de la Edición 02"
                 class="flex flex-col gap-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
                 <li>
-                  <a href="edicion2/entrevista/entrevista-ingrid-peterson.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">La neurodivergencia en el presente</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Entrevista</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="edicion2/articulos/ecounitec.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">EcoUNITEC: Más allá de la bolsa de basura</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Divulgación</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="edicion2/entrevista/entrevista-carlos-sarmiento.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Cero accidentes por diseño · Carlos Sarmiento</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Video</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="edicion2/section/visitas.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Colgate-Palmolive Planta Valencia · Visita Empresarial</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Visitas</span>
+                  <a href="edicion2/section/entrevistas.html"
+                    class="js-transition-link group/row flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface group-hover/row:text-light-primary dark:group-hover/row:text-dark-primary transition-colors"
+                      data-design-text-token="body-md">Entrevistas y reportajes con protagonistas reales</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0 uppercase tabular-nums"
+                      data-design-text-token="label-sm">8 historias</span>
                   </a>
                 </li>
                 <li>
                   <a href="edicion2/section/capacitaciones.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Cultura Sísmica: Prevención y Respuesta en Tiempo Real</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Capacitaciones</span>
+                    class="js-transition-link group/row flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface group-hover/row:text-light-primary dark:group-hover/row:text-dark-primary transition-colors"
+                      data-design-text-token="body-md">Talleres de salud, prevención y fotografía</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0 uppercase tabular-nums"
+                      data-design-text-token="label-sm">4 talleres</span>
                   </a>
                 </li>
                 <li>
-                  <a href="edicion2/capacitaciones/presion.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Tensión Arterial y Primeros Auxilios Cardiovasculares</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Capacitación</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="edicion2/capacitaciones/fotografia.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Taller de Fotografía y Dirección Creativa · Andri Crespo</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Capacitación</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="edicion2/capacitaciones/ofidios.html"
-                    class="js-transition-link flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate"
-                      data-design-text-token="body-md">Manejo Preventivo de Ofidios en Venezuela · Sara Quintana</span>
-                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0"
-                      data-design-text-token="label-sm">Capacitación</span>
+                  <a href="edicion2/section/visitas.html"
+                    class="js-transition-link group/row flex items-center justify-between gap-gutter-sm py-gutter-xs rounded-sm transition-colors duration-state-change ease-state-change">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface group-hover/row:text-light-primary dark:group-hover/row:text-dark-primary transition-colors"
+                      data-design-text-token="body-md">Visita industrial a Colgate-Palmolive Planta Valencia</span>
+                    <span class="font-body text-label-sm text-light-primary dark:text-dark-primary shrink-0 uppercase tabular-nums"
+                      data-design-text-token="label-sm">1 visita</span>
                   </a>
                 </li>
               </ul>
             </div>
 
-            <footer
+            <div
               class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <span
-                class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
                 data-design-text-token="label-sm">13 publicaciones · 2da Edición</span>
-              <div class="flex flex-wrap items-center gap-gutter-sm">
-                <a href="edicion2/section/capacitaciones.html"
-                  class="js-transition-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
-                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Capacitaciones</span>
-                </a>
-                <a href="edicion2/section/visitas.html"
-                  class="js-transition-link inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">factory</span>
-                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Visitas</span>
-                </a>
-                <!-- COMPONENT: button-with-icon -->
-                <a href="edicion2/section/entrevistas.html" data-component-id="button-with-icon"
-                  data-component-type="button" data-component-variant="with-icon"
-                  class="kinetos-pill-btn js-transition-link inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Leer edición actual</span>
-                </a>
-              </div>
-            </footer>
+              <!-- COMPONENT: button-with-icon -->
+              <a href="edicion2/section/entrevistas.html" data-component-id="button-with-icon"
+                data-component-type="button" data-component-variant="with-icon"
+                class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Leer edición</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
           </div>
         </article>
       </section>
