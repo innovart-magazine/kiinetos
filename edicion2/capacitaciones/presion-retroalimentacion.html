@@ -206,6 +206,7 @@
 
     .fb-track {
       display: flex;
+      align-items: flex-start;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -227,11 +228,11 @@
       background: linear-gradient(155deg, var(--card-bg-alt) 0%, var(--card-bg) 100%);
       border: 1px solid var(--border-color);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
+      justify-content: flex-start;
+      gap: 20px;
       box-shadow: var(--elev-shadow);
       transform-style: preserve-3d;
       will-change: transform;
@@ -387,10 +388,10 @@
     .fb-cols {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
+      gap: 8px;
       align-items: end;
-      height: 205px;
-      padding: 22px 12px 12px;
+      height: 185px;
+      padding: 20px 10px 10px;
       border-radius: 16px;
       background: var(--bg-color);
       border: 1px solid var(--rule-color);
@@ -411,16 +412,16 @@
       align-items: center;
       justify-content: flex-end;
       height: 100%;
-      gap: 7px;
+      gap: 6px;
     }
 
     .fb-col-pct {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.64rem;
+      line-height: 1.2;
       color: var(--muted-color);
       font-variant-numeric: tabular-nums;
       text-align: center;
-      white-space: nowrap;
     }
 
     @media (min-width: 640px) {
@@ -497,8 +498,8 @@
 
     .fb-donut-box {
       position: relative;
-      width: 182px;
-      height: 182px;
+      width: 156px;
+      height: 156px;
       margin: 0 auto;
       border-radius: 50%;
       background: var(--bg-color);
@@ -506,6 +507,13 @@
         0 18px 34px rgba(0, 0, 0, 0.45),
         0 1px 0 rgba(255, 255, 255, 0.14) inset;
       padding: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .fb-donut-box {
+        width: 182px;
+        height: 182px;
+      }
     }
 
     html.light-mode .fb-donut-box,
@@ -551,19 +559,28 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .fb-legend {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
     }
 
     .fb-legend li {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 15px;
+      gap: 6px 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--bg-color);
       border: 1px solid var(--rule-color);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
