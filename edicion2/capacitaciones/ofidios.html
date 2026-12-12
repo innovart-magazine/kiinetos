@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <script>
+    (function () {
+      const isLight = localStorage.getItem("kinetos-theme") === "light";
+      document.documentElement.classList.toggle("dark", !isLight);
+      document.documentElement.classList.toggle("light-mode", isLight);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Capacitación: Diversidad, Reconocimiento y Manejo Preventivo de Ofidios en Venezuela por Sara Quintana — 2da Edición KINETOS, proyecto INNOVART.">
+  <title>Manejo Preventivo de Ofidios · Sara Quintana | KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="apple-touch-icon" href="../../img/favicon-innovart.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../js/kinetos-tailwind-config.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Bitter:wght@600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
+  <style>
+    .protocol-tab[aria-pressed="true"] {
+      background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+      border-color: rgba(192, 132, 252, 0.75);
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Header con logo y descripción -->
+    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="../section/capacitaciones.html"
+          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
+          aria-label="Volver al módulo de Capacitaciones de la 2da Edición">
+          <img src="../../img/logo.jpg" alt="Logo INNOVART — Capacitación de Ofidios por Sara Quintana"
+            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase truncate max-w-[190px] sm:max-w-none" data-design-text-token="label-sm">INNOVART · Ofidios por Sara Quintana</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../../ediciones.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Ediciones</a>
+          <a href="../section/entrevistas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Entrevistas</a>
+          <a href="../section/capacitaciones.html"
+            class="js-transition-link font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
+            aria-current="page"
+            data-design-text-token="label-lg">Capacitaciones</a>
+          <a href="../section/visitas.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">Visitas</a>
+          <a href="../../edicion1/section/innovart.html"
+            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
+            data-design-text-token="label-lg">INNOVART</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
+            aria-label="Cambiar entre modo oscuro y modo claro"
+            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
+            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
+            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+
+      <!-- Portada y Sinopsis (Lámina 1) -->
+      <section aria-labelledby="taller-ofidios-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-3xl mx-auto text-center items-center">
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+            2DA EDICIÓN · CAPACITACIÓN EN BIOSEGURIDAD Y BIODIVERSIDAD
+          </span>
+          <h1 id="taller-ofidios-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Diversidad, Reconocimiento y Manejo Preventivo de Ofidios en Venezuela
+          </h1>
+          <p class="font-display text-headline-sm text-light-primary dark:text-dark-primary italic" data-design-text-token="headline-sm">
+            “No soy tu enemiga, soy parte de la naturaleza. Conocerme es el primer paso para respetarme”
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">
+            16 de Julio · Día Mundial de las Serpientes
+          </p>
+        </div>
+
+        <!-- Ficha de ponente + Portada (compacta en PC y responsive) -->
+        <article class="kinetos-card rounded-xl overflow-hidden border grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-7 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Logo e identidad de ponente -->
+              <div class="flex items-center gap-gutter-sm p-gutter-sm sm:p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center -space-x-2 shrink-0">
+                  <img src="../../img/logo.jpg" alt="Logo INNOVART"
+                    class="w-11 h-11 rounded-lg object-cover border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="w-11 h-11 rounded-full bg-light-primary dark:bg-dark-primary text-white font-display font-bold text-title-md flex items-center justify-center border-2 border-light-surface dark:border-dark-surface shadow-sm" aria-hidden="true">SQ</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">INNOVART · UNITEC</span>
+                  <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sara Quintana</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">TSU. Seguridad Industrial · C.T Cs. Forenses y Criminalística · Higienista Dental</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Sinopsis de la capacitación</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Revisión integral sobre la diversidad de ofidios en Venezuela, sus adaptaciones morfofisiológicas externas e internas, los órganos sensoriales, los tipos de dentadura y los mitos populares de identificación, junto con pautas clínicas y protocolos seguros de prevención ante mordeduras.
+                </p>
+              </div>
+            </div>
+
+            <!-- Índice rápido -->
+            <nav aria-label="Bloques de la capacitación" class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <a href="#bloque-biodiversidad" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">01 · Biodiversidad</a>
+              <a href="#bloque-morfologia" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">02 · Morfología</a>
+              <a href="#bloque-familias" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">03 · Familias y sentidos</a>
+              <a href="#bloque-mitos" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">04 · Mitos y corales</a>
+              <a href="#bloque-prevencion" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-primary dark:hover:text-dark-primary transition-colors">05 · Prevención</a>
+            </nav>
+          </div>
+
+          <div class="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[360px] overflow-hidden bg-black flex items-center justify-center p-gutter-md">
+            <img src="media/ofidios/01-portada-mapanare.jpg"
+              alt="Ejemplar ofidio en Venezuela — Capacitación de Manejo Preventivo de Ofidios"
+              class="w-full h-full lg:max-h-[340px] object-contain object-center" loading="eager" decoding="async">
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 01: Generalidades, Biodiversidad y Reptiles (Láminas 2 y 3) -->
+      <section id="bloque-biodiversidad" aria-labelledby="heading-biodiversidad" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-biodiversidad" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            01 · Generalidades, biodiversidad y reptiles
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 2 – 3</span>
+        </div>
+
+        <!-- Lámina 2: Generalidades y biodiversidad ofídica -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Biodiversidad ofídica</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Panorama global y nacional</h3>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-headline-md text-emerald-700 dark:text-emerald-400 tabular-nums min-w-[105px]">~3.460</span>
+                <div>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Especies mundiales</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Agrupadas en 14 a 20 familias taxonómicas.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-headline-md text-sky-700 dark:text-sky-400 tabular-nums min-w-[105px]">~198</span>
+                <div>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">En Venezuela</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Presentes en casi todos los hábitats continentales.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-display text-headline-md text-amber-700 dark:text-amber-400 tabular-nums min-w-[105px]">25°–30°C</span>
+                <div>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Rango térmico</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ausentes solo en el mar, médanos y páramos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="lg:col-span-5 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-black aspect-[4/3] p-gutter-sm flex items-center justify-center">
+            <img src="media/ofidios/01-portada-mapanare.jpg" alt="Distribución ofídica en ecosistemas venezolanos"
+              class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+        <!-- Lámina 3: Características de los reptiles -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Clase Reptilia</span>
+                <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Características de los reptiles</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-headline-sm" aria-hidden="true">skeleton</span>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Vertebrados</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Endoesqueleto óseo y columna vertebrada.</p>
+                </div>
+                <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-headline-sm" aria-hidden="true">shield</span>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Piel escamosa</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Capa queratinizada impermeabilizante.</p>
+                </div>
+                <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-headline-sm" aria-hidden="true">thermostat</span>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ectodermos</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Termorregulación dependiente del entorno.</p>
+                </div>
+                <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 text-headline-sm" aria-hidden="true">egg</span>
+                  <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Fecundación interna</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Huevos amniotas resistentes con cáscara.</p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="lg:col-span-5 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-black aspect-[3/4] max-w-sm mx-auto lg:max-w-none w-full p-2">
+              <img src="media/ofidios/02-esqueleto-ofidio.jpg" alt="Esqueleto óseo completo de serpiente"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="media/ofidios/03-piel-escamosa.jpg" alt="Detalle de muda de piel escamosa queratinizada"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-xs text-center font-body text-label-sm uppercase bg-light-surface-container-low dark:bg-dark-surface-container-low">Piel escamosa (ecdisis)</figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="media/ofidios/04-ectodermo.jpg" alt="Reptil ectotermo regulando su temperatura al sol"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-xs text-center font-body text-label-sm uppercase bg-light-surface-container-low dark:bg-dark-surface-container-low">Termorregulación ectotérmica</figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden bg-black">
+                <img src="media/ofidios/05-huevo-amniota.jpg" alt="Ilustración de embrión dentro de huevo amniota"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-xs text-center font-body text-label-sm uppercase bg-light-surface-container-low dark:bg-dark-surface-container-low">Huevo amniota protector</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 02: Características Externas e Internas de los Ofidios (Láminas 4 y 5) -->
+      <section id="bloque-morfologia" aria-labelledby="heading-morfologia" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-morfologia" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            02 · Características externas e internas
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 4 – 5</span>
+        </div>
+
+        <!-- Lámina 4: Características externas -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Morfología externa</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Características externas de los ofidios</h3>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Cuerpo alargado:</strong> diseño ápodo altamente especializado para locomoción por ondulación.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Sin oído externo:</strong> ausencia de tímpano; detección de vibraciones del suelo vía hueso cuadrado.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Sin párpados móviles:</strong> ojos protegidos por una escama transparente fija (lentícula).</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Muda periódica (ecdisis):</strong> renovación completa de la capa epidérmica externa.</span>
+              </li>
+            </ul>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[3/2]">
+              <img src="media/ofidios/06-lengua-bifida.jpg" alt="Detalle cefálico mostrando lentícula ocular fija y lengua bífida"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <figure class="lg:col-span-6 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-[#e8e8e8] aspect-square flex flex-col">
+            <img src="media/ofidios/07-anatomia-reproductiva.jpg" alt="Anatomía reproductiva y diagrama de apareamiento de la serpiente"
+              class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+          </figure>
+        </article>
+
+        <!-- Lámina 5: Características internas -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Anatomía esquelética</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Características internas de los ofidios</h3>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Cráneo cinético móvil:</strong> articulaciones laxas que permiten deglutir presas más anchas que su cuerpo.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">Ausencia de esternón:</strong> costillas libres que se expanden lateralmente durante el paso del alimento.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong class="text-light-on-surface dark:text-dark-on-surface">120 a 150+ vértebras:</strong> pares de costillas asociadas y órganos internos dispuestos asimétricamente.</span>
+              </li>
+            </ul>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-white aspect-[4/3] p-2 flex items-center justify-center">
+                <img src="media/ofidios/08-craneo-cinetico.jpg" alt="Esquema de cráneo cinético móvil"
+                  class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </figure>
+              <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-black aspect-[4/3] p-1 flex items-center justify-center">
+                <img src="media/ofidios/10-boas-vs-viboras.jpg" alt="Comparativa anatómica bucal entre Boas y Víboras"
+                  class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+
+          <figure class="lg:col-span-5 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-[#0d1117] aspect-[4/5] max-w-sm mx-auto lg:max-w-none w-full">
+            <img src="media/ofidios/09-apertura-mandibular.jpg" alt="Infografía comparativa de apertura mandibular hasta 150 grados en serpientes"
+              class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </section>
+
+      <!-- BLOQUE 03: Familias en Venezuela, Sentidos, Dentadura y Viperidae (Láminas 6, 7 y 8) -->
+      <section id="bloque-familias" aria-labelledby="heading-familias" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-familias" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            03 · Familias, sentidos, dentadura y Viperidae
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 6 – 8</span>
+        </div>
+
+        <!-- Lámina 6: Principales familias en Venezuela -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Taxonomía nacional</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Principales familias de serpientes en Venezuela</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h4 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Viperidae</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Mapanare, Cascabel y Cuaima.</p>
+              </div>
+              <div class="aspect-[4/3] rounded-lg bg-white p-2 overflow-hidden">
+                <img src="media/ofidios/12-familia-viperidae.jpg" alt="Ejemplar de la familia Viperidae" class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h4 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Elapidae</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Corales Verdaderas (<em>Micrurus</em>).</p>
+              </div>
+              <div class="aspect-[4/3] rounded-lg bg-white p-2 overflow-hidden">
+                <img src="media/ofidios/13-familia-elapidae.jpg" alt="Ejemplar de coral de la familia Elapidae" class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h4 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Boidae</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Anacondas y Boas Constrictoras.</p>
+              </div>
+              <div class="aspect-[4/3] rounded-lg bg-white p-2 overflow-hidden">
+                <img src="media/ofidios/11-familia-boidae.jpg" alt="Ejemplar de la familia Boidae" class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Colubridae y Dipsadidae</h4>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Culebras comunes y falsas corales.</p>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Otras familias nativas</h4>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Typholopidae, Leptotypholopidae, Aniliidae y Anomalepidae.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lámina 7: Órganos sensoriales y dentadura -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <figure class="lg:col-span-7 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-white aspect-[3/2] p-2">
+            <img src="media/ofidios/14-anatomia-craneal.jpg" alt="Diagrama completo de órganos sensoriales, glándula de veneno, colmillos y lengua"
+              class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+          </figure>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-black aspect-[2/1] p-1">
+              <img src="media/ofidios/15-tipos-dentadura.jpg" alt="Comparativa de dentadura Solenoglifa, Proteroglifa, Opistoglifa y Aglifa"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Sentidos especializados</h4>
+              <ul class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col gap-1 mt-2">
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Órgano de Jacobson:</strong> olfato químico vía lengua bífida.</li>
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Fosa loreal:</strong> termorrecepción infrarroja.</li>
+              </ul>
+            </div>
+
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Tipos de dentadura</h4>
+              <ul class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Aglifa:</strong> macizos.</li>
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Opistoglifa:</strong> colmillos posteriores.</li>
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Proteroglifa:</strong> fijos anteriores.</li>
+                <li><strong class="text-light-on-surface dark:text-dark-on-surface">Solenoglifa:</strong> móviles huecos.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lámina 8: Identificación de Viperidae -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Rasgos clave de campo</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Identificación de Viperidae: fosa loreal y escamas</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-video overflow-hidden">
+                <img src="media/ofidios/16-fosa-loreal.jpg" alt="Fosa termorreceptora entre el ojo y la narina"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 flex flex-col gap-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Fosa termorreceptora</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Orificio entre el ojo y la narina presente en toda la familia Viperidae.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-video overflow-hidden">
+                <img src="media/ofidios/17-cascabel-crotal.jpg" alt="Crotal sonoro terminal del género Crotalus"
+                  class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 flex flex-col gap-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Cascabel (<em>Crotalus</em>)</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Crotal sonoro terminal exclusivo del género de cascabeles.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-video overflow-hidden bg-white p-1">
+                <img src="media/ofidios/18-patron-mapanare.jpg" alt="Escamas aquilladas con patrón geométrico de Mapanare"
+                  class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 flex flex-col gap-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Patrón Mapanare</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Escamas aquilladas con diseños geométricos de camuflaje foliar.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 04: Mitos de Identificación y Corales Micrurus (Láminas 9 y 10) -->
+      <section id="bloque-mitos" aria-labelledby="heading-mitos" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-mitos" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            04 · Mitos de identificación y corales verdaderas
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 9 – 10</span>
+        </div>
+
+        <!-- Lámina 9: Mitos de identificación -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <figure class="lg:col-span-6 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-[#d6c9bc] aspect-[3/2]">
+              <img src="media/ofidios/19-mitos-aspecto.jpg" alt="Comparativa visual explicando que la cabeza triangular o pupila no determinan por sí solas el peligro"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div>
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Desmontando creencias</span>
+                <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Mitos de identificación: cabeza y pupila</h3>
+              </div>
+
+              <div class="p-gutter-md rounded-xl border-l-4 border-rose-500 bg-rose-500/10">
+                <h4 class="font-headline text-title-md text-rose-700 dark:text-rose-400">MITO: «Cabeza triangular = Venenosa»</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                  <strong>Falso:</strong> muchas culebras inofensivas aplanan su cabeza defensivamente, mientras que las Corales (venenosas) tienen cabeza redondeada.
+                </p>
+              </div>
+
+              <div class="p-gutter-md rounded-xl border-l-4 border-rose-500 bg-rose-500/10">
+                <h4 class="font-headline text-title-md text-rose-700 dark:text-rose-400">MITO: «Pupila vertical = Venenosa»</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                  <strong>Falso:</strong> la pupila responde al hábito diurno o nocturno. Las Corales tienen pupila redonda y poseen veneno neurotóxico letal.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <figure class="md:col-span-7 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant aspect-[16/9]">
+              <img src="media/ofidios/20-mitos-pupila-verde.jpg" alt="Serpiente verde esmeralda destacando ojo y morfología pupilar"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure class="md:col-span-5 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-white aspect-[4/5] max-w-sm mx-auto md:max-w-none w-full p-1">
+              <img src="media/ofidios/21-venenosa-vs-inofensiva.jpg" alt="Guía rápida de diferencias frecuentes y precaución"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </article>
+
+        <!-- Lámina 10: Verdaderas vs. Falsas Corales (Micrurus) -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Género <em>Micrurus</em></span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Verdaderas vs. falsas corales</h3>
+
+              <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Patrón R-A-N-A</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                  (Rojo-Amarillo-Negro-Amarillo): anillos negros delimitados directamente por bandas amarillas o blancas.
+                </p>
+              </div>
+
+              <div class="p-gutter-md rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Disposición en tríadas y bicolor</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+                  Secuencias complejas de 3 anillos negros o combinaciones bicolor continuas.
+                </p>
+              </div>
+
+              <div class="p-gutter-md rounded-xl border border-rose-500/40 bg-rose-500/10">
+                <p class="font-body text-body-sm text-rose-900 dark:text-rose-200">
+                  <strong>Advertencia:</strong> no manipular ninguna serpiente anillada sin validación experta herpetológica.
+                </p>
+              </div>
+            </div>
+
+            <figure class="lg:col-span-7 overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-[#9ea642] aspect-[3/2]">
+              <img src="media/ofidios/22-guia-corales-micrurus.jpg" alt="Tabla comparativa de patrones entre corales verdaderas y falsas corales en Venezuela"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3]">
+              <img src="media/ofidios/23-coral-ejemplo-1.jpg" alt="Ejemplo de serpiente anillada bicolor sobre hoja"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3]">
+              <img src="media/ofidios/24-coral-ejemplo-2.jpg" alt="Ejemplo de serpiente coral con patrón R-A-N-A"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure class="overflow-hidden rounded-lg border border-light-outline-variant dark:border-dark-outline-variant aspect-[4/3]">
+              <img src="media/ofidios/25-coral-ejemplo-3.jpg" alt="Ejemplo de patrón en tríadas sobre suelo rocoso"
+                class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- BLOQUE 05: Utilidad, Prevención de Mordeduras y Reflexión (Láminas 11, 12 y 13) -->
+      <section id="bloque-prevencion" aria-labelledby="heading-prevencion" class="flex flex-col gap-gutter-lg scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <h2 id="heading-prevencion" class="font-headline text-headline-md md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            05 · Utilidad, prevención y reflexión final
+          </h2>
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase whitespace-nowrap">Láminas 11 – 13</span>
+        </div>
+
+        <!-- Lámina 11: Utilidad, conservación y mitos populares -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Valor ecológico y médico</span>
+            <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Utilidad, conservación y mitos populares</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="media/ofidios/26-control-plagas.jpg" alt="Serpiente realizando control natural de roedores"
+                  class="w-full h-full object-cover object-center scale-[1.03]" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Control ecológico de plagas</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Reguladores clave de roedores transmisores de enfermedades agrícolas.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="media/ofidios/28-suero-antiofidico.jpg" alt="Ordeño controlado en laboratorio para producir suero antiofídico"
+                  class="w-full h-full object-cover object-center scale-[1.03]" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Aporte a la medicina</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Producción de suero antiofídico y desarrollo de medicamentos antihipertensivos.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="media/ofidios/27-desmitificacion.jpg" alt="Ejemplar ofidio en calma en su entorno"
+                  class="w-full h-full object-cover object-center scale-[1.03]" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="p-gutter-md flex-1 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <h4 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Desmitificación cultural</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Eliminar la creencia de que atacan sin provocación; muerden únicamente por defensa.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Lámina 12: Prevención de mordeduras y conducta a seguir -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Protocolo clínico</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface mt-1">Prevención de mordeduras y conducta a seguir</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Selector de infografía de conducta">
+              <button type="button" class="protocol-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-proto="all" aria-pressed="true">Ver todo</button>
+              <button type="button" class="protocol-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-proto="do" aria-pressed="false">Qué hacer</button>
+              <button type="button" class="protocol-tab px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-label-md transition-all" data-proto="dont" aria-pressed="false">Nunca hacer</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-xl border border-emerald-500/40 bg-emerald-500/10">
+              <h4 class="font-headline text-title-md text-emerald-700 dark:text-emerald-400">QUÉ HACER</h4>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface mt-1">
+                Mantener la calma, inmovilizar el miembro afectado y acudir urgentemente al centro médico para administración de suero antiofídico.
+              </p>
+            </div>
+            <div class="p-gutter-md rounded-xl border border-rose-500/40 bg-rose-500/10">
+              <h4 class="font-headline text-title-md text-rose-700 dark:text-rose-400">NUNCA HACER</h4>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface mt-1">
+                No aplicar torniquetes, no realizar incisiones, no succionar el veneno ni utilizar emplastos o remedios caseros.
+              </p>
+            </div>
+          </div>
+
+          <div id="protoGrid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <figure id="protoImgDo" class="overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-[#f6efe2] aspect-[4/5] p-1">
+              <img src="media/ofidios/29-ofidismo-que-hacer.jpg" alt="Guía rápida de ofidismo: qué hacer ante una mordedura"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure id="protoImgDont" class="overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-white aspect-[4/5] p-1">
+              <img src="media/ofidios/30-ofidismo-no-hacer.jpg" alt="Qué no hacer ante una mordedura de serpiente: sin torniquetes ni cortes"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+            <figure id="protoImgExtra" class="overflow-hidden rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-black aspect-[4/5] p-2 flex items-center justify-center">
+              <img src="media/ofidios/31-colmillos-defensa.jpg" alt="Exhibición de aparato inoculador de veneno en postura defensiva"
+                class="w-full h-full object-contain object-center" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </article>
+
+        <!-- Lámina 13: Reflexión final -->
+        <article class="kinetos-card rounded-xl border p-gutter-md sm:p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase">Reflexión final</span>
+          <h3 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Alto al tráfico ilegal y coleccionismo
+          </h3>
+          <p class="font-display text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+            “Las serpientes son indispensables en nuestros ecosistemas. Detener su extracción y tráfico ilegal es tarea de todos.”
+          </p>
+          <p class="font-body text-body-sm text-light-primary dark:text-dark-primary italic">
+            “No soy tu enemiga, soy parte de la naturaleza. Conocerme es el primer paso para respetarme” · 16 de Julio — Día Mundial de las Serpientes
+          </p>
+          <div class="w-full pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Capacitación impartida por <strong>Sara Quintana</strong> · INNOVART</span>
+            <a href="../section/capacitaciones.html"
+              class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span class="font-body text-label-lg">Volver a capacitaciones</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
+        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
+        </span>
+        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
+          Ofidios · Sara Quintana
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="kinetos-bottom-nav md:hidden" aria-label="Navegación móvil">
+    <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
+      <span class="kinetos-bottom-label">Ediciones</span>
+    </a>
+    <a href="../section/entrevistas.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
+      <span class="kinetos-bottom-label">Entrevistas</span>
+    </a>
+    <a href="../section/capacitaciones.html" class="kinetos-bottom-item is-active" aria-current="page">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span></span>
+      <span class="kinetos-bottom-label">Capacit.</span>
+    </a>
+    <a href="../section/visitas.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">factory</span></span>
+      <span class="kinetos-bottom-label">Visitas</span>
+    </a>
+    <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
+      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
+      <span class="kinetos-bottom-label">INNOVART</span>
+    </a>
+  </nav>
+
+  <script src="../../js/kinetos-shell.js?v=1" defer></script>
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.protocol-tab');
+      const grid = document.getElementById('protoGrid');
+      const doCard = document.getElementById('protoImgDo');
+      const dontCard = document.getElementById('protoImgDont');
+      const extraCard = document.getElementById('protoImgExtra');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-proto');
+          btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          if (!grid || !doCard || !dontCard || !extraCard) return;
+
+          if (mode === 'do') {
+            doCard.classList.remove('hidden');
+            dontCard.classList.add('hidden');
+            extraCard.classList.add('hidden');
+            grid.classList.remove('md:grid-cols-3');
+            grid.classList.add('max-w-md', 'mx-auto', 'w-full');
+          } else if (mode === 'dont') {
+            doCard.classList.add('hidden');
+            dontCard.classList.remove('hidden');
+            extraCard.classList.add('hidden');
+            grid.classList.remove('md:grid-cols-3');
+            grid.classList.add('max-w-md', 'mx-auto', 'w-full');
+          } else {
+            doCard.classList.remove('hidden');
+            dontCard.classList.remove('hidden');
+            extraCard.classList.remove('hidden');
+            grid.classList.add('md:grid-cols-3');
+            grid.classList.remove('max-w-md', 'mx-auto', 'w-full');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
