@@ -52,6 +52,8 @@ body {
 .article-header {
   flex-shrink: 0;
   padding: 1rem 2rem;
+  /* Alinea el contenido con la columna central (máx. 1100px) */
+  padding-inline: max(2rem, calc((100% - 1100px) / 2));
   background: #111;
   border-bottom: 1px solid #2a2a2a;
   display: flex;
