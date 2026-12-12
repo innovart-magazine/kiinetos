@@ -10,6 +10,7 @@
   window.__kinetosMotionActive = true;
 
   var NAV_KEY = "kinetos-nav-dir";
+  var navigating = false;
   var prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasAnime = typeof window.anime === "function";
@@ -192,9 +193,9 @@
             window.anime({
               targets: entering,
               opacity: [0, 1],
-              translateY: [18, 0],
-              duration: 440,
-              delay: window.anime.stagger(55),
+              translateY: [14, 0],
+              duration: 400,
+              delay: window.anime.stagger(45),
               easing: "cubicBezier(0.22, 1, 0.36, 1)",
               complete: function () {
                 entering.forEach(function (el) {
@@ -205,18 +206,26 @@
             });
           }
         },
-        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.01, rootMargin: "60px 0px 60px 0px" }
       );
 
       belowFold.forEach(function (el) {
         io.observe(el);
       });
+
+      // Respaldo: nunca dejar elementos invisibles si el observer no dispara
+      setTimeout(function () {
+        belowFold.forEach(function (el) {
+          if (el.style.opacity === "0") {
+            el.style.opacity = "";
+            clearTransform(el);
+          }
+        });
+      }, 2200);
     }
   }
 
   function setupExitNavigation() {
-    var navigating = false;
-
     document.addEventListener("click", function (e) {
       var link = e.target.closest("a[href]");
       if (!isInternalNavLink(link, e)) return;
@@ -266,8 +275,9 @@
     });
   }
 
-  // Restaurar visibilidad al volver con el botón Atrás/Adelante del navegador (bfcache)
+  // Restaurar visibilidad y desbloquear navegación al volver con Atrás/Adelante (bfcache)
   window.addEventListener("pageshow", function (event) {
+    navigating = false;
     if (event.persisted) {
       document.body.classList.add("is-ready");
       var mainEl = getMainTarget();
@@ -275,6 +285,10 @@
         mainEl.style.opacity = "";
         clearTransform(mainEl);
       }
+      document.querySelectorAll(".kinetos-card, .qcard, .mag-pillar, .spread-photo, .ed2-next-nav").forEach(function (el) {
+        el.style.opacity = "";
+        clearTransform(el);
+      });
       var bar = document.getElementById("kinetosNavBar");
       if (bar) {
         bar.style.opacity = "0";
