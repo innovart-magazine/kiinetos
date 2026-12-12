@@ -1048,6 +1048,58 @@
       margin-top: 4px;
     }
 
+    /* ===== 06 · CTA RETROALIMENTACIÓN ===== */
+    .bp-feedback-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .bp-feedback-cta h3 {
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      color: var(--heading-color);
+    }
+
+    .bp-feedback-cta p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted-color);
+      max-width: 56ch;
+    }
+
+    .bp-feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--accent-purple);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .bp-feedback-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    
+
     @media (prefers-reduced-motion: reduce) {
       .bp-photo-card img,
       .bp-tab,
@@ -1599,6 +1651,22 @@
           <small>Toca la imagen para ampliar ↗</small>
         </figcaption>
       </figure>
+    </section>
+
+    <!-- 07 · ACCESO A RETROALIMENTACIÓN -->
+    <section class="bp-section" aria-labelledby="sec-feedback">
+      <div class="bp-feedback-cta">
+        <div>
+          <span class="bp-sec-num">06 · Retroalimentación · 35 Respuestas</span>
+          <h3 id="sec-feedback">Resultados de la Encuesta y Comentarios del Equipo</h3>
+          <p>
+            Explora el carrusel interactivo con las 6 gráficas de evaluación (100% profundidad adecuada · 4.77/5 dominio de la ponente) y los comentarios anónimos de los participantes.
+          </p>
+        </div>
+        <a class="bp-feedback-btn js-transition-link" href="presion-retroalimentacion.html">
+          Ver gráficos y comentarios &rarr;
+        </a>
+      </div>
     </section>
 
     <!-- NAVEGACIÓN CONTINUA -->

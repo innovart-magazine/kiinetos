@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script>
+    if (localStorage.getItem("kinetos-theme") === "light") {
+      document.documentElement.classList.add("light-mode");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Resultados y retroalimentación de la capacitación de Tensión Arterial (35 respuestas). 2da Edición de KINETOS · INNOVART – UNITEC.">
+  <title>KINETOS</title>
+  <link rel="icon" type="image/jpeg" href="../../img/favicon-innovart.jpg">
+  <link rel="stylesheet" href="../../css/articulos.css?v=9">
+  <link rel="stylesheet" href="../edicion2-polish.css?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,900&family=JetBrains+Mono:wght@400;500;600&family=Raleway:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font-display: "Inter", "Raleway", sans-serif;
+      --font-body: "Inter", "Raleway", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --bg-color: #08020f;
+      --card-bg: #120b20;
+      --card-bg-alt: #18102b;
+      --border-color: rgba(168, 85, 247, 0.32);
+      --accent-purple: #a855f7;
+      --text-color: #e2e8f0;
+      --heading-color: #ffffff;
+      --muted-color: #aeb9ce;
+      --rule-color: rgba(255, 255, 255, 0.13);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Superficies 3D (Dark) */
+      --elev-shadow: 0 24px 54px rgba(0, 0, 0, 0.52), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+      --kpi-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+      --groove-bg: rgba(4, 1, 10, 0.65);
+      --groove-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    html.light-mode,
+    body.light-mode {
+      --bg-color: #ffffff;
+      --card-bg: #f7f4ff;
+      --card-bg-alt: #efe9ff;
+      --border-color: rgba(124, 58, 237, 0.26);
+      --accent-purple: #7c3aed;
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --muted-color: #475569;
+      --rule-color: rgba(15, 23, 42, 0.12);
+
+      --elev-shadow: 0 22px 46px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      --kpi-shadow: 0 12px 26px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+      --groove-bg: rgba(15, 23, 42, 0.06);
+      --groove-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-color) !important;
+      color: var(--text-color);
+      font-family: var(--font-body);
+      overflow-x: clip;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+    }
+
+    .article-header {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 90;
+    }
+
+    @media (min-width: 769px) {
+      .article-header {
+        top: 70px;
+      }
+    }
+
+    .fb-main {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 144px 20px 96px;
+    }
+
+    @media (min-width: 769px) {
+      .fb-main {
+        padding: 164px 32px 108px;
+      }
+    }
+
+    /* Cabecera centrada */
+    .fb-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .fb-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--heading-color);
+      text-wrap: balance;
+      margin: 0 0 12px;
+    }
+
+    .fb-title .accent {
+      color: var(--accent-purple);
+    }
+
+    .fb-deck {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted-color);
+      max-width: 60ch;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    /* KPIs 3D táctiles */
+    .fb-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+      perspective: 1000px;
+    }
+
+    @media (min-width: 700px) {
+      .fb-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .fb-kpi {
+      background: linear-gradient(160deg, var(--card-bg-alt), var(--card-bg));
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--kpi-shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.3s var(--ease-out), border-color 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .fb-kpi:hover {
+        transform: translateY(-4px) rotateX(4deg);
+        border-color: var(--accent-purple);
+      }
+    }
+
+    .fb-kpi strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      line-height: 1.15;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .fb-kpi span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted-color);
+      line-height: 1.4;
+    }
+
+    /* Carrusel 3D */
+    .fb-carousel-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      perspective: 1200px;
+    }
+
+    .fb-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 18px;
+      padding: 8px 2px 18px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .fb-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fb-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      scroll-snap-align: center;
+      background: linear-gradient(155deg, var(--card-bg-alt) 0%, var(--card-bg) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--elev-shadow);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fb-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 15%), rgba(168, 85, 247, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    @media (min-width: 769px) {
+      .fb-slide {
+        padding: 32px 34px;
+      }
+    }
+
+    .fb-slide-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fb-q-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 6px;
+    }
+
+    .fb-q-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.06rem, 2.2vw, 1.3rem);
+      line-height: 1.3;
+      color: var(--heading-color);
+      max-width: 58ch;
+    }
+
+    .fb-resp-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-color);
+      border: 1px solid var(--rule-color);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Barras horizontales 3D extruidas */
+    .fb-bars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg-color);
+      border: 1px solid var(--rule-color);
+      box-shadow: var(--groove-shadow);
+      position: relative;
+      z-index: 1;
+    }
+
+    .fb-bar-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fb-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .fb-bar-meta strong {
+      color: var(--heading-color);
+      font-weight: 700;
+    }
+
+    .fb-bar-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fb-bar-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--groove-bg);
+      box-shadow: var(--groove-shadow);
+      padding: 3px;
+      overflow: hidden;
+    }
+
+    .fb-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #d8b4fe 0%, #a855f7 42%, #6d28d9 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.55) inset,
+        0 -2px 4px rgba(46, 16, 101, 0.55) inset,
+        0 6px 18px rgba(168, 85, 247, 0.42);
+    }
+
+    .fb-bar-fill--muted {
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.65), rgba(100, 116, 139, 0.45));
+      box-shadow: none;
+    }
+
+    .fb-scale-axis {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted-color);
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-color);
+    }
+
+    /* Columnas 3D prismáticas (Escala 1–5) */
+    .fb-cols-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fb-cols {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 205px;
+      padding: 22px 12px 12px;
+      border-radius: 16px;
+      background: var(--bg-color);
+      border: 1px solid var(--rule-color);
+      box-shadow: var(--groove-shadow);
+    }
+
+    @media (min-width: 640px) {
+      .fb-cols {
+        gap: 22px;
+        height: 225px;
+        padding: 24px 28px 14px;
+      }
+    }
+
+    .fb-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 7px;
+    }
+
+    .fb-col-pct {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted-color);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .fb-col-pct {
+        font-size: 0.78rem;
+      }
+    }
+
+    .fb-col-bar {
+      width: 100%;
+      max-width: 54px;
+      min-height: 6px;
+      border-radius: 10px 10px 4px 4px;
+      position: relative;
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.32), rgba(148, 163, 184, 0.16));
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .fb-col-bar--mid {
+      background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 55%, #5b21b6 100%);
+      box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.45) inset,
+        -5px 0 0 rgba(59, 7, 100, 0.35) inset,
+        6px 10px 20px rgba(124, 58, 237, 0.28);
+    }
+
+    .fb-col-bar--top {
+      background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 45%, #581c87 100%);
+      box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.65) inset,
+        -6px 0 0 rgba(46, 16, 101, 0.4) inset,
+        8px 14px 26px rgba(168, 85, 247, 0.42);
+    }
+
+    .fb-col-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--heading-color);
+    }
+
+    .fb-avg-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted-color);
+    }
+
+    .fb-avg-badge {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-purple);
+    }
+
+    /* Donut 3D elevado */
+    .fb-donut-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 640px) {
+      .fb-donut-grid {
+        grid-template-columns: 195px minmax(0, 1fr);
+        gap: 30px;
+      }
+    }
+
+    .fb-donut-box {
+      position: relative;
+      width: 182px;
+      height: 182px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--bg-color);
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.14) inset;
+      padding: 6px;
+    }
+
+    html.light-mode .fb-donut-box,
+    body.light-mode .fb-donut-box {
+      box-shadow:
+        0 16px 32px rgba(15, 23, 42, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.95) inset;
+    }
+
+    .fb-donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .fb-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .fb-donut-center strong {
+      font-family: var(--font-mono);
+      font-size: 1.48rem;
+      color: var(--heading-color);
+      line-height: 1.1;
+    }
+
+    .fb-donut-center span {
+      font-size: 0.72rem;
+      color: var(--muted-color);
+      margin-top: 2px;
+    }
+
+    .fb-legend {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .fb-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: var(--bg-color);
+      border: 1px solid var(--rule-color);
+      font-size: 0.88rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .fb-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--heading-color);
+      font-weight: 600;
+    }
+
+    .fb-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .fb-legend-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted-color);
+    }
+
+    /* Controles carrusel */
+    .fb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fb-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .fb-dot-btn {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: var(--rule-color);
+      cursor: pointer;
+      transition: width 0.25s var(--ease-out), background 0.25s ease;
+    }
+
+    .fb-dot-btn.is-active {
+      width: 24px;
+      background: var(--accent-purple);
+    }
+
+    .fb-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-counter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted-color);
+      margin-right: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fb-arrow {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--heading-color);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--kpi-shadow);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .fb-arrow:active {
+      transform: scale(0.94);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .fb-arrow:hover {
+        border-color: var(--accent-purple);
+        background: var(--card-bg-alt);
+      }
+    }
+
+    /* Comentarios anónimos estilo Instagram */
+    .ig-box {
+      margin-top: 34px;
+      border-radius: 18px;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(160deg, var(--card-bg-alt), var(--card-bg));
+      box-shadow: var(--kpi-shadow);
+      overflow: hidden;
+    }
+
+    .ig-trigger-bar {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      color: var(--heading-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .ig-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ig-icon-ring {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #c084fc, #a855f7, #ec4899);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ig-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card-bg);
+      display: grid;
+      place-items: center;
+      color: var(--heading-color);
+    }
+
+    .ig-trigger-title {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--heading-color);
+    }
+
+    .ig-trigger-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted-color);
+      margin-top: 2px;
+    }
+
+    .ig-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ig-feed {
+      display: none;
+      border-top: 1px solid var(--rule-color);
+      padding: 18px 20px 22px;
+      background: var(--bg-color);
+    }
+
+    .ig-feed.is-open {
+      display: block;
+      animation: fbFadeIn 0.3s var(--ease-out);
+    }
+
+    @keyframes fbFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ig-feed-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-color);
+      margin: 0 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ig-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .ig-comment {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .ig-comment:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ig-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(124, 58, 237, 0.18));
+      border: 1px solid var(--border-color);
+      color: var(--accent-purple);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ig-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ig-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .ig-handle {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--heading-color);
+    }
+
+    .ig-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted-color);
+    }
+
+    .ig-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-color);
+    }
+
+    .ig-like {
+      min-width: 36px;
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--muted-color);
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out), color 0.2s ease;
+    }
+
+    .ig-like.is-liked {
+      color: #f43f5e;
+      transform: scale(1.12);
+    }
+
+    @media (max-width: 520px) {
+      .ig-trigger-bar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fb-kpi,
+      .fb-slide,
+      .fb-arrow,
+      .ig-feed {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC</span>
+      </div>
+    </div>
+    <a href="presion.html" class="nav-center-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="article-header">
+    <a href="presion.html" class="back-btn">Volver a Tensión Arterial</a>
+    <span class="article-title">Retroalimentación · Tensión Arterial</span>
+    <span class="page-indicator">35 respuestas</span>
+  </div>
+
+  <main class="fb-main">
+    <header class="fb-head">
+      <h1 class="fb-title">
+        Retroalimentación: <span class="accent">evaluación de la capacitación de Tensión Arterial</span>
+      </h1>
+      <p class="fb-deck">
+        Resultados de la encuesta anónima aplicada a los 35 participantes de la jornada facilitada por Sara Quintana en UNITEC.
+      </p>
+    </header>
+
+    <section class="fb-kpis" aria-label="Resumen de indicadores">
+      <div class="fb-kpi">
+        <strong>35</strong>
+        <span>Participantes encuestados</span>
+      </div>
+      <div class="fb-kpi">
+        <strong>100%</strong>
+        <span>Aprobó el nivel de profundidad</span>
+      </div>
+      <div class="fb-kpi">
+        <strong>4.77 / 5</strong>
+        <span>Dominio de la ponente</span>
+      </div>
+      <div class="fb-kpi">
+        <strong>4.63 / 5</strong>
+        <span>Calificación general</span>
+      </div>
+    </section>
+
+    <section class="fb-carousel-shell" aria-label="Gráficos de resultados">
+      <div class="fb-track" id="fbTrack">
+        <!-- Slide 01: Claridad del Contenido -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 01 · Claridad del Contenido</span>
+              <h2 class="fb-q-title">¿Los temas y conceptos expuestos fueron explicados de manera clara, ordenada y fácil de comprender?</h2>
+            </div>
+            <span class="fb-resp-pill">35 respuestas</span>
+          </div>
+          <div class="fb-bars">
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>Sí</strong>
+                <span>34 respuestas · 97.1%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill" style="width: 97.1%"></span></div>
+            </div>
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>No</strong>
+                <span>1 respuesta · 2.9%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill fb-bar-fill--muted" style="width: 2.9%"></span></div>
+            </div>
+            <div class="fb-scale-axis" aria-hidden="true">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 02: Utilidad y Aplicabilidad -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 02 · Utilidad y Aplicabilidad</span>
+              <h2 class="fb-q-title">Considero que lo aprendido en esta capacitación tiene aplicación práctica para mi desarrollo académico o profesional</h2>
+            </div>
+            <span class="fb-resp-pill">35 respuestas</span>
+          </div>
+          <div class="fb-bars">
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>Sí</strong>
+                <span>33 respuestas · 94.3%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill" style="width: 94.3%"></span></div>
+            </div>
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>No</strong>
+                <span>2 respuestas · 5.7%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill fb-bar-fill--muted" style="width: 5.7%"></span></div>
+            </div>
+            <div class="fb-scale-axis" aria-hidden="true">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 03: Nivel de Profundidad -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 03 · Nivel de Profundidad</span>
+              <h2 class="fb-q-title">¿El contenido tuvo la profundidad adecuada para cumplir con el objetivo de la ponencia sin resultar excesivamente básico ni confuso?</h2>
+            </div>
+            <span class="fb-resp-pill">35 respuestas</span>
+          </div>
+          <div class="fb-bars">
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>Sí</strong>
+                <span>35 respuestas · 100%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill" style="width: 100%"></span></div>
+            </div>
+            <div class="fb-bar-row">
+              <div class="fb-bar-meta">
+                <strong>No</strong>
+                <span>0 respuestas · 0%</span>
+              </div>
+              <div class="fb-bar-track"><span class="fb-bar-fill fb-bar-fill--muted" style="width: 0%"></span></div>
+            </div>
+            <div class="fb-scale-axis" aria-hidden="true">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 04: Dominio del Ponente -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 04 · Dominio del Ponente</span>
+              <h2 class="fb-q-title">¿Qué tan satisfecho estás con el dominio del tema y la preparación demostrada por la ponente?</h2>
+            </div>
+            <span class="fb-resp-pill">Escala 1 – 5</span>
+          </div>
+          <div class="fb-cols-wrap">
+            <div class="fb-cols" aria-label="Distribución de puntuaciones de 1 a 5">
+              <div class="fb-col">
+                <span class="fb-col-pct">0%</span>
+                <div class="fb-col-bar" style="height: 3%"></div>
+                <span class="fb-col-lbl">1</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">0%</span>
+                <div class="fb-col-bar" style="height: 3%"></div>
+                <span class="fb-col-lbl">2</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">0%</span>
+                <div class="fb-col-bar" style="height: 3%"></div>
+                <span class="fb-col-lbl">3</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">8 (22.9%)</span>
+                <div class="fb-col-bar fb-col-bar--mid" style="height: 32%"></div>
+                <span class="fb-col-lbl">4</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">27 (77.1%)</span>
+                <div class="fb-col-bar fb-col-bar--top" style="height: 100%"></div>
+                <span class="fb-col-lbl">5</span>
+              </div>
+            </div>
+            <div class="fb-avg-row">
+              <span>100% de las respuestas entre 4 y 5 estrellas</span>
+              <span class="fb-avg-badge">Promedio: 4.77 / 5.0</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 05: Dinámica y Recursos (Donut SVG) -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 05 · Dinámica y Recursos</span>
+              <h2 class="fb-q-title">¿Qué tan efectivos fueron los recursos visuales (diapositivas, ejemplos, material de apoyo) para facilitar la comprensión?</h2>
+            </div>
+            <span class="fb-resp-pill">35 respuestas</span>
+          </div>
+          <div class="fb-donut-grid">
+            <div class="fb-donut-box">
+              <svg class="fb-donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="16"></circle>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#a855f7" stroke-width="16"
+                  stroke-dasharray="181.8 289.03" stroke-dashoffset="0"></circle>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#38bdf8" stroke-width="16"
+                  stroke-dasharray="107.23 289.03" stroke-dashoffset="-181.8"></circle>
+              </svg>
+              <div class="fb-donut-center">
+                <strong>100%</strong>
+                <span>Positivo</span>
+              </div>
+            </div>
+            <ul class="fb-legend">
+              <li>
+                <span class="fb-legend-left"><span class="fb-dot" style="background:#a855f7;color:#a855f7"></span>Excelente</span>
+                <span class="fb-legend-val">62.9% (22)</span>
+              </li>
+              <li>
+                <span class="fb-legend-left"><span class="fb-dot" style="background:#38bdf8;color:#38bdf8"></span>Bueno</span>
+                <span class="fb-legend-val">37.1% (13)</span>
+              </li>
+              <li>
+                <span class="fb-legend-left"><span class="fb-dot" style="background:#f59e0b;color:#f59e0b"></span>Regular</span>
+                <span class="fb-legend-val">0% (0)</span>
+              </li>
+              <li>
+                <span class="fb-legend-left"><span class="fb-dot" style="background:#ef4444;color:#ef4444"></span>Deficiente</span>
+                <span class="fb-legend-val">0% (0)</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Slide 06: Calificación General -->
+        <article class="fb-slide js-tilt">
+          <div class="fb-slide-head">
+            <div>
+              <span class="fb-q-tag">Pregunta 06 · Calificación General</span>
+              <h2 class="fb-q-title">En términos generales, ¿qué tan satisfecho quedaste con esta ponencia?</h2>
+            </div>
+            <span class="fb-resp-pill">Escala 1 – 5</span>
+          </div>
+          <div class="fb-cols-wrap">
+            <div class="fb-cols" aria-label="Distribución de calificación general de 1 a 5">
+              <div class="fb-col">
+                <span class="fb-col-pct">0%</span>
+                <div class="fb-col-bar" style="height: 3%"></div>
+                <span class="fb-col-lbl">1</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">0%</span>
+                <div class="fb-col-bar" style="height: 3%"></div>
+                <span class="fb-col-lbl">2</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">3 (8.6%)</span>
+                <div class="fb-col-bar fb-col-bar--mid" style="height: 15%"></div>
+                <span class="fb-col-lbl">3</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">7 (20%)</span>
+                <div class="fb-col-bar fb-col-bar--mid" style="height: 32%"></div>
+                <span class="fb-col-lbl">4</span>
+              </div>
+              <div class="fb-col">
+                <span class="fb-col-pct">25 (71.4%)</span>
+                <div class="fb-col-bar fb-col-bar--top" style="height: 100%"></div>
+                <span class="fb-col-lbl">5</span>
+              </div>
+            </div>
+            <div class="fb-avg-row">
+              <span>91.4% de los asistentes calificó con 4 o 5 estrellas</span>
+              <span class="fb-avg-badge">Promedio: 4.63 / 5.0</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="fb-controls">
+        <div class="fb-dots" id="fbDots" role="tablist" aria-label="Seleccionar pregunta"></div>
+        <div class="fb-nav-btns">
+          <span class="fb-counter" id="fbCounter">01 / 06</span>
+          <button class="fb-arrow" id="fbPrev" type="button" aria-label="Pregunta anterior">←</button>
+          <button class="fb-arrow" id="fbNext" type="button" aria-label="Siguiente pregunta">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comentarios anónimos estilo Instagram -->
+    <section class="ig-box" aria-label="Comentarios anónimos de los participantes">
+      <button class="ig-trigger-bar" id="igToggle" type="button" aria-expanded="false" aria-controls="igFeed">
+        <span class="ig-trigger-left">
+          <span class="ig-icon-ring" aria-hidden="true">
+            <span class="ig-icon-inner">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+          </span>
+          <span>
+            <span class="ig-trigger-title">¿Qué fue lo más valioso o lo que más te gustó?</span>
+            <span class="ig-trigger-sub">Comentarios anónimos de miembros del equipo · 35 respuestas</span>
+          </span>
+        </span>
+        <span class="ig-toggle-pill" id="igToggleLabel">Ver comentarios ↓</span>
+      </button>
+
+      <div class="ig-feed" id="igFeed">
+        <p class="ig-feed-note">
+          <span>Comentarios destacados del equipo (identidad protegida)</span>
+          <span>8 comentarios visibles</span>
+        </p>
+        <ul class="ig-list">
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Ahora puedo identificar mejor cuando tengo la presión arterial un poco alta.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Aprender a usar el tensiómetro, muy importante.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Detectar a tiempo la hipertensión arterial.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Aprender cómo se mide la presión arterial.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">No tenía la referencia de cuántas pulsaciones por minuto eran normales para no estar agitado o haciendo ejercicio, por lo que ahora cuando en mi reloj veo algo fuera de lo común intento respirar y relajarme para bajarlas.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Me gustó que se trajera el equipo médico correspondiente a la ponencia proporcionada.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Aprender a tomar la tensión arterial.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+          <li class="ig-comment">
+            <span class="ig-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="ig-body">
+              <div class="ig-meta"><span class="ig-handle">miembro_unitec</span><span class="ig-tag">· Anónimo</span></div>
+              <p class="ig-text">Conocer más del tema.</p>
+            </div>
+            <button class="ig-like" type="button" aria-label="Me gusta" aria-pressed="false">♡</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="ed2-next-nav" aria-label="Volver a la capacitación">
+      <div class="ed2-next-meta">
+        <span class="ed2-next-kicker">Capacitación · 2da Edición</span>
+        <span class="ed2-next-title">Tensión Arterial: Fisiopatología, Medición Clínica y Protocolo</span>
+      </div>
+      <a class="ed2-next-link" href="presion.html">
+        ← Volver al contenido
+      </a>
+    </nav>
+  </main>
+
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var themeBtn = document.getElementById("themeToggle");
+      var iconMoon = document.getElementById("iconMoon");
+      var iconSun = document.getElementById("iconSun");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function updateThemeUI(isLight) {
+        if (iconMoon) iconMoon.style.display = isLight ? "none" : "inline";
+        if (iconSun) iconSun.style.display = isLight ? "inline" : "none";
+        if (themeLabel) themeLabel.textContent = isLight ? "Claro" : "Oscuro";
+      }
+
+      var isLightInit = document.documentElement.classList.contains("light-mode");
+      document.body.classList.toggle("light-mode", isLightInit);
+      updateThemeUI(isLightInit);
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = !document.documentElement.classList.contains("light-mode");
+          document.documentElement.classList.toggle("light-mode", next);
+          document.body.classList.toggle("light-mode", next);
+          try { localStorage.setItem("kinetos-theme", next ? "light" : "dark"); } catch (_) {}
+          updateThemeUI(next);
+        });
+      }
+
+      /* Carrusel */
+      var fbTrack = document.getElementById("fbTrack");
+      var fbDotsWrap = document.getElementById("fbDots");
+      var fbCounter = document.getElementById("fbCounter");
+      var fbPrev = document.getElementById("fbPrev");
+      var fbNext = document.getElementById("fbNext");
+
+      if (fbTrack && fbDotsWrap) {
+        var slides = Array.prototype.slice.call(fbTrack.querySelectorAll(".fb-slide"));
+        var currentIdx = 0;
+
+        slides.forEach(function (_, idx) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "fb-dot-btn" + (idx === 0 ? " is-active" : "");
+          dot.setAttribute("aria-label", "Ir a la pregunta " + (idx + 1));
+          dot.addEventListener("click", function () { goToSlide(idx); });
+          fbDotsWrap.appendChild(dot);
+        });
+
+        var dots = Array.prototype.slice.call(fbDotsWrap.querySelectorAll(".fb-dot-btn"));
+
+        function syncUI(idx) {
+          currentIdx = idx;
+          dots.forEach(function (d, i) { d.classList.toggle("is-active", i === idx); });
+          if (fbCounter) fbCounter.textContent = "0" + (idx + 1) + " / 0" + slides.length;
+        }
+
+        function goToSlide(idx) {
+          var clamped = (idx + slides.length) % slides.length;
+          fbTrack.scrollTo({ left: clamped * (fbTrack.clientWidth + 18), behavior: "smooth" });
+          syncUI(clamped);
+        }
+
+        if (fbPrev) fbPrev.addEventListener("click", function () { goToSlide(currentIdx - 1); });
+        if (fbNext) fbNext.addEventListener("click", function () { goToSlide(currentIdx + 1); });
+
+        var scrollTimer = null;
+        fbTrack.addEventListener("scroll", function () {
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(function () {
+            var step = fbTrack.clientWidth + 18;
+            if (step > 0) {
+              var idx = Math.round(fbTrack.scrollLeft / step);
+              syncUI(Math.max(0, Math.min(slides.length - 1, idx)));
+            }
+          }, 70);
+        }, { passive: true });
+      }
+
+      /* Micro-tilt 3D sutil en escritorio (respetando reduced-motion) */
+      var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canHover && !reduceMotion) {
+        document.querySelectorAll(".js-tilt").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            var rx = (0.5 - py) * 5;
+            var ry = (px - 0.5) * 6;
+            card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+            card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            card.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+          });
+          card.addEventListener("pointerleave", function () {
+            card.style.transform = "rotateX(0deg) rotateY(0deg)";
+          });
+        });
+      }
+
+      /* Comentarios estilo Instagram */
+      var igToggle = document.getElementById("igToggle");
+      var igFeed = document.getElementById("igFeed");
+      var igLabel = document.getElementById("igToggleLabel");
+
+      if (igToggle && igFeed) {
+        igToggle.addEventListener("click", function () {
+          var willOpen = !igFeed.classList.contains("is-open");
+          igFeed.classList.toggle("is-open", willOpen);
+          igToggle.setAttribute("aria-expanded", String(willOpen));
+          if (igLabel) igLabel.textContent = willOpen ? "Ocultar comentarios ↑" : "Ver comentarios ↓";
+        });
+      }
+
+      document.querySelectorAll(".ig-like").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var liked = !btn.classList.contains("is-liked");
+          btn.classList.toggle("is-liked", liked);
+          btn.textContent = liked ? "♥" : "♡";
+          btn.setAttribute("aria-pressed", String(liked));
+        });
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="../../js/kinetos-motion.js?v=1" defer></script>
+</body>
+
+</html>

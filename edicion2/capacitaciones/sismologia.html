@@ -358,6 +358,57 @@
         font-size: 2.65rem;
       }
     }
+
+    /* CTA hacia retroalimentación 3D */
+    .cap-feedback-cta {
+      margin-top: 32px;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cap-feedback-cta h3 {
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--heading-color);
+    }
+
+    .cap-feedback-cta p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted-color);
+      max-width: 48ch;
+    }
+
+    .cap-feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--accent-purple);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .cap-feedback-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 
@@ -469,6 +520,17 @@
               </div>
             </li>
           </ol>
+        </section>
+
+        <section class="cap-feedback-cta" aria-label="Retroalimentación de la capacitación">
+          <div>
+            <span class="keys-heading" style="margin-bottom: 4px; display: block;">Retroalimentación · 36 Respuestas</span>
+            <h3>Resultados de la Encuesta y Comentarios del Equipo</h3>
+            <p>100% aprobó claridad, utilidad y profundidad · Calificación general 4.78 / 5.0.</p>
+          </div>
+          <a href="sismologia-retroalimentacion.html" class="cap-feedback-btn js-transition-link">
+            Ver gráficos y comentarios &rarr;
+          </a>
         </section>
 
         <nav class="ed2-next-nav" aria-label="Continuar leyendo">
