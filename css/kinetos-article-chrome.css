@@ -1,0 +1,359 @@
+/* Shared KINETOS article top navbar, secondary strip, and footer chrome
+   Matches sismologia.html / articulos.css without global margin/padding resets */
+
+:root {
+  --bg-navbar: rgba(14, 10, 26, 0.95);
+  --border-nav: rgba(168, 85, 247, 0.4);
+  --text-primary: #ffffff;
+  --text-muted: #aaaaaa;
+  --accent: #a855f7;
+  --bg-footer: rgba(14, 10, 26, 0.95);
+}
+
+html.light-mode,
+body.light-mode {
+  --bg-navbar: #ffffff;
+  --border-nav: #7c3aed;
+  --text-primary: #000000;
+  --text-muted: #4b4b4b;
+  --accent: #7c3aed;
+  --bg-footer: #ffffff;
+}
+
+/* Global Navbar */
+.global-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--bg-navbar);
+  border-bottom: 1px solid var(--border-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  font-family: 'Inter', 'Raleway', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-brand-logo {
+  height: 32px !important;
+  width: 32px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-brand-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.nav-brand-title span {
+  color: var(--accent);
+}
+
+.nav-brand-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.nav-center-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: 3px;
+  transition: color 0.2s;
+}
+
+.nav-center-link:hover {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border-nav);
+  color: var(--text-primary);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Secondary Article Header Strip */
+.article-header {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 1rem 2rem;
+  background: #111111;
+  border-bottom: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 90;
+  min-height: 56px;
+  font-family: 'Inter', 'Raleway', sans-serif;
+}
+
+.article-header .back-btn {
+  background: transparent;
+  border: none;
+  color: #aaaaaa;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+}
+
+.article-header .back-btn:hover {
+  color: #ffffff;
+}
+
+.article-header .back-btn::before {
+  content: '↩';
+  font-size: 1.2rem;
+}
+
+.article-header .article-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  max-width: 60%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.article-header .page-indicator {
+  color: #888888;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+body.light-mode .article-header,
+html.light-mode body .article-header {
+  background: #ffffff;
+  border-bottom: 2px solid #7c3aed;
+}
+
+body.light-mode .article-header .back-btn,
+html.light-mode body .article-header .back-btn {
+  color: #000000;
+}
+
+body.light-mode .article-header .back-btn:hover,
+html.light-mode body .article-header .back-btn:hover {
+  color: #7c3aed;
+}
+
+body.light-mode .article-header .article-title,
+html.light-mode body .article-header .article-title {
+  color: #000000;
+}
+
+body.light-mode .article-header .page-indicator,
+html.light-mode body .article-header .page-indicator {
+  color: #4b4b4b;
+}
+
+/* Global Footer */
+.global-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--bg-footer);
+  border-top: 1px solid var(--border-nav);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  font-family: 'Inter', 'Raleway', sans-serif;
+}
+
+.global-footer span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (min-width: 769px) {
+  .global-navbar {
+    height: 70px;
+    padding: 0 30px;
+  }
+
+  .article-header {
+    top: 70px;
+  }
+
+  .nav-brand-title {
+    font-size: 15px;
+  }
+
+  .nav-brand-sub {
+    font-size: 11px;
+  }
+
+  .nav-center-link {
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+
+  .theme-toggle {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .theme-label {
+    font-size: 12px;
+  }
+
+  .global-footer {
+    height: 44px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .global-navbar {
+    padding: 0 12px;
+  }
+
+  .nav-center-link {
+    position: static;
+    transform: none;
+    font-size: 16px;
+  }
+
+  .nav-brand-title {
+    font-size: 12px;
+  }
+
+  .article-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .article-header .article-title {
+    font-size: 0.95rem;
+    max-width: 50%;
+  }
+
+  .article-header .back-btn,
+  .article-header .page-indicator {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-navbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .nav-brand {
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .nav-brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .nav-brand-title {
+    font-size: 11px;
+  }
+
+  .nav-brand-sub {
+    font-size: 8.5px;
+  }
+
+  .nav-center-link {
+    font-size: 14px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .article-header {
+    padding: 0.5rem 0.9rem;
+    gap: 8px;
+  }
+
+  .article-header .back-btn {
+    min-height: 44px;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+
+  .article-header .article-title {
+    font-size: 0.88rem;
+    max-width: 48%;
+  }
+
+  .article-header .page-indicator {
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .theme-label {
+    display: none;
+  }
+}

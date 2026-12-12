@@ -6,12 +6,22 @@
 
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = document.getElementById('themeIcon');
+  const iconMoon = document.getElementById('iconMoon');
+  const iconSun = document.getElementById('iconSun');
   const themeLabel = document.getElementById('themeLabel');
 
   function applyThemeUI(isLight) {
     document.documentElement.classList.toggle('dark', !isLight);
     document.documentElement.classList.toggle('light-mode', isLight);
-    if (themeIcon) themeIcon.textContent = isLight ? 'light_mode' : 'dark_mode';
+    if (document.body) {
+      document.body.classList.toggle('light-mode', isLight);
+    }
+    if (iconMoon && iconSun) {
+      iconMoon.style.display = isLight ? 'none' : 'inline';
+      iconSun.style.display = isLight ? 'inline' : 'none';
+    } else if (themeIcon) {
+      themeIcon.textContent = isLight ? 'light_mode' : 'dark_mode';
+    }
     if (themeLabel) themeLabel.textContent = isLight ? 'Claro' : 'Oscuro';
   }
 

@@ -27,6 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
     rel="stylesheet">
   <link rel="stylesheet" href="../../css/kinetos-theme.css?v=1">
+  <link rel="stylesheet" href="../../css/kinetos-article-chrome.css?v=1">
   <style>
     .expo-pillar-btn[aria-pressed="true"] {
       background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
@@ -49,54 +50,49 @@
   </style>
 </head>
 
-<body class="has-bottom-nav bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
-  <div class="min-h-screen flex flex-col justify-between">
-    <!-- Header con descripción de logo y ponente -->
-    <header class="kinetos-header sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
-        <a href="../section/capacitaciones.html"
-          class="js-transition-link flex items-center gap-gutter-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary group"
-          aria-label="Volver al módulo de Capacitaciones de la 2da Edición">
-          <img src="../../img/logo.jpg" alt="Logo INNOVART — Capacitación de fotografía dirigida por Andri Crespo"
-            class="w-9 h-9 md:w-10 md:h-10 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0 transition-transform duration-state-change ease-state-change group-hover:scale-105">
-          <span class="flex flex-col">
-            <span class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-lg">KINETOS</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase truncate max-w-[190px] sm:max-w-none" data-design-text-token="label-sm">INNOVART · Fotografía por Andri Crespo</span>
-          </span>
-        </a>
-
-        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="../../ediciones.html"
-            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
-            data-design-text-token="label-lg">Ediciones</a>
-          <a href="../section/entrevistas.html"
-            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
-            data-design-text-token="label-lg">Entrevistas</a>
-          <a href="../section/capacitaciones.html"
-            class="js-transition-link font-body text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-gutter-xs"
-            aria-current="page"
-            data-design-text-token="label-lg">Capacitaciones</a>
-          <a href="../section/visitas.html"
-            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
-            data-design-text-token="label-lg">Visitas</a>
-          <a href="../../edicion1/section/innovart.html"
-            class="js-transition-link font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface py-gutter-xs transition-colors duration-state-change ease-state-change"
-            data-design-text-token="label-lg">INNOVART</a>
-        </nav>
-
-        <div class="flex items-center gap-gutter-sm">
-          <button id="themeToggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"
-            aria-label="Cambiar entre modo oscuro y modo claro"
-            class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-all duration-state-change ease-state-change">
-            <span id="themeIcon" class="material-symbols-outlined text-label-lg" aria-hidden="true">dark_mode</span>
-            <span id="themeLabel" class="font-body text-label-lg" data-design-text-token="label-lg">Oscuro</span>
-          </button>
-        </div>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container/25 dark:selection:bg-dark-primary/30">
+  <nav class="global-navbar">
+    <div class="nav-brand">
+      <img src="../../img/favicon-innovart.jpg" alt="Logo Innovart" class="nav-brand-logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">INNOV<span>ART</span></span>
+        <span class="nav-brand-sub">UNITEC · DIR. ANDRI CRESPO</span>
       </div>
-    </header>
+    </div>
+    <a href="../section/capacitaciones.html" class="nav-center-link js-transition-link">KINETOS</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" title="Modo claro/oscuro">
+        <span id="themeIcon">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </span>
+        <span class="theme-label" id="themeLabel">Oscuro</span>
+      </button>
+    </div>
+  </nav>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section flex flex-col gap-gutter-xl md:gap-section">
+  <div class="article-header">
+    <a href="../section/capacitaciones.html" class="back-btn js-transition-link">Volver a capacitaciones</a>
+    <span class="article-title">Fotografía · Capacitaciones</span>
+    <span class="page-indicator">Edición 02</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-xl pt-[132px] md:pt-[152px] pb-20 flex flex-col gap-gutter-xl md:gap-section">
 
       <!-- Portada y Sinopsis (Lámina 1) -->
       <section aria-labelledby="taller-title" class="flex flex-col gap-gutter-lg">
@@ -578,46 +574,13 @@
         </article>
       </section>
 
-    </main>
+  </main>
 
-    <!-- Footer -->
-    <footer class="kinetos-footer border-t border-light-outline-variant dark:border-dark-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm md:gap-gutter-md text-center sm:text-left">
-        <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
-          Desarrollado por Innovart — Kinetos <span id="currentYear">2026</span> · UNITEC
-        </span>
-        <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">
-          Fotografía · Andri Crespo
-        </span>
-      </div>
-    </footer>
-  </div>
+  <footer class="global-footer">
+    Desarrollado por Innovart &nbsp;-&nbsp; <span>Kinetos <span id="currentYear">2026</span></span>
+  </footer>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="kinetos-bottom-nav md:hidden" aria-label="Navegación móvil">
-    <a href="../../ediciones.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span></span>
-      <span class="kinetos-bottom-label">Ediciones</span>
-    </a>
-    <a href="../section/entrevistas.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span></span>
-      <span class="kinetos-bottom-label">Entrevistas</span>
-    </a>
-    <a href="../section/capacitaciones.html" class="kinetos-bottom-item is-active" aria-current="page">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span></span>
-      <span class="kinetos-bottom-label">Capacit.</span>
-    </a>
-    <a href="../section/visitas.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">factory</span></span>
-      <span class="kinetos-bottom-label">Visitas</span>
-    </a>
-    <a href="../../edicion1/section/innovart.html" class="kinetos-bottom-item js-transition-link">
-      <span class="kinetos-bottom-icon"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span></span>
-      <span class="kinetos-bottom-label">INNOVART</span>
-    </a>
-  </nav>
-
-  <script src="../../js/kinetos-shell.js?v=1" defer></script>
+  <script src="../../js/kinetos-shell.js?v=2" defer></script>
   <script>
     (function () {
       const pillars = {
