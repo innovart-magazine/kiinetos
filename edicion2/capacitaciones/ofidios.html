@@ -260,6 +260,22 @@
       flex-shrink: 0;
     }
 
+    .bp-fac-badge--photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid var(--accent-purple);
+    }
+
+    .bp-fac-badge--photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 38%;
+    }
+
     .bp-fac-name {
       margin: 0 0 2px;
       font-family: var(--font-display);
@@ -1436,42 +1452,6 @@
       color: var(--st-high-fg);
     }
 
-    /* Reflexión final */
-    .bp-reflection {
-      margin-top: 26px;
-      padding: 34px 28px;
-      border-radius: 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    .bp-reflection h3 {
-      margin: 6px 0 12px;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: clamp(1.35rem, 3vw, 1.9rem);
-      letter-spacing: -0.02em;
-      color: var(--heading-color);
-      text-wrap: balance;
-    }
-
-    .bp-reflection blockquote {
-      margin: 0 auto;
-      max-width: 58ch;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      color: var(--text-color);
-      text-wrap: pretty;
-    }
-
-    .bp-reflection p {
-      margin: 14px auto 0;
-      max-width: 60ch;
-      font-size: 0.86rem;
-      font-style: italic;
-      color: var(--accent-purple);
-    }
   </style>
 </head>
 
@@ -1546,7 +1526,9 @@
         </p>
 
         <div class="bp-facilitator">
-          <div class="bp-fac-badge" aria-hidden="true">SQ</div>
+          <div class="bp-fac-badge bp-fac-badge--photo">
+            <img src="media/sara-quintana.webp" alt="Sara Quintana" width="768" height="637" decoding="async">
+          </div>
           <div>
             <p class="bp-fac-name">Facilitadora: Sara Quintana</p>
             <p class="bp-fac-role">
@@ -2152,8 +2134,8 @@
     <section id="bloque-prevencion" class="bp-section" aria-labelledby="sec-prev">
       <div class="bp-sec-head">
         <div>
-          <span class="bp-sec-num">05 · Prevención · Láminas 11 – 13</span>
-          <h2 id="sec-prev" class="bp-sec-title">Utilidad, Prevención de Mordeduras y Reflexión</h2>
+          <span class="bp-sec-num">05 · Prevención · Láminas 11 – 12</span>
+          <h2 id="sec-prev" class="bp-sec-title">Utilidad y Prevención de Mordeduras</h2>
         </div>
         <p class="bp-sec-sub">
           Por qué protegerlas y cómo actuar con seguridad si ocurre un accidente ofídico.
@@ -2274,16 +2256,6 @@
         </figcaption>
       </figure>
 
-      <div class="bp-reflection">
-        <span class="bp-sec-num">Reflexión final · Lámina 13</span>
-        <h3>Alto al tráfico ilegal y al coleccionismo</h3>
-        <blockquote>
-          “Las serpientes son indispensables en nuestros ecosistemas. Detener su extracción y tráfico ilegal es tarea de
-          todos.”
-        </blockquote>
-        <p>“No soy tu enemiga, soy parte de la naturaleza. Conocerme es el primer paso para respetarme” · 16 de julio —
-          Día Mundial de las Serpientes</p>
-      </div>
     </section>
 
     <!-- 06 · ACCESO A RETROALIMENTACIÓN -->

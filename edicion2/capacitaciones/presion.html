@@ -259,6 +259,22 @@
       flex-shrink: 0;
     }
 
+    .bp-fac-badge--photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid var(--accent-purple);
+    }
+
+    .bp-fac-badge--photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 38%;
+    }
+
     .bp-fac-name {
       margin: 0 0 2px;
       font-family: var(--font-display);
@@ -1176,7 +1192,9 @@
         </p>
 
         <div class="bp-facilitator">
-          <div class="bp-fac-badge" aria-hidden="true">SQ</div>
+          <div class="bp-fac-badge bp-fac-badge--photo">
+            <img src="media/sara-quintana.webp" alt="Sara Quintana" width="768" height="637" decoding="async">
+          </div>
           <div>
             <p class="bp-fac-name">Facilitadora: Sara Quintana</p>
             <p class="bp-fac-role">
