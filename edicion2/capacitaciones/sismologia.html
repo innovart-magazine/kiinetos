@@ -18,19 +18,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,900&family=JetBrains+Mono:wght@400;500&family=Raleway:wght@600;700;800;900&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: "Inter", "Raleway", sans-serif;
+      --font-body: "Inter", "Raleway", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
       --bg-color: #08020f;
       --card-bg: #120b20;
       --border-color: rgba(168, 85, 247, 0.32);
       --accent-purple: #a855f7;
-      --text-color: rgba(255, 255, 255, 0.88);
+      --text-color: #e2e8f0;
       --heading-color: #ffffff;
       --muted-color: #aeb9ce;
       --rule-color: rgba(255, 255, 255, 0.13);
@@ -129,10 +129,10 @@
       .cap-split {
         grid-template-columns: 340px minmax(0, 1fr);
         grid-template-areas:
-          "video header"
+          "header header"
           "video body";
         column-gap: 52px;
-        row-gap: 26px;
+        row-gap: 32px;
       }
     }
 
@@ -213,28 +213,22 @@
       }
     }
 
-    /* ===== COLUMNA DERECHA: CABECERA, SINOPSIS Y 3 CLAVES ===== */
+    /* ===== CABECERA CENTRADA ===== */
     .cap-header {
       grid-area: header;
       min-width: 0;
-    }
-
-    .cap-kicker {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-purple);
-      margin-bottom: 14px;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule-color);
     }
 
     .cap-title {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.8vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.08;
+      font-size: clamp(1.85rem, 4.2vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
       letter-spacing: -0.025em;
       color: var(--heading-color);
       margin: 0 0 14px;
@@ -246,14 +240,13 @@
     }
 
     .cap-subline {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
       color: var(--muted-color);
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--rule-color);
-      margin: 0;
+      max-width: 62ch;
+      margin: 0 auto;
+      text-wrap: pretty;
     }
 
     .cap-body {
@@ -263,22 +256,29 @@
     }
 
     .cap-synopsis p {
-      font-family: var(--font-body);
-      font-size: 1.03rem;
-      line-height: 1.78;
+      font-family: "Inter", "Raleway", sans-serif;
+      font-size: 1.01rem;
+      line-height: 1.75;
       color: var(--text-color);
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.25rem;
+      text-wrap: pretty;
+    }
+
+    .cap-synopsis strong {
+      color: var(--heading-color);
+      font-weight: 700;
     }
 
     .cap-synopsis p:first-child::first-letter {
       float: left;
-      font-family: var(--font-display);
-      font-size: 3.1rem;
-      font-weight: 800;
-      line-height: 0.84;
-      padding-right: 10px;
-      padding-top: 4px;
+      font-family: "Inter", "Raleway", sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 0.82;
+      margin-right: 0.13em;
+      margin-top: 0.08em;
       color: var(--accent-purple);
+      text-transform: uppercase;
     }
 
     /* Lista estilizada de 3 puntos clave (líneas finas, sin cajas SaaS) */
@@ -406,13 +406,12 @@
   <main class="cap-main" id="capacitaciones">
     <article class="cap-split">
 
-      <!-- Cabecera editorial (arriba en móvil, columna derecha arriba en escritorio) -->
+      <!-- Cabecera editorial centrada -->
       <header class="cap-header">
-        <span class="cap-kicker">EDICIÓN 02 &middot; CAPACITACIONES &middot; PREVENCIÓN</span>
         <h1 class="cap-title">
-          Cultura Sísmica: <span class="highlight">Prevención y Respuesta en Tiempo Real</span>
+          Cultura Sísmica: <span class="highlight">prevención y respuesta en tiempo real</span>
         </h1>
-        <p class="cap-subline">Sección Capacitaciones &middot; Edición 02 &middot; INNOVART &ndash; UNITEC</p>
+        <p class="cap-subline">Sección Capacitaciones · Edición 02 · INNOVART – UNITEC. Conocimiento técnico, mapa FUNVISIS y simulacro práctico en aula.</p>
       </header>
 
       <!-- Columna izquierda: Reproductor vertical 9:16 -->
@@ -474,11 +473,11 @@
 
         <nav class="ed2-next-nav" aria-label="Continuar leyendo">
           <div class="ed2-next-meta">
-            <span class="ed2-next-kicker">Siguiente en 2da Edición</span>
-            <span class="ed2-next-title">Colgate-Palmolive Planta Valencia · Visita Empresarial</span>
+            <span class="ed2-next-kicker">Siguiente capacitación · 2da Edición</span>
+            <span class="ed2-next-title">Tensión Arterial · Primeros Auxilios Cardiovasculares</span>
           </div>
-          <a href="../visitas/colgate.html" class="ed2-next-link">
-            Leer crónica <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
+          <a href="presion.html" class="ed2-next-link">
+            Ver capacitación <span class="ed2-next-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </nav>
       </div>

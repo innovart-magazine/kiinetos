@@ -88,14 +88,14 @@
         </div>
       </section>
 
-      <!-- Capacitaciones clean grid (estilo 1ra Edición) -->
+      <!-- Capacitaciones clean 2x2 grid (estilo 1ra Edición) -->
       <section aria-labelledby="capacitaciones-heading" class="flex flex-col gap-gutter-md md:gap-gutter-lg">
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs sm:gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm md:pb-gutter-md">
           <h2 id="capacitaciones-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Talleres disponibles</h2>
-          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">3 módulos</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase whitespace-nowrap tabular-nums" data-design-text-token="label-sm">4 módulos</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
           <!-- Capacitación 1: Cultura Sísmica -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
             class="kinetos-card kinetos-card-hover group h-full flex flex-col justify-between rounded-xl overflow-hidden border">
@@ -158,9 +158,40 @@
             </div>
           </article>
 
-          <!-- Capacitación 3: Manejo Preventivo de Ofidios (Sara Quintana) -->
+          <!-- Capacitación 3: Tensión Arterial (Sara Quintana) -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
-            class="kinetos-card kinetos-card-hover group h-full flex flex-col justify-between rounded-xl overflow-hidden border md:col-span-2 lg:col-span-1">
+            class="kinetos-card kinetos-card-hover group h-full flex flex-col justify-between rounded-xl overflow-hidden border">
+            <a href="../capacitaciones/presion.html"
+              class="js-transition-link aspect-video w-full overflow-hidden block bg-light-surface-container-highest dark:bg-dark-surface-container-highest">
+              <img src="../capacitaciones/media/presion-arterial-portada.webp"
+                alt="Capacitación de Tensión Arterial y Primeros Auxilios Cardiovasculares impartida por Sara Quintana"
+                width="768" height="1024" loading="lazy" decoding="async"
+                class="w-full h-full object-cover object-[center_45%] transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]">
+            </a>
+            <div class="p-gutter-md md:p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">Capacitación · Primeros Auxilios</span>
+                  <h3 id="cap-presion-heading" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-lg">Tensión Arterial y Primeros Auxilios</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Fisiopatología, medición clínica en arteria braquial, rangos de referencia y protocolos de actuación ante emergencias.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Dirigido por Sara Quintana</span>
+                <a href="../capacitaciones/presion.html"
+                  class="kinetos-pill-btn js-transition-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Ver detalles</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Capacitación 4: Manejo Preventivo de Ofidios (Sara Quintana) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="kinetos-card kinetos-card-hover group h-full flex flex-col justify-between rounded-xl overflow-hidden border">
             <a href="../capacitaciones/ofidios.html"
               class="js-transition-link aspect-video w-full overflow-hidden block bg-black p-2">
               <img src="../capacitaciones/media/ofidios/01-portada-mapanare.jpg"
